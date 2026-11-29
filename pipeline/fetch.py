@@ -32,7 +32,7 @@ def fetch(city):
         overpass(city, "areas", '[out:json][timeout:170];relation["boundary"="administrative"]["admin_level"="9"]["place"="suburb"]{bb};out geom;', box, big)
         overpass(city, "munis", '[out:json][timeout:170];relation["boundary"="administrative"]["admin_level"="6"]{bb};out tags center;', box, 1)
     print(city, "places", flush=True)
-    overpass(city, "places", '[out:json][timeout:170];node["place"~"^(suburb|neighbourhood|quarter|village|town)$"]["name"]{bb};out tags;', box, 1)
+    overpass(city, "places", '[out:json][timeout:170];node["place"~"^(suburb|neighbourhood|quarter|village|town)$"]["name"]{bb};out;', box, 1)
     print(city, "homes", flush=True)
     if nepal:
         q = '''[out:json][timeout:170];(

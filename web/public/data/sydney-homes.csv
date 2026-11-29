@@ -517,7 +517,7 @@ hw173156827,,56 Bay Street,Apartment building,4.0,-33.8824,151.195174,a5724254,h
 hw173156829,,23-27 Mountain Street,Apartment building,5.0,-33.8819,151.1958,a5724254,https://www.openstreetmap.org/way/173156829,1380,260,90,50,180,1370,1590
 hw173156833,,16 Mountain Street,Apartment building,5.0,-33.881857,151.196357,a5724254,https://www.openstreetmap.org/way/173156833,1340,270,100,70,230,1420,1620
 hw173156834,,52-54 Bay Street,Apartment building,3.0,-33.882278,151.195326,a5724254,https://www.openstreetmap.org/way/173156834,1440,230,140,50,120,1310,1590
-hw173156837,Academy of Information Technology,"7 Kelly Street, Ultimo",Apartment building,3.0,-33.881962,151.195191,a5724254,https://www.openstreetmap.org/way/173156837,1420,260,120,70,140,1320,1550
+hw173156837,,"7 Kelly Street, Ultimo",Apartment building,3.0,-33.881962,151.195191,a5724254,https://www.openstreetmap.org/way/173156837,1420,260,120,70,140,1320,1550
 hw173156842,,,Residential building,4.0,-33.881055,151.195524,a5724254,https://www.openstreetmap.org/way/173156842,1340,360,30,40,250,1410,1510
 hw173156846,,,Residential building,4.0,-33.881593,151.194981,a5724254,https://www.openstreetmap.org/way/173156846,1410,310,100,60,170,1330,1510
 hw173157112,The Charlotte,558 Jones Street,Apartment building,5.0,-33.880936,151.198381,a5724254,https://www.openstreetmap.org/way/173157112,1130,180,20,260,400,1630,1700
@@ -982,7 +982,7 @@ hw270847872,,,Apartment building,4.0,-33.866059,151.221942,a5729458,https://www.
 hw270847874,Woolloomooloo Finger Wharf,6 Cowper Wharf Road,Apartment building,4.0,-33.868104,151.220769,a5729458,https://www.openstreetmap.org/way/270847874,720,150,230,310,470,710,1200
 hw271040460,,57 Cowper Wharf Roadway,Apartment building,3.0,-33.869525,151.221025,a5729458,https://www.openstreetmap.org/way/271040460,560,130,210,160,400,660,1360
 hw272771369,The Rex,50-58 Macleay Street,Apartment building,9.0,-33.872038,151.225493,a5728885,https://www.openstreetmap.org/way/272771369,410,60,150,280,180,260,1530
-hw273860547,Bezzina House,,Housing area / colony,,-33.968519,151.134,a5696690,https://www.openstreetmap.org/way/273860547,720,60,330,160,560,190,1970
+hw273860547,,,Housing area / colony,,-33.968519,151.134,a5696690,https://www.openstreetmap.org/way/273860547,720,60,330,160,560,190,1970
 hw273891001,Mars Court,24 Belgrave street,Apartment building,5.0,-33.965236,151.134147,a5696690,https://www.openstreetmap.org/way/273891001,370,20,190,160,230,150,1970
 hw273895244,Antonella Gardens,,Housing area / colony,,-33.968604,151.133311,a5696690,https://www.openstreetmap.org/way/273895244,720,40,380,220,560,220,2040
 hw280287386,Carinthia,,Apartment building,10.0,-33.872837,151.223441,a5729350,https://www.openstreetmap.org/way/280287386,210,140,270,310,50,300,1720
@@ -993,7 +993,7 @@ hw285609032,Hopetoun Quays,,Housing area / colony,,-33.852325,151.176793,a568094
 hw286722369,Forum Apartments,"1 Sergeants Lane, St Leonards",Residential building,33.0,-33.822309,151.194661,a5644806,https://www.openstreetmap.org/way/286722369,50,100,40,400,50,310,1760
 hw286832282,Destination Orana,"112-118 Talavera Road, Macquarie Park",Apartment building,28.0,-33.773578,151.11963,a5627375,https://www.openstreetmap.org/way/286832282,3470,30,320,420,360,170,6470
 hw288436565,Gracewood,,Apartment building,,-33.721118,150.94383,a5501713,https://www.openstreetmap.org/way/288436565,4900,240,510,1020,1000,930,
-hw290275678,Rhodes House,"1 Missenden Road, Camperdown",Apartment building,6.0,-33.886602,151.178686,a5688500,https://www.openstreetmap.org/way/290275678,1260,50,80,330,200,430,1590
+hw290275678,,"1 Missenden Road, Camperdown",Apartment building,6.0,-33.886602,151.178686,a5688500,https://www.openstreetmap.org/way/290275678,1260,50,80,330,200,430,1590
 hw290275956,,"43-57 Mallett Street, Camperdown",Apartment building,,-33.890604,151.177739,a5688500,https://www.openstreetmap.org/way/290275956,830,120,260,400,400,290,2020
 hw290275957,,"35-41 Mallett Street, Camperdown",Apartment building,,-33.890346,151.17763,a5688500,https://www.openstreetmap.org/way/290275957,860,140,240,370,380,300,1990
 hw290275997,Palladio,"154 Mallett Lane, Camperdown",Apartment building,,-33.89091,151.17852,a5688500,https://www.openstreetmap.org/way/290275997,790,40,290,470,390,220,2060
@@ -1250,7 +1250,7 @@ hw335295828,7 Gibbons Street,"7 Gibbons Street, Redfern",Apartment building,3.0,
 hw335687130,Quay Apartments,2 Phillip Street,Apartment building,27.0,-33.861759,151.212382,a5729534,https://www.openstreetmap.org/way/335687130,160,50,120,270,110,720,500
 hw335696958,Stamford Plaza,183 Kent Street,Apartment building,27.0,-33.862899,151.203456,a5729504,https://www.openstreetmap.org/way/335696958,410,100,40,260,280,1070,1240
 hw335696959,The Chelsea,"110 Sussex Street, Sydney",Apartment building,22.0,-33.868054,151.203812,a5729534,https://www.openstreetmap.org/way/335696959,290,120,300,660,170,860,1550
-hw335699132,Broughton House,181 Clarence Street,Apartment building,8.0,-33.868936,151.204874,a5729534,https://www.openstreetmap.org/way/335699132,340,30,330,550,230,760,1550
+hw335699132,,181 Clarence Street,Apartment building,8.0,-33.868936,151.204874,a5729534,https://www.openstreetmap.org/way/335699132,340,30,330,550,230,760,1550
 hw335699133,Windsor on Kent,365-377 Kent Street,Apartment building,24.0,-33.869553,151.204356,a5729534,https://www.openstreetmap.org/way/335699133,420,60,300,490,230,820,1640
 hw335844665,,"11 Rocklands Road, Wollstonecraft",Apartment building,3.0,-33.832872,151.19885,a5647291,https://www.openstreetmap.org/way/335844665,590,80,210,430,630,280,750
 hw335844811,,"1 Rocklands Road, Wollstonecraft",Apartment building,3.0,-33.833505,151.197706,a5647291,https://www.openstreetmap.org/way/335844811,510,30,130,550,740,410,630
@@ -1397,7 +1397,7 @@ hw390777498,,,Apartment building,,-33.837844,150.99992,a5550786,https://www.open
 hw392738551,,279 Alison Road,Apartment building,3.0,-33.914844,151.250394,a5707584,https://www.openstreetmap.org/way/392738551,2630,110,310,620,660,610,960
 hw396337091,,"612-622 King Street, Erskineville",Apartment building,2.0,-33.904685,151.18074,a5700654,https://www.openstreetmap.org/way/396337091,290,70,190,420,570,1420,3610
 hw396615996,,167-173 Parramatta Road,Apartment building,5.0,-33.86586,151.093046,a5680995,https://www.openstreetmap.org/way/396615996,620,210,200,730,480,800,3060
-hw396644794,Lachlan's Line Macquarie Park,,Housing area / colony,,-33.792386,151.134367,a5627375,https://www.openstreetmap.org/way/396644794,3720,110,50,370,100,1240,4820
+hw396644794,,,Housing area / colony,,-33.792386,151.134367,a5627375,https://www.openstreetmap.org/way/396644794,3720,110,50,370,100,1240,4820
 hw396644846,Arise Lane Cove Apartments,,Housing area / colony,,-33.804921,151.146646,a5646783,https://www.openstreetmap.org/way/396644846,3270,50,300,740,1730,2050,3560
 hw396814960,,"2 Pearl Street, Erskineville",Apartment building,6.0,-33.903256,151.186173,a5700654,https://www.openstreetmap.org/way/396814960,270,310,70,260,360,940,3480
 hw396814964,Eve Apartments,Erskineville,Apartment building,6.0,-33.90384,151.186077,a5700654,https://www.openstreetmap.org/way/396814964,330,250,80,320,360,930,3540
@@ -1425,7 +1425,7 @@ hw403996407,Rosedale,"212-216 Mona Vale Road, St Ives",Apartment building,5.0,-3
 hw404320395,,66 Ernest Street,Apartment building,6.0,-33.825826,151.203768,a5655194,https://www.openstreetmap.org/way/404320395,960,220,130,410,270,630,1650
 hw404846635,,,Apartment building,3.0,-33.889146,151.20886,a5724532,https://www.openstreetmap.org/way/404846635,1740,80,230,290,410,410,3030
 hw404846637,,,Apartment building,3.0,-33.889012,151.208225,a5724532,https://www.openstreetmap.org/way/404846637,1720,40,190,230,470,470,2970
-hw404846762,Marlborough House,"61 Marlborough Street, Surry Hills",Apartment building,8.0,-33.890024,151.211077,a5724532,https://www.openstreetmap.org/way/404846762,1870,110,150,410,210,180,3250
+hw404846762,,"61 Marlborough Street, Surry Hills",Apartment building,8.0,-33.890024,151.211077,a5724532,https://www.openstreetmap.org/way/404846762,1870,110,150,410,210,180,3250
 hw404847030,,,Apartment building,8.0,-33.890635,151.214385,a5724532,https://www.openstreetmap.org/way/404847030,1940,120,100,110,110,160,3190
 hw407085341,,,Residential building,4.0,-33.894987,151.199618,a3730769,https://www.openstreetmap.org/way/407085341,1270,40,120,440,90,1150,2960
 hw407732817,,30 Beach Street,Apartment building,,-33.913051,151.259469,a5707584,https://www.openstreetmap.org/way/407732817,2630,90,320,270,280,1260,270
@@ -1504,7 +1504,7 @@ hw414889474,Heonix Court,,Apartment building,3.0,-33.889019,151.199912,a3730769,
 hw414889479,,,Apartment building,,-33.894115,151.204573,a3730769,https://www.openstreetmap.org/way/414889479,1360,150,100,580,60,820,3140
 hw414927802,,,Apartment building,5.0,-33.894528,151.198681,a3730769,https://www.openstreetmap.org/way/414927802,1210,80,110,380,140,1170,2870
 hw414927804,,,Apartment building,4.0,-33.902163,151.204383,a5714805,https://www.openstreetmap.org/way/414927804,480,130,120,240,290,820,3870
-hw416931698,Top of Town,"227 Victoria Street, Darlinghurst",Apartment building,5.0,-33.876479,151.221561,a5726016,https://www.openstreetmap.org/way/416931698,230,40,80,290,180,440,1920
+hw416931698,,"227 Victoria Street, Darlinghurst",Apartment building,5.0,-33.876479,151.221561,a5726016,https://www.openstreetmap.org/way/416931698,230,40,80,290,180,440,1920
 hw418096738,Gateway,"3 Railway Parade, Burwood",Apartment building,2.0,-33.876818,151.100776,a5683360,https://www.openstreetmap.org/way/418096738,300,110,400,160,130,620,2820
 hw420148071,,219 Blaxland Road,Residential building,7.0,-33.810622,151.106293,a2074263,https://www.openstreetmap.org/way/420148071,1530,180,320,240,120,1250,2220
 hw420150187,,"15 Kooringa Road, Chatswood",Apartment building,3.0,-33.792959,151.19481,a5644858,https://www.openstreetmap.org/way/420150187,1380,40,350,610,60,990,2150
@@ -1731,7 +1731,7 @@ hw452712640,,30 Yarranabbe Road,Residential building,3.0,-33.871084,151.236714,a
 hw452712644,Clayton,34 Yarranabbe Road,Apartment building,4.0,-33.870958,151.236752,a5719088,https://www.openstreetmap.org/way/452712644,920,60,30,570,740,980,560
 hw452943844,,81-86 Courallie Avenue,Apartment building,,-33.859262,151.062627,a5682934,https://www.openstreetmap.org/way/452943844,920,630,60,900,890,2740,3120
 hw452945381,,81-86 Courallie Avenue,Apartment building,5.0,-33.860985,151.062236,a5682934,https://www.openstreetmap.org/way/452945381,830,800,60,760,900,2700,3310
-hw455426121,Lateral Residences,,Apartment building,1.0,-33.92867,150.918746,,https://www.openstreetmap.org/way/455426121,940,260,180,270,340,1460,4400
+hw455426121,,,Apartment building,1.0,-33.92867,150.918746,,https://www.openstreetmap.org/way/455426121,940,260,180,270,340,1460,4400
 hw455426122,,,Residential building,6.0,-33.928744,150.919228,,https://www.openstreetmap.org/way/455426122,910,310,150,240,330,1430,4360
 hw455426123,Liberty Tower,,Apartment building,4.0,-33.928883,150.918524,,https://www.openstreetmap.org/way/455426123,970,240,190,270,360,1490,4430
 hw456702751,,,Apartment building,3.0,-33.815656,151.105528,a2074263,https://www.openstreetmap.org/way/456702751,1430,130,240,410,290,720,1660
@@ -1800,7 +1800,7 @@ hw475575501,,"1 Dune Walk, Woolooware",Apartment building,12.0,-34.038591,151.13
 hw475575564,,"1 Foreshore Boulevard, Woolooware",Apartment building,12.0,-34.038543,151.138537,a2910864,https://www.openstreetmap.org/way/475575564,1140,60,100,610,320,2000,850
 hw477406425,Euro Towers,"141 Bathurst Street, Sydney",Apartment building,13.0,-33.87473,151.208572,a5729534,https://www.openstreetmap.org/way/477406425,200,90,230,290,200,670,1950
 hw477407278,Princeton,"308 Pitt Street, Sydney",Apartment building,35.0,-33.875218,151.208231,a5729534,https://www.openstreetmap.org/way/477407278,220,100,240,290,220,700,2010
-hw477408069,Castle Residences,"116 Bathurst Street, Sydney",Apartment building,,-33.874389,151.208712,a5729534,https://www.openstreetmap.org/way/477408069,190,70,240,300,180,660,1910
+hw477408069,,"116 Bathurst Street, Sydney",Apartment building,,-33.874389,151.208712,a5729534,https://www.openstreetmap.org/way/477408069,190,70,240,300,180,660,1910
 hw479478319,,"81 Ocean Street, Narrabeen",Apartment building,3.0,-33.716437,151.29956,a5617584,https://www.openstreetmap.org/way/479478319,,70,160,400,490,3540,100
 hw484293622,,,Apartment building,,-33.731318,151.079708,a5632801,https://www.openstreetmap.org/way/484293622,130,30,190,1070,70,1800,
 hw485494514,,39 Victor Street,Apartment building,9.0,-33.797307,151.182212,a5644858,https://www.openstreetmap.org/way/485494514,120,150,250,300,60,320,3260
@@ -1847,7 +1847,7 @@ hw503168293,,,Apartment building,8.0,-33.849677,151.031954,a5558591,https://www.
 hw503168294,,,Apartment building,15.0,-33.850613,151.032346,a5558591,https://www.openstreetmap.org/way/503168294,150,110,160,40,60,430,4430
 hw503168295,,,Apartment building,6.0,-33.850013,151.031733,a5558591,https://www.openstreetmap.org/way/503168295,130,100,200,50,10,350,4450
 hw503168296,,57-59 Queen Street,Apartment building,7.0,-33.849381,151.0312,a5558591,https://www.openstreetmap.org/way/503168296,150,70,250,130,60,280,4470
-hw504331827,38 Albert Avenue Residences,38C Albert Avenue,Apartment building,10.0,-33.797689,151.185399,a5644858,https://www.openstreetmap.org/way/504331827,410,110,170,350,110,30,3090
+hw504331827,,38C Albert Avenue,Apartment building,10.0,-33.797689,151.185399,a5644858,https://www.openstreetmap.org/way/504331827,410,110,170,350,110,30,3090
 hw505752495,Centrium Residential Apartments,18 Thomas Street,Apartment building,4.0,-33.798498,151.179915,a5644858,https://www.openstreetmap.org/way/505752495,150,130,230,220,200,540,3380
 hw506199651,Crown Gardens,"63 Crown Street, Woolloomooloo",Apartment building,15.0,-33.87328,151.216057,a5729458,https://www.openstreetmap.org/way/506199651,590,60,70,260,60,50,1680
 hw506199652,,,Apartment building,3.0,-33.873036,151.216073,a5729458,https://www.openstreetmap.org/way/506199652,590,60,90,240,90,70,1650
@@ -2000,8 +2000,8 @@ hw538095829,The Georgia,155 Kent Street,Apartment building,29.0,-33.86211,151.20
 hw538095830,Observatory Tower,168 Kent Street,Apartment building,36.0,-33.862185,151.204235,a5729504,https://www.openstreetmap.org/way/538095830,450,200,140,160,360,1060,1140
 hw538108141,The Summit,569-581 George Street,Apartment building,34.0,-33.876847,151.205376,a5729534,https://www.openstreetmap.org/way/538108141,390,200,270,340,110,970,2070
 hw538108142,Waldorf Apartments,57 Liverpool Street,Apartment building,20.0,-33.87647,151.205185,a5729534,https://www.openstreetmap.org/way/538108142,360,170,270,300,70,980,2040
-hw538108143,Lùmiere Residences,101 Bathurst Street,Apartment building,47.0,-33.87468,151.206308,a5729534,https://www.openstreetmap.org/way/538108143,130,140,370,120,140,880,2030
-hw538108145,Hyde Park Residences,12-24 College Street,Apartment building,30.0,-33.87562,151.212653,a5726016,https://www.openstreetmap.org/way/538108145,580,200,170,100,230,290,1960
+hw538108143,,101 Bathurst Street,Apartment building,47.0,-33.87468,151.206308,a5729534,https://www.openstreetmap.org/way/538108143,130,140,370,120,140,880,2030
+hw538108145,,12-24 College Street,Apartment building,30.0,-33.87562,151.212653,a5726016,https://www.openstreetmap.org/way/538108145,580,200,170,100,230,290,1960
 hw538108149,Aspect Tower,2a Cunningham Street,Apartment building,42.0,-33.878385,151.206809,a5724367,https://www.openstreetmap.org/way/538108149,540,100,310,490,110,890,2250
 hw538108151,Mosaic,420 Pitt Street,Apartment building,26.0,-33.879164,151.207519,a5724367,https://www.openstreetmap.org/way/538108151,630,30,210,470,200,870,2340
 hw538108153,,416-418 Pitt Street,Apartment building,4.0,-33.878962,151.207659,a5724367,https://www.openstreetmap.org/way/538108153,600,50,240,500,180,850,2350
@@ -2009,7 +2009,7 @@ hw538117160,Miramar Apartments,"398-408 Pitt Street, Haymarket",Apartment buildi
 hw538117161,North Apartments,91 Goulburn Street,Apartment building,12.0,-33.878343,151.208027,a5724367,https://www.openstreetmap.org/way/538117161,540,120,230,550,150,790,2350
 hw538117163,Castlereagh Tower,303-321 Castlereagh Street,Apartment building,38.0,-33.87901,151.208183,a5724367,https://www.openstreetmap.org/way/538117163,620,90,240,530,210,810,2400
 hw538119413,Common Apartments,,Apartment building,4.0,-33.8779,151.210835,a5729534,https://www.openstreetmap.org/way/538119413,610,120,50,400,190,530,2240
-hw538119421,King & Phillip Residences,148-160 Phillip Street,Apartment building,26.0,-33.86903,151.210835,a5729534,https://www.openstreetmap.org/way/538119421,570,40,290,420,180,230,1290
+hw538119421,,148-160 Phillip Street,Apartment building,26.0,-33.86903,151.210835,a5729534,https://www.openstreetmap.org/way/538119421,570,40,290,420,180,230,1290
 hw538375174,,"5-7 Terry Road, Dulwich Hill",Apartment building,2.0,-33.900088,151.13835,a5701498,https://www.openstreetmap.org/way/538375174,1070,510,160,540,550,1080,4260
 hw538376277,,"77 Weston Street, Dulwich Hill",Apartment building,1.0,-33.898755,151.13972,a5701498,https://www.openstreetmap.org/way/538376277,930,380,100,510,380,1110,4080
 hw538376280,,"55 Windsor Road, Dulwich Hill",Apartment building,1.0,-33.898415,151.1393,a5701498,https://www.openstreetmap.org/way/538376280,890,340,150,450,350,1050,4050
@@ -2021,7 +2021,7 @@ hw538834690,,"2-18 Edward Street, Summer Hill",Apartment building,3.0,-33.893213
 hw539881158,,38 Hickson Road,Apartment building,11.0,-33.86275,151.203139,a5729504,https://www.openstreetmap.org/way/539881158,440,110,50,260,290,1100,1260
 hw540509391,The Excelsior,,Apartment building,16.0,-33.881516,151.208989,a5724532,https://www.openstreetmap.org/way/540509391,910,50,150,490,250,920,2570
 hw540509393,Silkwood Apartment,,Apartment building,10.0,-33.881429,151.209473,a5724532,https://www.openstreetmap.org/way/540509393,910,70,190,540,270,890,2610
-hw540509394,Teachers Federation House,23-33 Mary Street,Apartment building,7.0,-33.881606,151.209857,a5724532,https://www.openstreetmap.org/way/540509394,940,100,160,500,270,870,2650
+hw540509394,,23-33 Mary Street,Apartment building,7.0,-33.881606,151.209857,a5724532,https://www.openstreetmap.org/way/540509394,940,100,160,500,270,870,2650
 hw540509397,105 Campbell Street,"105 Campbell Street, Surry Hills",Apartment building,5.0,-33.880718,151.211456,a5724532,https://www.openstreetmap.org/way/540509397,900,80,50,390,280,710,2540
 hw541446009,6-8 Poplar Street,,Apartment building,14.0,-33.878145,151.212826,a5724532,https://www.openstreetmap.org/way/541446009,750,60,190,360,40,410,2240
 hw541446010,Paramount Apartments,,Apartment building,13.0,-33.878033,151.212512,a5724532,https://www.openstreetmap.org/way/541446010,720,70,200,350,50,420,2230
@@ -2033,7 +2033,7 @@ hw541446016,The Marbury,,Apartment building,5.0,-33.878973,151.212743,a5724532,h
 hw541446018,23 Pelican Street,,Apartment building,15.0,-33.878674,151.213002,a5724532,https://www.openstreetmap.org/way/541446018,800,120,150,410,50,440,2290
 hw541446019,Madison,,Apartment building,15.0,-33.879157,151.213173,a5724532,https://www.openstreetmap.org/way/541446019,850,130,120,390,50,480,2340
 hw541446020,190 Riley Street,,Apartment building,15.0,-33.879459,151.214237,a5726016,https://www.openstreetmap.org/way/541446020,920,80,200,320,90,470,2370
-hw541446022,Darlington House,,Apartment building,15.0,-33.880033,151.214195,a5724532,https://www.openstreetmap.org/way/541446022,960,100,170,270,140,460,2430
+hw541446022,,,Apartment building,15.0,-33.880033,151.214195,a5724532,https://www.openstreetmap.org/way/541446022,960,100,170,270,140,460,2430
 hw541446024,Belgenny,389 Bourke Street,Apartment building,10.0,-33.881329,151.216433,a5724532,https://www.openstreetmap.org/way/541446024,930,70,280,160,190,260,2520
 hw541446025,Claridge Apartments,,Apartment building,10.0,-33.88174,151.217373,a5726016,https://www.openstreetmap.org/way/541446025,920,40,190,210,220,210,2460
 hw541634424,Joshua,33-47 Euston Road,Apartment building,4.0,-33.905209,151.192354,a2916624,https://www.openstreetmap.org/way/541634424,810,100,270,250,250,350,3780
@@ -2054,7 +2054,7 @@ hw541968534,Bridgeview,"24 Refinery Drive, Pyrmont",Apartment building,7.0,-33.8
 hw541968535,Clearwater,"32 Refinery Drive, Pyrmont",Apartment building,19.0,-33.866405,151.1892,a5724226,https://www.openstreetmap.org/way/541968535,1530,240,30,900,550,1040,740
 hw541968536,Escarpment,,Apartment building,8.0,-33.866779,151.189496,a5724226,https://www.openstreetmap.org/way/541968536,1510,220,40,860,500,1090,730
 hw541968537,Fleetview,Pyrmont,Apartment building,10.0,-33.866545,151.190522,a5724226,https://www.openstreetmap.org/way/541968537,1410,130,70,800,470,1140,820
-hr7757575,St Elizabeth Home,,Housing area / colony,,-33.738849,150.861409,a3046286,https://www.openstreetmap.org/relation/7757575,2630,130,350,570,2020,4160,
+hr7757575,,,Housing area / colony,,-33.738849,150.861409,a3046286,https://www.openstreetmap.org/relation/7757575,2630,130,350,570,2020,4160,
 hw543267727,,"38 Sutherland Street, Cremorne",Residential building,4.0,-33.826879,151.219215,a5655122,https://www.openstreetmap.org/way/543267727,1930,220,330,660,310,820,800
 hw543268361,,"22 Sutherland Street, Cremorne",Residential building,4.0,-33.826762,151.218826,a5655122,https://www.openstreetmap.org/way/543268361,1920,230,370,670,320,850,810
 hw543457001,655 King,"655 King Street, St Peters",Residential building,8.0,-33.907552,151.181067,a5698937,https://www.openstreetmap.org/way/543457001,50,130,190,550,780,1420,3930
@@ -2088,7 +2088,7 @@ hw543828730,Azure,8 Glen Street,Apartment building,15.0,-33.846442,151.210525,a2
 hw543828731,88 Alfred,88 Alfred Street South,Apartment building,15.0,-33.845523,151.210827,a2068546,https://www.openstreetmap.org/way/543828731,100,80,50,270,30,1720,370
 hw543828732,Portofino,94-96 Alfred Street South,Apartment building,15.0,-33.84531,151.210853,a2068546,https://www.openstreetmap.org/way/543828732,110,100,40,280,40,1700,360
 hw543828733,Harbourlights Apartments,102 Alfred Street South,Apartment building,14.0,-33.844655,151.210645,a2068546,https://www.openstreetmap.org/way/543828733,170,20,90,340,110,1640,320
-hw543828734,North Residences,118 Alfred Street South,Apartment building,16.0,-33.843887,151.210375,a2068546,https://www.openstreetmap.org/way/543828734,260,40,120,270,200,1550,290
+hw543828734,,118 Alfred Street South,Apartment building,16.0,-33.843887,151.210375,a2068546,https://www.openstreetmap.org/way/543828734,260,40,120,270,200,1550,290
 hw543831139,,80 Berry Street,Apartment building,21.0,-33.836922,151.209585,a5650497,https://www.openstreetmap.org/way/543831139,520,230,90,190,240,920,730
 hw543831140,The Harvard,237 Miller Street,Apartment building,16.0,-33.835159,151.208009,a5650497,https://www.openstreetmap.org/way/543831140,680,40,150,70,20,690,960
 hw543831141,McLaren Apartmants,39 McLaren Street,Apartment building,12.0,-33.835226,151.208361,a5650497,https://www.openstreetmap.org/way/543831141,670,70,150,40,50,720,930
@@ -2178,7 +2178,7 @@ hw547837911,,,Apartment building,8.0,-33.888115,151.207003,a5724532,https://www.
 hw547837912,,,Apartment building,6.0,-33.888375,151.206598,a5724532,https://www.openstreetmap.org/way/547837912,1650,40,150,110,490,630,2810
 hw547849636,Iglu Redfern,66 Regent Street,Apartment building,18.0,-33.892654,151.200087,a3730769,https://www.openstreetmap.org/way/547849636,1390,30,140,220,50,1180,2760
 hw547849641,The Platform Apartments,7 Carriageworks Way,Apartment building,5.0,-33.894398,151.189895,a5690596,https://www.openstreetmap.org/way/547849641,460,340,300,190,370,840,2560
-hw547849642,Alpha House,,Apartment building,12.0,-33.892867,151.186167,a5688724,https://www.openstreetmap.org/way/547849642,450,40,140,150,10,460,2330
+hw547849642,,,Apartment building,12.0,-33.892867,151.186167,a5688724,https://www.openstreetmap.org/way/547849642,450,40,140,150,10,460,2330
 hw547849643,Silo Aparments,1 Gladstone Street,Apartment building,12.0,-33.897794,151.175591,a5688724,https://www.openstreetmap.org/way/547849643,370,120,110,280,80,960,2820
 hw547858904,,334-338 Bay Street,Apartment building,9.0,-33.959395,151.153512,a5663426,https://www.openstreetmap.org/way/547858904,1750,60,140,260,80,1820,920
 hw547858905,,,Apartment building,10.0,-33.954708,151.137099,a5696673,https://www.openstreetmap.org/way/547858905,320,60,30,200,80,1350,2210
@@ -2312,7 +2312,7 @@ hw550278761,,,Residential building,3.0,-33.872079,151.221635,a5729458,https://ww
 hw550278769,,,Apartment building,3.0,-33.871455,151.22064,a5729458,https://www.openstreetmap.org/way/550278769,370,190,80,60,350,510,1550
 hw550279173,Astor Apartments,,Apartment building,3.0,-33.870346,151.219524,a5729458,https://www.openstreetmap.org/way/550279173,520,80,90,100,490,500,1400
 hw550369646,,,Apartment building,18.0,-33.816094,151.019383,a5634771,https://www.openstreetmap.org/way/550369646,1300,320,240,700,420,410,3050
-hw551522465,Garden House,"810 Elizabeth Street, Waterloo",Apartment building,6.0,-33.901003,151.206327,a5714805,https://www.openstreetmap.org/way/551522465,680,60,110,190,220,1040,3860
+hw551522465,,"810 Elizabeth Street, Waterloo",Apartment building,6.0,-33.901003,151.206327,a5714805,https://www.openstreetmap.org/way/551522465,680,60,110,190,220,1040,3860
 hw552022214,,,Apartment building,9.0,-33.798617,151.283928,,https://www.openstreetmap.org/way/552022214,,40,90,340,130,730,130
 hw552026774,Allegra,1 Raglan Street,Apartment building,10.0,-33.796097,151.286891,,https://www.openstreetmap.org/way/552026774,,170,210,100,290,1030,330
 hw552029274,,16 Pittwater Road,Apartment building,3.0,-33.795059,151.2854,,https://www.openstreetmap.org/way/552029274,,30,190,100,430,1130,320
@@ -2485,7 +2485,7 @@ hw554373510,,32 Lower Fort Street,Apartment building,3.0,-33.857076,151.206927,a
 hw554373511,,34 Lower Fort Street,Apartment building,3.0,-33.857167,151.206834,a5729503,https://www.openstreetmap.org/way/554373511,590,110,100,420,100,1360,820
 hw554373513,,38 Lower Fort Street,Apartment building,3.0,-33.857255,151.206745,a5729503,https://www.openstreetmap.org/way/554373513,590,110,80,400,100,1350,830
 hw554445041,Sirius,36-50 Cumberland Street,Apartment building,1.0,-33.857644,151.208035,a5729505,https://www.openstreetmap.org/way/554445041,480,210,70,440,220,1260,700
-hw554462358,Opera Residences,71 Macquarie Street,Apartment building,19.0,-33.861375,151.212814,a5729534,https://www.openstreetmap.org/way/554462358,190,90,140,270,170,760,440
+hw554462358,,71 Macquarie Street,Apartment building,19.0,-33.861375,151.212814,a5729534,https://www.openstreetmap.org/way/554462358,190,90,140,270,170,760,440
 hw554584206,Sonoma,,Housing area / colony,,-33.901313,151.206811,a5714805,https://www.openstreetmap.org/way/554584206,680,110,70,240,170,1060,3910
 hw554749396,,,Apartment building,1.0,-33.905637,151.182631,a5700654,https://www.openstreetmap.org/way/554749396,260,140,40,590,660,1250,3740
 hw554749397,,,Apartment building,2.0,-33.905557,151.182242,a5700654,https://www.openstreetmap.org/way/554749397,240,120,80,570,660,1280,3730
@@ -2501,7 +2501,7 @@ hw554818976,,88 Berry Street,Apartment building,8.0,-33.836622,151.209953,a56504
 hw554818978,,138 Walker Street,Apartment building,22.0,-33.836248,151.209,a5650497,https://www.openstreetmap.org/way/554818978,570,160,90,100,150,830,820
 hw554818980,,144 Walker Street,Apartment building,15.0,-33.836077,151.20904,a5650497,https://www.openstreetmap.org/way/554818980,590,150,100,80,140,820,820
 hw554818982,,144-152 Walker Street,Apartment building,7.0,-33.835938,151.209055,a5650497,https://www.openstreetmap.org/way/554818982,600,140,110,70,130,810,830
-hw554827354,Vantage Residences,229 Miller Street,Apartment building,20.0,-33.835558,151.208211,a5650497,https://www.openstreetmap.org/way/554827354,630,60,110,50,40,730,920
+hw554827354,,229 Miller Street,Apartment building,20.0,-33.835558,151.208211,a5650497,https://www.openstreetmap.org/way/554827354,630,60,110,50,40,730,920
 hw554827358,The Miller,221 Miller Street,Apartment building,22.0,-33.835782,151.208049,a5650497,https://www.openstreetmap.org/way/554827358,610,60,80,80,60,730,920
 hw554979748,,153 Blues Point Road,Apartment building,2.0,-33.843725,151.20484,a5650433,https://www.openstreetmap.org/way/554979748,370,30,140,180,70,1340,210
 hw554979749,,155 Blues Point Road,Apartment building,2.0,-33.843611,151.204871,a5650433,https://www.openstreetmap.org/way/554979749,360,40,140,170,60,1330,210
@@ -2752,7 +2752,7 @@ hw556160669,,80 Enmore Road,Apartment building,3.0,-33.898853,151.175425,a568872
 hw556190170,,,Apartment building,3.0,-33.898488,151.175479,a5688724,https://www.openstreetmap.org/way/556190170,390,60,180,290,30,1030,2890
 hw556198222,,,Apartment building,6.0,-33.880864,151.209352,a5724532,https://www.openstreetmap.org/way/556198222,840,50,170,540,330,850,2570
 hw556198224,,,Apartment building,5.0,-33.880617,151.20933,a5724532,https://www.openstreetmap.org/way/556198224,820,60,180,540,350,830,2560
-hw556198233,Golf House,216-228A Elizabeth Street,Apartment building,,-33.880543,151.209129,a5724532,https://www.openstreetmap.org/way/556198233,800,50,160,530,360,840,2540
+hw556198233,,216-228A Elizabeth Street,Apartment building,,-33.880543,151.209129,a5724532,https://www.openstreetmap.org/way/556198233,800,50,160,530,360,840,2540
 hw556211486,,,Apartment building,5.0,-33.879734,151.210496,a5724532,https://www.openstreetmap.org/way/556211486,760,80,150,520,300,680,2440
 hw556211490,,,Apartment building,6.0,-33.880093,151.21114,a5724532,https://www.openstreetmap.org/way/556211490,830,40,100,450,260,670,2470
 hw556211491,,,Apartment building,6.0,-33.881095,151.210323,a5724532,https://www.openstreetmap.org/way/556211491,900,130,110,470,340,810,2590
@@ -2830,7 +2830,7 @@ hw556726909,Monarco Block D,,Apartment building,,-33.807413,150.980322,a2914778,
 hw556726910,Monarco Block C,,Apartment building,,-33.807505,150.981186,a2914778,https://www.openstreetmap.org/way/556726910,640,120,60,350,470,540,3120
 hw556844001,,,Apartment building,11.0,-33.87409,151.222573,a5729350,https://www.openstreetmap.org/way/556844001,50,50,160,370,40,330,1800
 hw556844021,,,Apartment building,3.0,-33.874153,151.221764,a5729350,https://www.openstreetmap.org/way/556844021,60,110,90,360,90,400,1860
-hw556844028,Bashful House,110 Brougham Street,Apartment building,4.0,-33.87372,151.2219,a5729350,https://www.openstreetmap.org/way/556844028,90,120,100,310,110,400,1820
+hw556844028,,110 Brougham Street,Apartment building,4.0,-33.87372,151.2219,a5729350,https://www.openstreetmap.org/way/556844028,90,120,100,310,110,400,1820
 hw556844035,,,Residential building,5.0,-33.873335,151.221928,a5729350,https://www.openstreetmap.org/way/556844035,130,140,120,270,140,400,1780
 hw556844038,,,Residential building,3.0,-33.873166,151.221928,a5729350,https://www.openstreetmap.org/way/556844038,150,150,140,260,150,410,1770
 hw556844044,,,Residential building,3.0,-33.873031,151.222004,a5729350,https://www.openstreetmap.org/way/556844044,160,160,150,250,160,410,1750
@@ -2872,7 +2872,7 @@ hw557316583,Corrowong,1 Earl Place,Apartment building,3.0,-33.872524,151.22349,a
 hw557316585,Kentwood Court,"3 Earl Place, Potts Point",Residential building,3.0,-33.872626,151.223487,a5729350,https://www.openstreetmap.org/way/557316585,240,140,270,290,60,310,1710
 hw557316589,Springfield Tower,2 Springfield Avenue,Apartment building,14.0,-33.872276,151.223575,a5729350,https://www.openstreetmap.org/way/557316589,280,120,280,270,90,330,1710
 hw557316596,Springfield Palms,12 Springfield Mall,Residential building,4.0,-33.872342,151.223995,a5729350,https://www.openstreetmap.org/way/557316596,290,80,240,280,80,300,1670
-hw557316598,St James House,12a Springfield Mall,Residential building,4.0,-33.872398,151.224079,a5729350,https://www.openstreetmap.org/way/557316598,290,80,230,280,70,290,1660
+hw557316598,,12a Springfield Mall,Residential building,4.0,-33.872398,151.224079,a5729350,https://www.openstreetmap.org/way/557316598,290,80,230,280,70,290,1660
 hw557316600,,27 Orwell Street,Residential building,4.0,-33.872417,151.224181,a5729350,https://www.openstreetmap.org/way/557316600,290,70,220,290,70,280,1650
 hw557316602,The Springfield,,Apartment building,4.0,-33.872441,151.22431,a5729350,https://www.openstreetmap.org/way/557316602,300,60,210,290,80,270,1640
 hw557316606,Regents Court,18 Springfield Avenue,Apartment building,5.0,-33.872596,151.224068,a5729350,https://www.openstreetmap.org/way/557316606,270,80,220,310,50,270,1660
@@ -3977,7 +3977,7 @@ hw579840815,Bayside Manor,9 Clement Street,Apartment building,6.0,-33.875282,151
 hw579840816,,76 Roslyn Gardens,Apartment building,9.0,-33.875116,151.226851,a5728909,https://www.openstreetmap.org/way/579840816,430,150,140,500,360,110,1410
 hw579840817,,68-70 Roslyn Gardens,Apartment building,7.0,-33.874855,151.227144,a5728909,https://www.openstreetmap.org/way/579840817,460,180,110,540,340,110,1380
 hw579840818,,,Residential building,7.0,-33.874923,151.227254,a5728909,https://www.openstreetmap.org/way/579840818,470,170,100,540,340,120,1370
-hw579840819,Westerham House,66 Roslyn Gardens,Apartment building,5.0,-33.874648,151.227194,a5728909,https://www.openstreetmap.org/way/579840819,460,200,110,560,320,100,1380
+hw579840819,,66 Roslyn Gardens,Apartment building,5.0,-33.874648,151.227194,a5728909,https://www.openstreetmap.org/way/579840819,460,200,110,560,320,100,1380
 hw579840820,,60 Roslyn Gardens,Residential building,4.0,-33.874515,151.227349,a5728909,https://www.openstreetmap.org/way/579840820,470,210,90,580,300,120,1360
 hw579840821,Aquarius,50 Roslyn Gardens,Apartment building,9.0,-33.874437,151.22753,a5728909,https://www.openstreetmap.org/way/579840821,490,210,70,600,280,130,1340
 hw579840823,Lakemount,46 Roslyn Gardens,Residential building,4.0,-33.874125,151.227456,a5728909,https://www.openstreetmap.org/way/579840823,480,240,50,580,250,130,1350
@@ -4057,7 +4057,7 @@ hw580026983,Blair,74 Elizabeth Bay Road,Apartment building,4.0,-33.871968,151.22
 hw580026985,The Levens,29-33 Ithaca Road,Residential building,3.0,-33.871781,151.228349,a5728885,https://www.openstreetmap.org/way/580026985,640,30,100,460,60,350,1280
 hw580026988,Marana,,Residential building,9.0,-33.871609,151.22829,a5728885,https://www.openstreetmap.org/way/580026988,640,50,90,450,80,370,1280
 hw580026990,,19 Ithaca Road,Apartment building,9.0,-33.871253,151.228034,a5728885,https://www.openstreetmap.org/way/580026990,650,100,80,410,120,390,1310
-hw580026994,Regency House,29 Ithaca Road,Apartment building,6.0,-33.870876,151.228198,a5728885,https://www.openstreetmap.org/way/580026994,680,130,120,410,150,430,1310
+hw580026994,,29 Ithaca Road,Apartment building,6.0,-33.870876,151.228198,a5728885,https://www.openstreetmap.org/way/580026994,680,130,120,410,150,430,1310
 hw580026996,,27 Billyard Avenue,Apartment building,4.0,-33.870784,151.227884,a5728885,https://www.openstreetmap.org/way/580026996,660,150,110,380,180,430,1340
 hw580026997,Caversham Court,25 Billyard Avenue,Apartment building,6.0,-33.870748,151.227719,a5728885,https://www.openstreetmap.org/way/580026997,660,160,100,360,190,430,1350
 hw580026998,Melrose,23A Billyard Avenue,Apartment building,4.0,-33.87065,151.227507,a5728885,https://www.openstreetmap.org/way/580026998,650,180,110,340,210,430,1370
@@ -4822,7 +4822,7 @@ hw610200569,,,Apartment building,1.0,-33.966469,151.101457,a5693195,https://www.
 hw610200570,,,Apartment building,1.0,-33.966422,151.10134,a5693195,https://www.openstreetmap.org/way/610200570,160,40,70,540,80,250,2800
 hw610200571,,,Apartment building,1.0,-33.966354,151.101229,a5693195,https://www.openstreetmap.org/way/610200571,170,40,90,550,70,230,2800
 hw610200572,,273 Forest Road,Apartment building,1.0,-33.966278,151.101172,a5693195,https://www.openstreetmap.org/way/610200572,180,50,90,550,60,230,2800
-hw610200573,Willeth House,,Apartment building,2.0,-33.966183,151.101017,a5693195,https://www.openstreetmap.org/way/610200573,200,60,110,540,40,210,2800
+hw610200573,,,Apartment building,2.0,-33.966183,151.101017,a5693195,https://www.openstreetmap.org/way/610200573,200,60,110,540,40,210,2800
 hw610200582,,,Apartment building,4.0,-33.965101,151.100599,a5693195,https://www.openstreetmap.org/way/610200582,310,110,220,440,20,80,2880
 hw610200585,,,Apartment building,2.0,-33.965452,151.101084,a5693195,https://www.openstreetmap.org/way/610200585,260,50,170,460,40,140,2870
 hw610200587,,,Apartment building,1.0,-33.965369,151.101008,a5693195,https://www.openstreetmap.org/way/610200587,270,60,180,460,50,130,2880
@@ -4924,7 +4924,7 @@ hw613577355,,,Apartment building,3.0,-33.911287,151.180617,a5698937,https://www.
 hw613577368,,84-88 Princes Highway,Apartment building,4.0,-33.911551,151.180233,a5698937,https://www.openstreetmap.org/way/613577368,480,50,280,390,850,1640,4050
 hw613585415,,,Apartment building,2.0,-33.911196,151.181067,a5698937,https://www.openstreetmap.org/way/613585415,440,80,250,480,900,1560,4100
 hw613585418,,,Apartment building,4.0,-33.911938,151.180993,a5698937,https://www.openstreetmap.org/way/613585418,520,120,330,440,930,1600,4020
-hw613585419,Eugena's Apartments,,Apartment building,3.0,-33.912104,151.180985,a5698937,https://www.openstreetmap.org/way/613585419,540,130,350,430,940,1610,4000
+hw613585419,,,Apartment building,3.0,-33.912104,151.180985,a5698937,https://www.openstreetmap.org/way/613585419,540,130,350,430,940,1610,4000
 hw613585420,Prosperity Apartment,,Apartment building,3.0,-33.912255,151.180991,a5698937,https://www.openstreetmap.org/way/613585420,550,150,360,430,950,1620,3990
 hw613585426,,,Apartment building,3.0,-33.91297,151.180896,a5698937,https://www.openstreetmap.org/way/613585426,630,190,410,410,980,1670,3910
 hw613960927,,"23 Edward Street, Summer Hill",Apartment building,,-33.894578,151.141379,a5701098,https://www.openstreetmap.org/way/613960927,520,90,100,450,170,1130,3590
@@ -5424,7 +5424,7 @@ hw623714094,,,Apartment building,2.0,-33.888968,151.1956,a5719124,https://www.op
 hw623714096,,,Apartment building,3.0,-33.888921,151.195701,a5719124,https://www.openstreetmap.org/way/623714096,1270,110,110,370,270,1140,2200
 hw623714111,,,Apartment building,2.0,-33.889589,151.19563,a5719124,https://www.openstreetmap.org/way/623714111,1210,170,100,330,200,1140,2260
 hw623714115,,,Apartment building,2.0,-33.889441,151.195828,a5719124,https://www.openstreetmap.org/way/623714115,1240,140,110,320,210,1150,2250
-hw623737089,Sir Thomas Mitchell's Mansions,,Apartment building,3.0,-33.893252,151.272496,a5709558,https://www.openstreetmap.org/way/623737089,2230,70,100,660,320,1390,550
+hw623737089,,,Apartment building,3.0,-33.893252,151.272496,a5709558,https://www.openstreetmap.org/way/623737089,2230,70,100,660,320,1390,550
 hw623962116,,,Apartment building,4.0,-33.891885,151.272412,a5709558,https://www.openstreetmap.org/way/623962116,2210,100,190,560,180,1490,520
 hw623962117,,,Apartment building,4.0,-33.89167,151.272589,a5709558,https://www.openstreetmap.org/way/623962117,2230,120,210,530,150,1520,500
 hw623962118,,,Apartment building,1.0,-33.891732,151.272403,a5709558,https://www.openstreetmap.org/way/623962118,2210,120,210,550,170,1500,520
@@ -5675,7 +5675,7 @@ hw659471949,,1B Burroway Road,Apartment building,9.0,-33.823281,151.0787,a563854
 hw661083084,Aloha,"55 Kurnell Road, Cronulla",Apartment building,2.0,-34.047385,151.149837,,https://www.openstreetmap.org/way/661083084,530,70,180,400,560,570,710
 hw661083538,,"53 Kurnell Road, Cronulla",Apartment building,2.0,-34.04727,151.149924,,https://www.openstreetmap.org/way/661083538,540,50,170,400,570,580,710
 hw661083685,,"57 Kurnell Road, Cronulla",Apartment building,2.0,-34.047503,151.149802,,https://www.openstreetmap.org/way/661083685,530,80,190,400,550,570,710
-hw661756613,Dalley's House,,Housing area / colony,,-33.818253,151.19611,a5655233,https://www.openstreetmap.org/way/661756613,500,450,210,400,520,530,2230
+hw661756613,,,Housing area / colony,,-33.818253,151.19611,a5655233,https://www.openstreetmap.org/way/661756613,500,450,210,400,520,530,2230
 hw662757211,The Stacks,,Housing area / colony,,-33.910261,151.1809,a5698937,https://www.openstreetmap.org/way/662757211,330,110,150,520,850,1530,4200
 hw662757216,Secret Garden,19-21 Eve Street,Apartment building,,-33.905198,151.185534,a5700654,https://www.openstreetmap.org/way/662757216,470,140,140,470,420,980,3690
 hw662757220,,,Apartment building,,-33.904725,151.186768,a5700654,https://www.openstreetmap.org/way/662757220,440,140,190,340,300,860,3650
@@ -6001,7 +6001,7 @@ hw683271249,Low Cost Student Accommodation,"40 Coogee Bay Road, Randwick",Reside
 hw683271250,,"38 Coogee Bay Road, Randwick",Residential building,3.0,-33.918468,151.24523,a3694935,https://www.openstreetmap.org/way/683271250,3040,80,360,80,520,440,1210
 hw683272397,,"36 Coogee Bay Road, Randwick",Apartment building,6.0,-33.918345,151.244915,a3694935,https://www.openstreetmap.org/way/683272397,3030,110,330,50,480,410,1240
 hw683272398,,"32 Coogee Bay Road, Randwick",Apartment building,6.0,-33.918073,151.244938,a3694935,https://www.openstreetmap.org/way/683272398,3000,130,320,40,470,400,1250
-hw683272399,St Basil's Aged Care,"Coogee Bay Road, Randwick",Residential building,7.0,-33.918797,151.244677,a3694935,https://www.openstreetmap.org/way/683272399,3080,120,320,80,490,410,1260
+hw683272399,,"Coogee Bay Road, Randwick",Residential building,7.0,-33.918797,151.244677,a3694935,https://www.openstreetmap.org/way/683272399,3080,120,320,80,490,410,1260
 hw683272402,,"43 Coogee Bay Road, Randwick",Apartment building,4.0,-33.919013,151.245156,a3694935,https://www.openstreetmap.org/way/683272402,3100,70,370,120,540,460,1210
 hw683272403,,"45 Coogee Bay Road, Randwick",Apartment building,3.0,-33.919011,151.245284,a3694935,https://www.openstreetmap.org/way/683272403,3100,60,380,130,550,470,1200
 hw683272405,,"47 Coogee Bay Road, Randwick",Apartment building,5.0,-33.919064,151.245399,a3694935,https://www.openstreetmap.org/way/683272405,3110,50,390,140,570,490,1190
@@ -6128,7 +6128,7 @@ hw685384290,,,Apartment building,2.0,-33.928431,151.254955,a5705338,https://www.
 hw685384293,,,Apartment building,,-33.927653,151.255879,a5707584,https://www.openstreetmap.org/way/685384293,4110,100,50,650,860,1830,810
 hw685467409,,"791-795 Botany Road, Rosebery",Apartment building,5.0,-33.918128,151.200177,a5713879,https://www.openstreetmap.org/way/685467409,1320,120,410,330,180,1520,4160
 hw685467410,,"797 Botany Road, Rosebery",Apartment building,5.0,-33.918501,151.200333,a5713879,https://www.openstreetmap.org/way/685467410,1310,140,380,310,210,1570,4130
-hw685547234,Metro West Residences,,Housing area / colony,,-33.807539,151.025151,a5634771,https://www.openstreetmap.org/way/685547234,2140,330,450,720,870,1450,2490
+hw685547234,,,Housing area / colony,,-33.807539,151.025151,a5634771,https://www.openstreetmap.org/way/685547234,2140,330,450,720,870,1450,2490
 hw685840364,Newington,,Housing area / colony,,-33.834857,151.05815,a3189757,https://www.openstreetmap.org/way/685840364,2720,120,120,740,180,3180,1620
 hw685840366,Newington,,Housing area / colony,,-33.83979,151.054219,a3189757,https://www.openstreetmap.org/way/685840366,2240,110,100,210,650,2610,2100
 hw686122538,,203 Ocean Street,Apartment building,2.0,-33.706076,151.303871,a5617584,https://www.openstreetmap.org/way/686122538,,80,130,860,870,2330,100
@@ -6157,7 +6157,7 @@ hw696662455,,19-21 Everton Road,Apartment building,9.0,-33.87163,151.095445,a568
 hw697034807,,91 Glenayr Avenue,Apartment building,3.0,-33.885868,151.272951,a5709558,https://www.openstreetmap.org/way/697034807,2340,40,50,230,420,2050,760
 hw697073895,The Corner Bondi Beach,84 Curlewis Street,Apartment building,3.0,-33.887371,151.272243,a5709558,https://www.openstreetmap.org/way/697073895,2240,10,230,380,250,1870,690
 hw697566303,,,Apartment building,,-33.873888,151.096583,a5683354,https://www.openstreetmap.org/way/697566303,330,140,200,380,240,240,2990
-hw697666683,The Archwood Residences,,Housing area / colony,,-33.787396,151.180867,a5646311,https://www.openstreetmap.org/way/697666683,460,110,340,360,790,380,2700
+hw697666683,,,Housing area / colony,,-33.787396,151.180867,a5646311,https://www.openstreetmap.org/way/697666683,460,110,340,360,790,380,2700
 hw697667230,,5 Demeter Street,Apartment building,,-33.686352,150.916598,,https://www.openstreetmap.org/way/697667230,4440,170,870,920,210,4790,
 hw697667231,,3 Demeter Street,Apartment building,,-33.686411,150.916099,,https://www.openstreetmap.org/way/697667231,4390,200,850,880,250,4820,
 hw697667232,,1 Demeter Street,Apartment building,,-33.686587,150.915623,,https://www.openstreetmap.org/way/697667232,4350,240,810,840,300,4830,
@@ -6601,7 +6601,7 @@ hw787887486,,,Apartment building,,-33.77505,151.126633,a5627375,https://www.open
 hw787887487,,,Apartment building,,-33.775183,151.12632,a5627375,https://www.openstreetmap.org/way/787887487,3370,230,370,960,440,800,6440
 hw787887488,,,Apartment building,,-33.775446,151.126233,a5627375,https://www.openstreetmap.org/way/787887488,3390,230,370,950,420,800,6410
 hw787887489,,,Apartment building,,-33.775671,151.126544,a5627375,https://www.openstreetmap.org/way/787887489,3390,200,340,980,430,830,6390
-hw788740027,Art House,"9 Hutchinson Street, St Peters",Apartment building,3.0,-33.909588,151.179622,a5698937,https://www.openstreetmap.org/way/788740027,270,170,70,490,720,1610,4140
+hw788740027,,"9 Hutchinson Street, St Peters",Apartment building,3.0,-33.909588,151.179622,a5698937,https://www.openstreetmap.org/way/788740027,270,170,70,490,720,1610,4140
 hw788900629,,,Residential building,3.0,-33.887729,151.27839,a5709558,https://www.openstreetmap.org/way/788900629,2790,160,140,140,300,2210,400
 hw788900630,,44 Ramsgate Avenue,Residential building,3.0,-33.887588,151.278226,a5709558,https://www.openstreetmap.org/way/788900630,2780,160,130,130,300,2210,410
 hw788900631,,40-42 Ramsgate Avenue,Residential building,3.0,-33.887422,151.278089,a5709558,https://www.openstreetmap.org/way/788900631,2770,170,130,110,300,2210,430
@@ -6969,7 +6969,7 @@ hw812806794,,47-49 Archer Street,Apartment building,2.0,-33.797932,151.186778,a5
 hw812806803,,37 Archer Street,Apartment building,2.0,-33.798177,151.186887,a5644858,https://www.openstreetmap.org/way/812806803,560,70,260,460,260,130,3040
 hw812806804,,37 Archer Street,Apartment building,2.0,-33.798328,151.186961,a5644858,https://www.openstreetmap.org/way/812806804,560,60,260,480,270,140,3050
 hw812806809,,3 McIntosh Street,Apartment building,4.0,-33.79424,151.181367,a5644858,https://www.openstreetmap.org/way/812806809,360,80,100,180,60,520,3080
-hw812806811,St Andrew's Lodge,9 Kirk Street,Apartment building,3.0,-33.794071,151.182911,a5644858,https://www.openstreetmap.org/way/812806811,420,70,230,80,100,470,2960
+hw812806811,,9 Kirk Street,Apartment building,3.0,-33.794071,151.182911,a5644858,https://www.openstreetmap.org/way/812806811,420,70,230,80,100,470,2960
 hw812806812,,7 Kirk Street,Apartment building,3.0,-33.793961,151.183248,a5644858,https://www.openstreetmap.org/way/812806812,450,100,260,90,130,470,2930
 hw812806813,,42 View Street,Apartment building,5.0,-33.791468,151.179415,a5644858,https://www.openstreetmap.org/way/812806813,680,100,70,470,400,160,3040
 hw812806814,,2 Findlay Avenue,Apartment building,,-33.788636,151.179575,a5646311,https://www.openstreetmap.org/way/812806814,510,50,250,540,680,200,2870
@@ -7184,7 +7184,7 @@ hw828039981,,,Apartment building,,-33.960075,151.155021,a5663426,https://www.ope
 hw828039982,,28 Princess Street,Apartment building,,-33.959577,151.154827,a5663426,https://www.openstreetmap.org/way/828039982,1870,100,50,370,40,1920,890
 hw828286602,Amandine,417 Glebe Point Road,Apartment building,,-33.873897,151.182673,a5720618,https://www.openstreetmap.org/way/828286602,2230,60,70,310,440,1590,220
 hw828286606,,230 Glebe Point Road,Apartment building,4.0,-33.875952,151.183646,a5720618,https://www.openstreetmap.org/way/828286606,2160,20,240,290,210,1420,440
-hw828286607,Paxton House,232 Glebe Point Road,Apartment building,,-33.875851,151.183534,a5720618,https://www.openstreetmap.org/way/828286607,2170,20,260,280,220,1430,420
+hw828286607,,232 Glebe Point Road,Apartment building,,-33.875851,151.183534,a5720618,https://www.openstreetmap.org/way/828286607,2170,20,260,280,220,1430,420
 hw828286608,Turin,232D Glebe Point Road,Apartment building,,-33.875551,151.183338,a5720618,https://www.openstreetmap.org/way/828286608,2180,50,260,270,260,1460,390
 hw828286609,,232C Glebe Point Road,Apartment building,,-33.875633,151.183328,a5720618,https://www.openstreetmap.org/way/828286609,2180,40,270,270,250,1450,400
 hw828286610,,232B Glebe Point Road,Apartment building,,-33.875675,151.183349,a5720618,https://www.openstreetmap.org/way/828286610,2180,40,270,270,250,1450,400
@@ -7234,7 +7234,7 @@ hw830723595,,3 Cook Street,Apartment building,,-33.874207,151.183411,a5720618,ht
 hw830723596,Camelot,1 Cook Street,Apartment building,,-33.874277,151.183195,a5720618,https://www.openstreetmap.org/way/830723596,2190,70,120,320,380,1600,250
 hw831017586,Pavilions on the Bay,,Housing area / colony,,-33.871716,151.181211,a5720618,https://www.openstreetmap.org/way/831017586,2360,80,100,480,580,1340,200
 hw831157100,Elouera Gardens,"53 Ocean Avenue, Double Bay",Apartment building,7.0,-33.87516,151.23921,a5718744,https://www.openstreetmap.org/way/831157100,540,220,190,150,530,500,330
-hw831161470,Hanover House,"37 Ocean Avenue, Double Bay",Apartment building,7.0,-33.876118,151.238864,a5718744,https://www.openstreetmap.org/way/831161470,430,300,190,230,420,480,420
+hw831161470,,"37 Ocean Avenue, Double Bay",Apartment building,7.0,-33.876118,151.238864,a5718744,https://www.openstreetmap.org/way/831161470,430,300,190,230,420,480,420
 hw831161471,,14 Greenoaks Avenue,Apartment building,6.0,-33.875644,151.238468,a5718744,https://www.openstreetmap.org/way/831161471,450,250,230,230,450,540,410
 hw831161472,,"19 Cooper Street, Double Bay",Apartment building,3.0,-33.876869,151.23921,a5718744,https://www.openstreetmap.org/way/831161472,390,210,170,270,360,430,470
 hw831161473,,"26 Ocean Avenue, Double Bay",Apartment building,3.0,-33.876727,151.239308,a5718744,https://www.openstreetmap.org/way/831161473,400,220,160,250,380,430,450
@@ -7372,7 +7372,7 @@ hw833461118,,20A Greenoaks Avenue,Apartment building,3.0,-33.876873,151.238153,a
 hw833461119,,16 Greenoaks Avenue,Apartment building,4.0,-33.876386,151.238451,a5718744,https://www.openstreetmap.org/way/833461119,380,280,230,230,370,510,470
 hw833461133,Kyalla,65 Darling Point Road,Apartment building,3.0,-33.873998,151.237274,a5719088,https://www.openstreetmap.org/way/833461133,590,90,100,340,490,720,440
 hw833461137,,8 Marathon Road,Apartment building,6.0,-33.873739,151.239835,a5719088,https://www.openstreetmap.org/way/833461137,700,170,170,150,640,560,210
-hw833694745,Bay Residences,,Apartment building,4.0,-33.87766,151.241245,a5718744,https://www.openstreetmap.org/way/833694745,500,130,170,320,250,240,480
+hw833694745,,,Apartment building,4.0,-33.87766,151.241245,a5718744,https://www.openstreetmap.org/way/833694745,500,130,170,320,250,240,480
 hw833694761,,22 Guilfoyle Avenue,Apartment building,4.0,-33.876349,151.240359,a5718744,https://www.openstreetmap.org/way/833694761,510,230,50,170,400,350,360
 hw833694766,,20 Guilfoyle Avenue,Apartment building,3.0,-33.876359,151.240571,a5718744,https://www.openstreetmap.org/way/833694766,520,220,40,170,380,330,360
 hw833704407,,4 South Avenue,Apartment building,3.0,-33.876694,151.239916,a5718744,https://www.openstreetmap.org/way/833704407,450,220,110,220,410,370,420
@@ -7445,7 +7445,7 @@ hw835916094,,305-307 Glebe Point Road,Apartment building,,-33.877751,151.185639,
 hw835916114,Glebe Lodge,214 Glebe Point Road,Apartment building,,-33.876897,151.18433,a5720618,https://www.openstreetmap.org/way/835916114,2110,70,120,300,90,1310,550
 hw835948404,Serene Cove,29 Sutherland Crescent,Apartment building,7.0,-33.870835,151.240611,a5719088,https://www.openstreetmap.org/way/835948404,1020,200,310,450,900,810,310
 hw835948405,,23 Sutherland Crescent,Residential building,5.0,-33.870352,151.240794,a5719088,https://www.openstreetmap.org/way/835948405,1080,170,350,500,950,850,360
-hw835948417,Norfolk House,1 Sutherland Crescent,Apartment building,8.0,-33.869056,151.24069,a5719088,https://www.openstreetmap.org/way/835948417,1210,40,250,640,1090,990,500
+hw835948417,,1 Sutherland Crescent,Apartment building,8.0,-33.869056,151.24069,a5719088,https://www.openstreetmap.org/way/835948417,1210,40,250,640,1090,990,500
 hw835948418,,12 Etham Avenue,Apartment building,9.0,-33.868778,151.240681,a5719088,https://www.openstreetmap.org/way/835948418,1240,40,220,670,1120,1020,530
 hw835948419,,10 Etham Avenue,Apartment building,9.0,-33.868469,151.240494,a5719088,https://www.openstreetmap.org/way/835948419,1260,50,180,710,1150,1060,560
 hw835948420,,,Apartment building,5.0,-33.868253,151.240215,a5719088,https://www.openstreetmap.org/way/835948420,1280,70,150,740,1140,1090,590
@@ -7499,8 +7499,8 @@ hr11495081,,"137-141 Broad Arrow Road, Riverwood",Apartment building,,-33.94949,
 hw836706386,,,Apartment building,2.0,-33.874739,151.244,a5718744,https://www.openstreetmap.org/way/836706386,880,230,240,290,420,320,100
 hw836706388,,"William Street, Double Bay",Apartment building,3.0,-33.874899,151.244213,a5718744,https://www.openstreetmap.org/way/836706388,890,210,220,310,410,300,120
 hw836706390,Miramar Flats,"10-12 Stafford Place, Double Bay",Apartment building,2.0,-33.874543,151.24435,a5718744,https://www.openstreetmap.org/way/836706390,920,210,210,330,450,340,80
-hw836706391,Stafford House,"18 Stafford Place, Double Bay",Apartment building,3.0,-33.874483,151.24458,a5718744,https://www.openstreetmap.org/way/836706391,940,190,190,350,460,350,80
-hw836706392,Windsor House,"26 Stafford Place, Double Bay",Apartment building,3.0,-33.874512,151.244867,a5718744,https://www.openstreetmap.org/way/836706392,960,170,160,380,460,360,100
+hw836706391,,"18 Stafford Place, Double Bay",Apartment building,3.0,-33.874483,151.24458,a5718744,https://www.openstreetmap.org/way/836706391,940,190,190,350,460,350,80
+hw836706392,,"26 Stafford Place, Double Bay",Apartment building,3.0,-33.874512,151.244867,a5718744,https://www.openstreetmap.org/way/836706392,960,170,160,380,460,360,100
 hw836706393,El Paso,"50 William Street, Double Bay",Apartment building,3.0,-33.87511,151.245637,a5718744,https://www.openstreetmap.org/way/836706393,990,70,90,450,420,320,200
 hw836706395,Bayview,"515 New South Head Road, Double Bay",Apartment building,5.0,-33.87553,151.247032,a5718744,https://www.openstreetmap.org/way/836706395,1090,60,100,430,450,380,320
 hw836706398,Ariel Court,"61 William Street, Double Bay",Apartment building,3.0,-33.875467,151.245457,a5718744,https://www.openstreetmap.org/way/836706398,960,90,130,430,370,280,220
@@ -7537,7 +7537,7 @@ hw837760619,,,Apartment building,4.0,-33.882797,151.238907,a5718966,https://www.
 hw837760620,,,Apartment building,4.0,-33.882599,151.238862,a5718966,https://www.openstreetmap.org/way/837760620,450,70,60,480,400,260,1070
 hw837760644,,,Apartment building,3.0,-33.882309,151.238731,a5718966,https://www.openstreetmap.org/way/837760644,420,90,80,510,360,290,1040
 hw837760658,Fitzroy Place,,Apartment building,9.0,-33.885073,151.237091,a2943469,https://www.openstreetmap.org/way/837760658,650,120,150,400,460,380,1380
-hw837989409,1788 Residences,36 Cross Street,Apartment building,6.0,-33.876563,151.242998,a5718744,https://www.openstreetmap.org/way/837989409,700,110,200,280,230,140,330
+hw837989409,,36 Cross Street,Apartment building,6.0,-33.876563,151.242998,a5718744,https://www.openstreetmap.org/way/837989409,700,110,200,280,230,140,330
 hw837993646,,,Apartment building,4.0,-33.876356,151.245323,a5718744,https://www.openstreetmap.org/way/837993646,910,150,210,450,280,200,300
 hw837993647,,,Apartment building,4.0,-33.876259,151.245405,a5718744,https://www.openstreetmap.org/way/837993647,920,130,200,450,290,210,290
 hw837993648,,,Apartment building,4.0,-33.87616,151.245513,a5718744,https://www.openstreetmap.org/way/837993648,930,120,180,460,310,220,290
@@ -7846,7 +7846,7 @@ hw867906067,,,Apartment building,,-33.930131,151.152441,a2913198,https://www.ope
 hw868000837,Eminence,"811 Elizabeth Street, Zetland",Housing area / colony,,-33.907239,151.206829,a5700628,https://www.openstreetmap.org/way/868000837,420,70,80,50,180,1020,4470
 hw868492369,Paradise Garden,"6-8 Frances Street, Randwick",Apartment building,3.0,-33.909897,151.237497,a3694935,https://www.openstreetmap.org/way/868492369,2310,130,120,330,610,800,2240
 hw868492370,Paradise Garden,"6-8 Church Street, Randwick",Apartment building,3.0,-33.909807,151.237836,a3694935,https://www.openstreetmap.org/way/868492370,2290,100,140,320,610,770,2220
-hw875101331,The Aristocrat of Rose Bay,520-536 Old South Head Road,Apartment building,,-33.873012,151.273515,a5710428,https://www.openstreetmap.org/way/875101331,3080,20,420,110,20,2790,630
+hw875101331,,520-536 Old South Head Road,Apartment building,,-33.873012,151.273515,a5710428,https://www.openstreetmap.org/way/875101331,3080,20,420,110,20,2790,630
 hw875646686,,,Apartment building,2.0,-33.883812,151.277878,a5709559,https://www.openstreetmap.org/way/875646686,2840,140,350,210,630,2500,830
 hw875646690,,23 Gould Street,Apartment building,,-33.883443,151.277929,a5709559,https://www.openstreetmap.org/way/875646690,2860,150,360,240,670,2530,870
 hw875744775,,"26-30 Epsom Road, Zetland",Apartment building,3.0,-33.910155,151.203678,a5700628,https://www.openstreetmap.org/way/875744775,450,90,250,480,450,910,4630
@@ -8232,7 +8232,7 @@ hw919055138,,272-274 Pacific Highway,Apartment building,,-33.818524,151.182338,a
 hw919055139,,276 Pacific Highway,Apartment building,,-33.818322,151.182084,a2013719,https://www.openstreetmap.org/way/919055139,1090,60,190,510,1040,670,1400
 hw919055146,,,Apartment building,,-33.826983,151.188635,a2013719,https://www.openstreetmap.org/way/919055146,600,50,170,290,520,470,1060
 hw919055165,,,Apartment building,,-33.824264,151.186711,a2013719,https://www.openstreetmap.org/way/919055165,720,100,290,280,690,460,1310
-hw919088818,Kokoda Residences,"18 Waitara Avenue, Waitara",Apartment building,11.0,-33.709503,151.105679,a5640284,https://www.openstreetmap.org/way/919088818,140,180,190,500,520,940,
+hw919088818,,"18 Waitara Avenue, Waitara",Apartment building,11.0,-33.709503,151.105679,a5640284,https://www.openstreetmap.org/way/919088818,140,180,190,500,520,940,
 hw919122641,,,Apartment building,,-33.695557,151.099781,,https://www.openstreetmap.org/way/919122641,890,120,180,530,750,730,
 hw919122642,,,Apartment building,,-33.695593,151.100014,,https://www.openstreetmap.org/way/919122642,890,100,170,520,750,750,
 hw919122643,,81 Jersey Street North,Apartment building,,-33.6962,151.099617,,https://www.openstreetmap.org/way/919122643,820,120,250,600,670,750,
@@ -9225,7 +9225,7 @@ hw1054293270,,,Residential building,4.0,-33.91501,150.927666,a2914913,https://ww
 hw1054293274,,,Residential building,4.0,-33.914602,150.928679,a2914913,https://www.openstreetmap.org/way/1054293274,610,90,290,420,560,300,2840
 hw1054293277,,,Residential building,6.0,-33.91518,150.928771,a2914913,https://www.openstreetmap.org/way/1054293277,620,40,310,380,510,240,2850
 hw1054293283,,,Residential building,3.0,-33.915772,150.928799,a2914913,https://www.openstreetmap.org/way/1054293283,640,60,330,340,470,170,2880
-hw1054293289,North Residences,,Residential building,8.0,-33.91537,150.929298,a2914913,https://www.openstreetmap.org/way/1054293289,580,80,370,320,530,230,2820
+hw1054293289,,,Residential building,8.0,-33.91537,150.929298,a2914913,https://www.openstreetmap.org/way/1054293289,580,80,370,320,530,230,2820
 hw1054293292,,,Residential building,6.0,-33.914873,150.929428,a2914913,https://www.openstreetmap.org/way/1054293292,550,110,340,350,580,290,2790
 hw1054293293,,,Residential building,6.0,-33.914522,150.929509,a2914913,https://www.openstreetmap.org/way/1054293293,530,140,310,380,610,330,2760
 hw1054295171,,5 Forbes Street,Residential building,4.0,-33.91474,150.930687,a2914913,https://www.openstreetmap.org/way/1054295171,440,210,260,300,680,360,2670
@@ -9611,7 +9611,7 @@ hw1085625364,Simonne Court,,Apartment building,4.0,-33.886344,151.281411,a570955
 hw1085625367,Lila,,Apartment building,4.0,-33.886483,151.281623,a5709559,https://www.openstreetmap.org/way/1085625367,3110,90,220,310,350,2520,630
 hw1085625368,,,Apartment building,4.0,-33.886637,151.281811,a5709559,https://www.openstreetmap.org/way/1085625368,3120,110,240,320,330,2520,630
 hw1085625369,,,Apartment building,,-33.886636,151.282002,a5709559,https://www.openstreetmap.org/way/1085625369,3140,120,260,340,330,2540,640
-hw1085625370,Seaside Residences,,Apartment building,4.0,-33.886778,151.282188,a5709559,https://www.openstreetmap.org/way/1085625370,3150,140,270,360,310,2540,630
+hw1085625370,,,Apartment building,4.0,-33.886778,151.282188,a5709559,https://www.openstreetmap.org/way/1085625370,3150,140,270,360,310,2540,630
 hw1085625371,,,Apartment building,4.0,-33.886722,151.282072,a5709559,https://www.openstreetmap.org/way/1085625371,3140,130,260,350,310,2540,630
 hr14462060,Donington Gardens,"101-111 Rex Road, Georges Hall",Housing area / colony,,-33.910639,150.98805,a5541460,https://www.openstreetmap.org/relation/14462060,3190,110,80,390,480,3900,2220
 hw1086618277,,"18 Shadforth Street, Wiley Park",Residential building,3.0,-33.921853,151.065885,a2914823,https://www.openstreetmap.org/way/1086618277,180,180,190,260,860,2950,6770
@@ -9818,7 +9818,7 @@ hw1134961648,,11 Etham Avenue,Apartment building,2.0,-33.86945,151.239859,a57190
 hw1135386431,Aqua Vista,3 Annandale Street,Apartment building,3.0,-33.873651,151.235945,a5719088,https://www.openstreetmap.org/way/1135386431,620,70,60,440,440,850,560
 hw1135538684,Karinya,10 Yarranabbe Road,Apartment building,3.0,-33.872803,151.237183,a5719088,https://www.openstreetmap.org/way/1135538684,720,80,180,400,590,810,450
 hw1135538686,Bellezza,26 Yarranabbe Road,Residential building,5.0,-33.871696,151.236935,a5719088,https://www.openstreetmap.org/way/1135538686,840,110,50,500,680,910,510
-hw1135538687,Arundel House,24 Yarranabbe Road,Residential building,4.0,-33.871841,151.23693,a5719088,https://www.openstreetmap.org/way/1135538687,830,120,70,490,660,900,500
+hw1135538687,,24 Yarranabbe Road,Residential building,4.0,-33.871841,151.23693,a5719088,https://www.openstreetmap.org/way/1135538687,830,120,70,490,660,900,500
 hw1135579559,Mirum,227 Victoria Road,Apartment building,,-33.85056,151.153624,a2058681,https://www.openstreetmap.org/way/1135579559,4100,60,130,570,70,1730,560
 hw1137133211,Springfield,38 Darling Point Road,Apartment building,4.0,-33.873165,151.237284,a5719088,https://www.openstreetmap.org/way/1137133211,680,80,150,380,560,780,440
 hw1137465914,,,Apartment building,,-33.780928,151.114799,a5627375,https://www.openstreetmap.org/way/1137465914,3150,30,250,580,70,850,5590
@@ -9854,7 +9854,7 @@ hw1143845049,,36 Yarranabbe Road,Residential building,4.0,-33.870817,151.236596,
 hw1143845050,,38 Yarranabbe Road,Residential building,3.0,-33.870665,151.23656,a5719088,https://www.openstreetmap.org/way/1143845050,950,50,70,610,730,1020,590
 hw1145438221,,44 Yarranabbe Road,Residential building,3.0,-33.870356,151.236613,a5719088,https://www.openstreetmap.org/way/1145438221,990,80,100,630,740,1040,600
 hw1145438222,,42 Yarranabbe Road,Apartment building,3.0,-33.870464,151.236475,a5719088,https://www.openstreetmap.org/way/1145438222,980,60,90,630,730,1040,610
-hw1146831326,House 281,,Housing area / colony,,-33.852368,151.090991,a5678465,https://www.openstreetmap.org/way/1146831326,660,40,250,280,570,1780,2160
+hw1146831326,,,Housing area / colony,,-33.852368,151.090991,a5678465,https://www.openstreetmap.org/way/1146831326,660,40,250,280,570,1780,2160
 hw1146956256,Yuruga,67 Yarranabbe Road,Residential building,3.0,-33.868092,151.235912,a5719088,https://www.openstreetmap.org/way/1146956256,1240,130,220,880,790,1140,820
 hw1146957161,,New Beach Road,Residential building,4.0,-33.868387,151.235643,a5719088,https://www.openstreetmap.org/way/1146957161,1210,130,180,860,760,1100,810
 hw1147486481,,,Apartment building,,-33.934435,151.149293,a2913198,https://www.openstreetmap.org/way/1147486481,290,270,30,240,450,3810,1720
@@ -9919,7 +9919,7 @@ hw1148118260,,,Apartment building,,-33.817793,151.013604,a5634771,https://www.op
 hw1148118263,,,Apartment building,,-33.818063,151.013874,a5634771,https://www.openstreetmap.org/way/1148118263,790,60,150,420,510,560,3130
 hw1148118264,,,Apartment building,,-33.817822,151.013943,a5634771,https://www.openstreetmap.org/way/1148118264,790,80,140,440,500,560,3110
 hw1148118265,,,Apartment building,,-33.817836,151.013406,a5634771,https://www.openstreetmap.org/way/1148118265,740,100,100,450,460,610,3100
-hw1148462423,House 285,,Housing area / colony,,-33.852069,151.09089,a5678465,https://www.openstreetmap.org/way/1148462423,640,30,220,320,560,1750,2140
+hw1148462423,,,Housing area / colony,,-33.852069,151.09089,a5678465,https://www.openstreetmap.org/way/1148462423,640,30,220,320,560,1750,2140
 hw1149520873,,,Apartment building,,-33.827543,151.188118,a2013719,https://www.openstreetmap.org/way/1149520873,570,30,190,360,450,420,980
 hw1149520874,Greenwich Place,,Housing area / colony,,-33.827505,151.188027,a2013719,https://www.openstreetmap.org/way/1149520874,580,40,200,360,450,410,990
 hw1149606212,Aurora,,Housing area / colony,,-33.809399,151.19977,a5646144,https://www.openstreetmap.org/way/1149606212,1350,90,270,640,820,1060,2600
@@ -10037,7 +10037,7 @@ hw1159062572,,"256 Gardeners Road, Rosebery",Apartment building,2.0,-33.923189,1
 hw1159062573,,"252-254 Gardeners Road, Rosebery",Apartment building,3.0,-33.923167,151.210978,a5713879,https://www.openstreetmap.org/way/1159062573,2040,20,120,590,150,2440,3880
 hw1159084864,Malvern Towers,"33 Malvern Avenue, Manly",Apartment building,7.0,-33.78881,151.285497,,https://www.openstreetmap.org/way/1159084864,,80,450,230,430,1610,320
 hw1160882896,Atmosphere,"299-301 Old Northern Road, Castle Hill",Housing area / colony,,-33.73229,151.007021,a5504782,https://www.openstreetmap.org/way/1160882896,5820,30,180,220,100,2580,6460
-hw1161574505,Mac Residences,,Apartment building,,-33.780638,151.115317,a5627375,https://www.openstreetmap.org/way/1161574505,3190,40,200,540,120,800,5630
+hw1161574505,,,Apartment building,,-33.780638,151.115317,a5627375,https://www.openstreetmap.org/way/1161574505,3190,40,200,540,120,800,5630
 hw1161574506,,,Apartment building,,-33.781439,151.115507,a5627375,https://www.openstreetmap.org/way/1161574506,3220,110,220,630,160,880,5540
 hw1161574507,,,Apartment building,,-33.78176,151.115933,a5627375,https://www.openstreetmap.org/way/1161574507,3250,160,220,660,210,910,5510
 hw1162950769,,,Apartment building,,-33.969211,151.1079,a5693195,https://www.openstreetmap.org/way/1162950769,530,240,240,400,190,880,2550
@@ -10155,7 +10155,7 @@ hw1189139382,,403 Guildford Road,Apartment building,,-33.853165,150.982694,a5554
 hw1190589340,2 Wentworth Avenue,"2 Wentworth Avenue, Toongabbie",Apartment building,5.0,-33.785231,150.951314,a5503088,https://www.openstreetmap.org/way/1190589340,250,160,100,800,330,1400,5260
 hw1191359831,,,Apartment building,,-33.890505,151.1276,a5700978,https://www.openstreetmap.org/way/1191359831,360,40,320,130,260,430,3140
 hw1191560007,Rochester Private Hotel,,Housing area / colony,,-33.883742,151.127304,a5700978,https://www.openstreetmap.org/way/1191560007,460,350,210,200,420,1170,2390
-hw1191566652,Ashfield Boarding House,,Housing area / colony,,-33.882729,151.126611,a5700978,https://www.openstreetmap.org/way/1191566652,550,410,140,100,510,1290,2270
+hw1191566652,,,Housing area / colony,,-33.882729,151.126611,a5700978,https://www.openstreetmap.org/way/1191566652,550,410,140,100,510,1290,2270
 hw1191566654,Ashfield Lodge,,Housing area / colony,,-33.882459,151.125366,a5700978,https://www.openstreetmap.org/way/1191566654,580,320,110,180,550,1340,2240
 hw1193748584,,"11 Gibbons Street, Redfern",Residential building,18.0,-33.893288,151.199289,a3730769,https://www.openstreetmap.org/way/1193748584,1300,40,60,250,80,1260,2780
 hw1193748585,Y Suites on Gibbons,"15 Gibbons Street, Redfern",Residential building,19.0,-33.89367,151.19908,a3730769,https://www.openstreetmap.org/way/1193748585,1270,40,80,290,120,1270,2810
@@ -10281,7 +10281,7 @@ hw1221251634,,New Canterbury Road,Apartment building,,-33.904589,151.12968,a5701
 hw1223252484,Jamison Court,,Housing area / colony,,-33.887837,151.114347,a2931122,https://www.openstreetmap.org/way/1223252484,530,50,120,680,840,510,3030
 hw1223252488,The Brighton,,Housing area / colony,,-33.888354,151.111048,a2931122,https://www.openstreetmap.org/way/1223252488,710,220,150,730,1050,650,3200
 hw1223606652,,,Apartment building,5.0,-33.881188,151.22666,a2943469,https://www.openstreetmap.org/way/1223606652,850,130,110,320,150,550,1660
-hw1225573786,Munro House,11-13 Greenknowe Avenue,Apartment building,6.0,-33.871859,151.226411,a5728885,https://www.openstreetmap.org/way/1225573786,480,70,90,320,220,280,1450
+hw1225573786,,11-13 Greenknowe Avenue,Apartment building,6.0,-33.871859,151.226411,a5728885,https://www.openstreetmap.org/way/1225573786,480,70,90,320,220,280,1450
 hw1226419918,,,Apartment building,10.0,-33.826233,151.231519,a5652143,https://www.openstreetmap.org/way/1226419918,2780,60,130,380,310,1150,870
 hw1226870794,Wyatt Court,,Apartment building,,-33.932517,151.05082,a5556436,https://www.openstreetmap.org/way/1226870794,910,30,260,510,980,2780,5380
 hw1227284980,,,Apartment building,,-33.809638,151.066791,a2007978,https://www.openstreetmap.org/way/1227284980,2190,110,390,710,1280,2010,2750
@@ -10329,7 +10329,7 @@ hw1231623964,Bexley Village,,Housing area / colony,,-33.949235,151.129623,a56965
 hw1231841035,,542 New Canterbury Road,Apartment building,,-33.906093,151.134917,a5701498,https://www.openstreetmap.org/way/1231841035,580,70,330,80,770,1440,4940
 hw1232671717,The Frederick,"28 Zetland Avenue, Zetland",Apartment building,22.0,-33.907295,151.206142,a5700628,https://www.openstreetmap.org/way/1232671717,360,110,100,100,200,960,4450
 hw1232675696,Portman on the Park,"6-10 Zetland Avenue, Zetland",Apartment building,13.0,-33.907011,151.205343,a5700628,https://www.openstreetmap.org/way/1232675696,280,170,70,160,130,880,4390
-hw1232675697,Portman House,"32 Ebsworth Street, Zetland",Apartment building,13.0,-33.906724,151.205199,a5700628,https://www.openstreetmap.org/way/1232675697,260,170,50,180,90,860,4350
+hw1232675697,,"32 Ebsworth Street, Zetland",Apartment building,13.0,-33.906724,151.205199,a5700628,https://www.openstreetmap.org/way/1232675697,260,170,50,180,90,860,4350
 hw1233419761,,5 Robilliard Street,Apartment building,,-33.819899,150.989965,a5550785,https://www.openstreetmap.org/way/1233419761,1280,80,260,490,940,820,3680
 hw1233419763,,,Apartment building,,-33.819595,150.990102,a5550785,https://www.openstreetmap.org/way/1233419763,1250,50,280,520,920,830,3640
 hw1233691820,,"53-57 Good Street, Westmead",Apartment building,,-33.813576,150.991151,a2914778,https://www.openstreetmap.org/way/1233691820,630,120,100,420,680,1130,3010
@@ -10843,7 +10843,7 @@ hw1309373353,Epping Gardens,"7-9 Cliff Road, Epping",Housing area / colony,,-33.
 hw1309373354,Gondon Élysée,"1-5 Cliff Road, Epping",Housing area / colony,,-33.770916,151.078644,a5640228,https://www.openstreetmap.org/way/1309373354,390,250,270,490,160,2690,6630
 hw1309373355,Villa de Mai,"29-31 Cliff Road, Epping",Housing area / colony,,-33.771247,151.076107,a5640228,https://www.openstreetmap.org/way/1309373355,580,110,170,730,350,2550,6640
 hw1309373356,Juniper,"2-8 Hazlewood Place, Epping",Housing area / colony,,-33.770015,151.076991,a5640228,https://www.openstreetmap.org/way/1309373356,570,270,90,650,340,2710,6760
-hw1309519502,EP. Epping Residences,"28-34 Carlingford Road, Epping",Housing area / colony,,-33.771609,151.076315,a5640228,https://www.openstreetmap.org/way/1309519502,550,90,220,720,330,2520,6590
+hw1309519502,,"28-34 Carlingford Road, Epping",Housing area / colony,,-33.771609,151.076315,a5640228,https://www.openstreetmap.org/way/1309519502,550,90,220,720,330,2520,6590
 hw1309519506,Macquarie Green,"5 Whiteside Street, North Ryde",Housing area / colony,,-33.786043,151.118482,a5644709,https://www.openstreetmap.org/way/1309519506,3260,160,340,910,720,1370,5090
 hw1310859288,,231 Miller Street,Apartment building,19.0,-33.835301,151.20796,a5650497,https://www.openstreetmap.org/way/1310859288,660,30,140,70,10,690,960
 hw1311229519,Palm Grove,20 Kiaora Road,Housing area / colony,,-33.882835,151.247338,a5718744,https://www.openstreetmap.org/way/1311229519,940,130,80,610,580,600,1040
@@ -10909,9 +10909,9 @@ hw1318307324,1 Ivory Lane,,Housing area / colony,,-33.887716,151.151614,a5701265
 hw1319181531,,,Apartment building,3.0,-33.903228,151.167355,a5701701,https://www.openstreetmap.org/way/1319181531,1020,90,240,610,510,1160,3510
 hw1319181533,,35-41 Addison Road,Apartment building,4.0,-33.903344,151.166911,a5701701,https://www.openstreetmap.org/way/1319181533,1020,50,270,570,530,1130,3530
 hw1319181536,,,Apartment building,3.0,-33.903098,151.167052,a5701701,https://www.openstreetmap.org/way/1319181536,1000,70,260,600,540,1130,3500
-hw1320342020,Encore 1788 Residences,,Apartment building,6.0,-33.876304,151.242422,a5718744,https://www.openstreetmap.org/way/1320342020,670,150,140,220,280,190,320
+hw1320342020,,,Apartment building,6.0,-33.876304,151.242422,a5718744,https://www.openstreetmap.org/way/1320342020,670,150,140,220,280,190,320
 hw1321780359,,"24 Cammeray Road, Cammeray",Apartment building,,-33.822267,151.219222,a5655149,https://www.openstreetmap.org/way/1321780359,2310,140,60,750,820,1310,490
-hw1323373479,Maysa's Court,"23-31 Hornsey Road, Homebush West",Housing area / colony,,-33.866959,151.067099,a5682934,https://www.openstreetmap.org/way/1323373479,350,190,160,50,780,2870,3820
+hw1323373479,,"23-31 Hornsey Road, Homebush West",Housing area / colony,,-33.866959,151.067099,a5682934,https://www.openstreetmap.org/way/1323373479,350,190,160,50,780,2870,3820
 hw1323373488,The Majestic,16 Eastbourne Road,Housing area / colony,,-33.868077,151.065689,a5683354,https://www.openstreetmap.org/way/1323373488,530,50,150,200,960,2980,3970
 hw1323373489,Centenary Apartments,"37-43 Eastbourne Road, Homebush West",Housing area / colony,,-33.867341,151.06501,a5682934,https://www.openstreetmap.org/way/1323373489,530,160,70,200,940,3050,3910
 hw1323380228,St Louis Court,"114-116 The Crescent, Homebush West",Housing area / colony,,-33.865161,151.068343,a5682934,https://www.openstreetmap.org/way/1323380228,150,210,320,200,560,2800,3600
@@ -10942,7 +10942,7 @@ hw1328351098,Bridgewater,,Housing area / colony,,-34.020386,151.042678,a2001289,
 hw1328351101,Valleyview,,Housing area / colony,,-34.0198,151.044359,a2001289,https://www.openstreetmap.org/way/1328351101,1770,340,390,800,1900,3720,4130
 hw1328511025,Ozanam Village,,Housing area / colony,,-33.891655,151.148887,a5702026,https://www.openstreetmap.org/way/1328511025,220,80,170,120,670,1060,3120
 hw1329331243,1333 Botany Road,,Housing area / colony,,-33.941397,151.19555,a2955619,https://www.openstreetmap.org/way/1329331243,1610,60,470,140,410,4060,1590
-hw1329345509,Hancock's Garden,,Housing area / colony,,-33.946792,151.20361,a2955619,https://www.openstreetmap.org/way/1329345509,2560,110,240,360,680,4420,1220
+hw1329345509,,,Housing area / colony,,-33.946792,151.20361,a2955619,https://www.openstreetmap.org/way/1329345509,2560,110,240,360,680,4420,1220
 hw1329345511,Moreton Grove,,Housing area / colony,,-33.945689,151.203131,a2955619,https://www.openstreetmap.org/way/1329345511,2450,180,280,270,620,4370,1300
 hw1329345512,Heritage Gardens,,Housing area / colony,,-33.945155,151.203521,a2955619,https://www.openstreetmap.org/way/1329345512,2450,120,350,300,650,4300,1370
 hw1329345514,St. Benards Catholic Primary School,,Housing area / colony,,-33.945221,151.200245,a2955619,https://www.openstreetmap.org/way/1329345514,2200,180,280,0,350,4500,1230
@@ -11075,7 +11075,7 @@ hw1346611340,,,Apartment building,,-33.894155,150.940661,a5541459,https://www.op
 hw1346611341,,,Apartment building,,-33.894208,150.940897,a5541459,https://www.openstreetmap.org/way/1346611341,210,200,220,230,170,400,1790
 hw1346611342,,,Apartment building,,-33.894242,150.941179,a5541459,https://www.openstreetmap.org/way/1346611342,230,230,190,210,190,420,1760
 hw1346611343,,,Apartment building,,-33.894261,150.941421,a5541459,https://www.openstreetmap.org/way/1346611343,250,250,170,190,210,440,1740
-hw1346853523,Victoria Hill Residences,,Housing area / colony,,-33.893002,151.136229,a5701098,https://www.openstreetmap.org/way/1346853523,360,250,190,180,220,670,3540
+hw1346853523,,,Housing area / colony,,-33.893002,151.136229,a5701098,https://www.openstreetmap.org/way/1346853523,360,250,190,180,220,670,3540
 hw1348448864,,,Apartment building,,-33.906267,151.262476,a5708492,https://www.openstreetmap.org/way/1348448864,2110,120,250,270,10,560,630
 hw1348774847,,,Apartment building,1.0,-33.766816,151.219587,a5627178,https://www.openstreetmap.org/way/1348774847,4350,20,160,370,630,2120,1590
 hw1349370087,Liberty,"2-6 Margaret Street, Rozelle",Apartment building,2.0,-33.860415,151.167073,a5680949,https://www.openstreetmap.org/way/1349370087,3630,160,30,340,390,1320,650
@@ -11127,9 +11127,9 @@ hw1363026278,,19A-21 Addison Road,Apartment building,,-33.806559,151.283536,,htt
 hw1363026280,,25 Addison Road,Apartment building,10.0,-33.806486,151.283844,,https://www.openstreetmap.org/way/1363026280,7970,310,270,730,850,160,110
 hw1363027462,,1 Addison Road,Apartment building,8.0,-33.808579,151.283043,,https://www.openstreetmap.org/way/1363027462,7780,550,60,860,1090,400,130
 hw1363027464,,3 Addison Road,Apartment building,3.0,-33.808321,151.282969,,https://www.openstreetmap.org/way/1363027464,7790,530,80,850,1060,380,110
-hw1363040498,St Ives House,,Housing area / colony,,-33.726914,151.16701,a5625367,https://www.openstreetmap.org/way/1363040498,3050,130,270,200,740,3680,3300
+hw1363040498,,,Housing area / colony,,-33.726914,151.16701,a5625367,https://www.openstreetmap.org/way/1363040498,3050,130,270,200,740,3680,3300
 hw1363068388,Parkview,59 Stuart Street,Apartment building,4.0,-33.806442,151.287873,,https://www.openstreetmap.org/way/1363068388,,320,170,360,840,340,110
-hr18757852,St Ives House,"97 Killeaton Street, St Ives",Apartment building,2.0,-33.726887,151.167592,a5625367,https://www.openstreetmap.org/relation/18757852,3090,180,310,230,790,3710,3270
+hr18757852,,"97 Killeaton Street, St Ives",Apartment building,2.0,-33.726887,151.167592,a5625367,https://www.openstreetmap.org/relation/18757852,3090,180,310,230,790,3710,3270
 hw1364439579,,28 Woolcott Street,Apartment building,5.0,-33.839332,151.198035,a5650434,https://www.openstreetmap.org/way/1364439579,140,40,110,480,740,800,330
 hw1364605483,Generation W,,Housing area / colony,,-33.870147,151.22211,a5729458,https://www.openstreetmap.org/way/1364605483,480,140,230,140,290,600,1460
 hw1364957532,,,Apartment building,,-33.850407,151.061111,a5637857,https://www.openstreetmap.org/way/1364957532,1800,140,180,1140,60,2850,2320
@@ -11227,7 +11227,7 @@ hw1378769381,Araslaw,63 Addison Road,Apartment building,2.0,-33.803652,151.28744
 hw1378769382,,14 Osborne Road,Apartment building,3.0,-33.803473,151.287519,,https://www.openstreetmap.org/way/1378769382,,60,240,470,510,340,280
 hw1378769388,,10 Osborne Road,Apartment building,4.0,-33.803378,151.287354,,https://www.openstreetmap.org/way/1378769388,,80,230,460,500,330,270
 hw1378769389,,8 Osborne Road,Apartment building,3.0,-33.803235,151.287326,,https://www.openstreetmap.org/way/1378769389,,90,210,450,480,340,250
-hw1379056518,The George Residences,"44-52 Regent Street, Kogarah",Apartment building,11.0,-33.961073,151.135394,a5696690,https://www.openstreetmap.org/way/1379056518,290,40,280,140,150,620,1980
+hw1379056518,,"44-52 Regent Street, Kogarah",Apartment building,11.0,-33.961073,151.135394,a5696690,https://www.openstreetmap.org/way/1379056518,290,40,280,140,150,620,1980
 hw1379208918,,6 Osborne Road,Apartment building,2.0,-33.80307,151.287329,,https://www.openstreetmap.org/way/1379208918,,90,190,430,460,350,240
 hw1379208920,Delwood Views,11 Wood Street,Apartment building,3.0,-33.803353,151.286822,,https://www.openstreetmap.org/way/1379208920,,130,210,460,500,290,250
 hw1379208921,,13 Wood Street,Apartment building,3.0,-33.803464,151.2869,,https://www.openstreetmap.org/way/1379208921,,120,220,470,510,290,260
@@ -11283,12 +11283,12 @@ hw1420390645,The Falls Estate,,Housing area / colony,,-33.746385,151.247995,a562
 hw1424535384,The Arches,106-116 Epsom Road,Housing area / colony,,-33.910946,151.209396,a5700628,https://www.openstreetmap.org/way/1424535384,830,90,270,500,390,1400,4620
 hw1424763985,Glade,"3 Sea Rush Street, Wentworth Point",Apartment building,,-33.822756,151.076424,a5638546,https://www.openstreetmap.org/way/1424763985,1300,140,380,340,230,2250,1180
 hw1424763986,Laguna,"8 Sanctuary Boulevard, Wentworth Point",Apartment building,,-33.822366,151.075485,a5638546,https://www.openstreetmap.org/way/1424763986,1390,230,360,440,330,2340,1220
-hw1425480866,Links House,"83 Homer Street, Earlwood",Apartment building,5.0,-33.922296,151.1365,a2061444,https://www.openstreetmap.org/way/1425480866,910,140,200,280,1180,3110,3520
-hw1425480867,Dormie House,"83 Homer Street, Earlwood",Apartment building,5.0,-33.922513,151.137012,a2061444,https://www.openstreetmap.org/way/1425480867,870,140,230,230,1220,3100,3470
-hw1425480868,Fairway House,"83 Homer Street, Earlwood",Apartment building,6.0,-33.9226,151.136648,a2061444,https://www.openstreetmap.org/way/1425480868,870,110,240,250,1190,3130,3480
-hw1427835324,Jordan Hall Residences,"8 Western Crescent, Gladesville",Apartment building,,-33.830819,151.125406,a2011222,https://www.openstreetmap.org/way/1427835324,3540,90,360,230,240,1880,1060
+hw1425480866,,"83 Homer Street, Earlwood",Apartment building,5.0,-33.922296,151.1365,a2061444,https://www.openstreetmap.org/way/1425480866,910,140,200,280,1180,3110,3520
+hw1425480867,,"83 Homer Street, Earlwood",Apartment building,5.0,-33.922513,151.137012,a2061444,https://www.openstreetmap.org/way/1425480867,870,140,230,230,1220,3100,3470
+hw1425480868,,"83 Homer Street, Earlwood",Apartment building,6.0,-33.9226,151.136648,a2061444,https://www.openstreetmap.org/way/1425480868,870,110,240,250,1190,3130,3480
+hw1427835324,,"8 Western Crescent, Gladesville",Apartment building,,-33.830819,151.125406,a2011222,https://www.openstreetmap.org/way/1427835324,3540,90,360,230,240,1880,1060
 hw1429476498,Espe,"12-14 Park Avenue, Waitara",Housing area / colony,,-33.709549,151.107415,a5640284,https://www.openstreetmap.org/way/1429476498,290,280,230,390,410,880,
-hw1429480521,Park Residence,"8-10 Park Avenue, Waitara",Housing area / colony,,-33.709823,151.10736,a5640284,https://www.openstreetmap.org/way/1429480521,280,250,250,410,440,910,
+hw1429480521,,"8-10 Park Avenue, Waitara",Housing area / colony,,-33.709823,151.10736,a5640284,https://www.openstreetmap.org/way/1429480521,280,250,250,410,440,910,
 hw1431073937,,,Apartment building,3.0,-33.784604,151.200779,a5656502,https://www.openstreetmap.org/way/1431073937,2150,70,460,180,310,2010,1070
 hw1431591948,Gateway,,Apartment building,,-33.926068,151.125515,a2061444,https://www.openstreetmap.org/way/1431591948,620,70,430,210,100,2640,4010
 hw1431591963,Elysium,,Apartment building,,-33.927057,151.123703,a2061444,https://www.openstreetmap.org/way/1431591963,520,30,350,250,140,2510,4090
@@ -11296,7 +11296,7 @@ hw1431616650,,,Apartment building,,-33.894665,151.154864,a5701295,https://www.op
 hw1433309388,,,Apartment building,,-34.037199,151.11682,a2911910,https://www.openstreetmap.org/way/1433309388,730,40,540,220,610,240,2570
 hw1435569404,,,Residential building,8.0,-33.911915,151.205163,a5713879,https://www.openstreetmap.org/way/1435569404,680,80,130,590,260,1140,4870
 hw1442561017,Sage by Moran,,Apartment building,,-34.054461,151.153004,,https://www.openstreetmap.org/way/1442561017,200,30,170,330,80,370,200
-hw1442995637,Bridgehill Residences,"80 Alfred Street, Milsons Point",Apartment building,15.0,-33.846167,151.211067,a2068546,https://www.openstreetmap.org/way/1442995637,70,20,100,230,60,1760,420
+hw1442995637,,"80 Alfred Street, Milsons Point",Apartment building,15.0,-33.846167,151.211067,a2068546,https://www.openstreetmap.org/way/1442995637,70,20,100,230,60,1760,420
 hw1443165603,,,Apartment building,,-33.897096,151.192323,a5690596,https://www.openstreetmap.org/way/1443165603,590,290,110,330,450,930,2910
 hw1443165604,,,Apartment building,,-33.897124,151.191365,a5690596,https://www.openstreetmap.org/way/1443165604,510,380,40,370,520,970,2890
 hw1445706743,Casa Doro,"12 Regina Avenue, Brookvale",Apartment building,,-33.760526,151.27563,a5654462,https://www.openstreetmap.org/way/1445706743,,190,240,450,1000,1190,2150

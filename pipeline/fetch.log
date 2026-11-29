@@ -4,3 +4,30 @@ kathmandu homes
 kathmandu pois
   kathmandu/pois tile 1/16
     retry 1: HTTP Error 504: Gateway Time-out
+    retry 2: The read operation timed out
+    retry 3: <urlopen error [Errno 104] Connection reset by peer>
+    retry 4: The read operation timed out
+  kathmandu/pois tile 2/16
+  kathmandu/pois tile 3/16
+  kathmandu/pois tile 4/16
+  kathmandu/pois tile 5/16
+  kathmandu/pois tile 6/16
+  kathmandu/pois tile 7/16
+  kathmandu/pois tile 8/16
+  kathmandu/pois tile 9/16
+  kathmandu/pois tile 10/16
+  kathmandu/pois tile 11/16
+  kathmandu/pois tile 12/16
+  kathmandu/pois tile 13/16
+  kathmandu/pois tile 14/16
+  kathmandu/pois tile 15/16
+  kathmandu/pois tile 16/16
+    retry 1: HTTP Error 504: Gateway Time-out
+    retry 2: The read operation timed out
+    retry 3: <urlopen error [Errno 104] Connection reset by peer>
+    retry 4: The read operation timed out
+kathmandu done
+pokhara areas
+  pokhara/areas tile 1/4
+  pokhara/areas tile 2/4
+    retry 1: HTTP Error 504: Gateway Time-out

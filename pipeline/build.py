@@ -169,6 +169,10 @@ class AreaGrid:
 
 
 # ---------- homes ----------
+HOUSING = re.compile(r"(apart|appart|homes?\b|colony|residen|tower|height|housing|enclave|villa|city|complex|quarter|quater|flats?\b|court|garden|park|hights|niketan|awas|aawas|abas|basti|township)", re.I)
+PERSONAL = re.compile(r"(\bhome\b|'s\b|_|\bof\b|proposed|damage|residence|niwas|niwash|nivas|sadan|'s\s+(house|home)|\bhouse\b|\bresidence\b|ghar\b)", re.I)
+
+
 def home_kind(t):
     if t.get("building") == "apartments":
         return "Apartment building"
@@ -263,8 +267,12 @@ def build(city):
         seen.add(key)
         name = en_name(t)
         kind = home_kind(t)
-        if kind == "House" and not name:
-            continue
+        if kind == "House":
+            continue  # single private houses are not flats, and their OSM names are often the owner's family name
+        if name and nepal and not HOUSING.search(name):
+            name = None  # Nepal OSM often names a building after its owner; show only project names
+        if name and PERSONAL.search(name):
+            name = None  # "<family> niwas", "X's house": keep the building, drop the private name
         lv = levels(t)
         if kind == "Residential building" and not nepal and (lv or 0) < 3:
             continue  # houses tagged 'residential'; Sydney only keeps multi-storey blocks

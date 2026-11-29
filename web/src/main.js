@@ -92,7 +92,7 @@ async function boot() {
     }
   }
   const nepal = data.city.country === 'Nepal';
-  if (nepal) { crit.type = 'all'; for (const k of ['bus_station', 'hospital']) poiOn.add(k); } else for (const k of ['train', 'light_rail', 'ferry']) poiOn.add(k);
+  if (nepal) { crit.type = 'all'; poiOn.add('bus_station'); } else for (const k of ['train', 'light_rail', 'ferry']) poiOn.add(k);
   overview = { center: data.city.center, zoom: mobile ? data.city.zoom - 0.6 : data.city.zoom + 0.3, pitch: is3d ? 48 : 0, bearing: 0 };
 
   buildPanel();
