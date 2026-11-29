@@ -1,0 +1,67 @@
+id,name,address,kind,levels,lat,lng,area_id,osm_url,nearest_train_m,nearest_bus_stop_m,nearest_park_m,nearest_school_m,nearest_supermarket_m,nearest_hospital_m,nearest_beach_m
+hw239085991,,Prithvi Chowk,Housing area / colony,,28.209645,83.984264,a6272781,https://www.openstreetmap.org/way/239085991,,100,120,470,100,60,4080
+hw302695877,,"Baidam Road, Pokhara",Residential building,,28.204503,83.962612,a6275741,https://www.openstreetmap.org/way/302695877,,690,70,590,380,640,4000
+hw342684914,sitaram plotting (housing area),"Nayagau, Pokhara Lekthnath Metropolitan City",Housing area / colony,,28.195526,83.986344,a6275777,https://www.openstreetmap.org/way/342684914,,460,450,530,390,430,2540
+hw406803667,,,Apartment building,,28.206239,83.963532,a6275741,https://www.openstreetmap.org/way/406803667,,620,190,400,220,560,4130
+hw416909842,,Pokhara,Residential building,2.0,28.189969,83.974439,a6275780,https://www.openstreetmap.org/way/416909842,,390,640,110,300,300,2040
+hw420023789,,,Housing area / colony,,28.189127,83.947985,a6275780,https://www.openstreetmap.org/way/420023789,,990,150,490,570,2400,3800
+hw420505603,,,Residential building,,28.191263,83.957154,a6275780,https://www.openstreetmap.org/way/420505603,,160,230,170,70,1480,3190
+hw421491991,Fishtail Residental,,Housing area / colony,,28.194375,83.977364,a6275780,https://www.openstreetmap.org/way/421491991,,440,440,210,360,440,2430
+hw422618105,,,Residential building,3.0,28.19259,83.959953,a6275780,https://www.openstreetmap.org/way/422618105,,350,290,430,370,1190,3080
+hw567515349,,,Housing area / colony,,28.194789,83.961115,a6290686,https://www.openstreetmap.org/way/567515349,,610,560,630,620,1090,3180
+hw684455449,,,Housing area / colony,,28.207916,83.945904,a6290686,https://www.openstreetmap.org/way/684455449,,1060,1300,310,1090,1290,5270
+hw684455459,,,Housing area / colony,,28.205729,83.945085,a6290686,https://www.openstreetmap.org/way/684455459,,820,1510,280,1210,1420,5150
+hw717610493,,,Housing area / colony,,28.187891,83.950694,a6275780,https://www.openstreetmap.org/way/717610493,,750,310,370,450,2170,3500
+hw717610494,,,Housing area / colony,,28.18901,83.946129,a6275780,https://www.openstreetmap.org/way/717610494,,1050,300,670,740,2580,3960
+hw717610886,,,Housing area / colony,,28.188514,83.979335,a6275780,https://www.openstreetmap.org/way/717610886,,550,180,210,600,280,1750
+hw1158486884,,,Housing area / colony,,28.189863,83.968311,a6275780,https://www.openstreetmap.org/way/1158486884,,480,840,80,230,520,2320
+hw1526166865,,,Housing area / colony,,28.208977,83.941383,a6290686,https://www.openstreetmap.org/way/1526166865,,1220,1620,240,1520,1730,5660
+hw1526168699,,,Housing area / colony,,28.210836,83.940699,a6290686,https://www.openstreetmap.org/way/1526168699,,1440,1610,450,1590,1800,5850
+hw1526480540,Gurung Village Taalpari Anadu,,Housing area / colony,,28.208195,83.94365,a6275741,https://www.openstreetmap.org/way/1526480540,,1090,1470,130,1310,1510,5440
+hw1526763624,,"Shree Krishna Marga, Pokhara",Apartment building,5.0,28.208662,83.964979,a6275741,https://www.openstreetmap.org/way/1526763624,,360,260,140,200,590,4310
+hw406787793,,,Residential building,,28.157645,83.989814,a6290685,https://www.openstreetmap.org/way/406787793,,3090,2290,240,2950,3830,1690
+hw406787893,,,Residential building,,28.158265,83.988632,a6290685,https://www.openstreetmap.org/way/406787893,,3040,2230,290,2900,3740,1580
+hw415281539,,,Housing area / colony,,28.203669,84.003395,a6270328,https://www.openstreetmap.org/way/415281539,,210,420,220,440,220,4000
+hw415281543,,,Housing area / colony,,28.203476,84.002408,a6270328,https://www.openstreetmap.org/way/415281543,,170,490,210,390,150,3930
+hw415281544,,,Housing area / colony,,28.203687,84.002786,a6270328,https://www.openstreetmap.org/way/415281544,,170,470,230,420,160,3970
+hw418478166,,,Housing area / colony,,28.207312,83.988492,a6272283,https://www.openstreetmap.org/way/418478166,,110,320,70,190,170,3870
+hw418488352,,,Housing area / colony,,28.202947,83.985809,a6272780,https://www.openstreetmap.org/way/418488352,,570,650,200,630,590,3350
+hw422576265,,,Housing area / colony,,28.185422,83.994294,a6275777,https://www.openstreetmap.org/way/422576265,,30,40,140,170,940,1830
+hw423101788,,,Housing area / colony,,28.196896,84.003528,a6276303,https://www.openstreetmap.org/way/423101788,,730,560,450,400,730,3390
+hw423387433,,,Housing area / colony,,28.181419,84.042476,a7376035,https://www.openstreetmap.org/way/423387433,,1590,2300,380,570,660,5900
+hw436852087,,,Housing area / colony,,28.182318,83.99184,a6275777,https://www.openstreetmap.org/way/436852087,,390,380,200,260,1140,1410
+hw500070111,,,Housing area / colony,,28.177177,83.994598,a6275777,https://www.openstreetmap.org/way/500070111,,890,320,350,760,1760,1260
+hw575297802,,,Housing area / colony,,28.149714,84.034504,a6104746,https://www.openstreetmap.org/way/575297802,,3070,2300,1030,1390,3840,5580
+hw575297803,,,Housing area / colony,,28.151005,84.03089,a6104746,https://www.openstreetmap.org/way/575297803,,2760,2010,660,1550,3730,5200
+hw837550606,,,Housing area / colony,,28.210347,84.011939,a6290683,https://www.openstreetmap.org/way/837550606,,410,110,120,890,1000,5080
+hw1166300201,,,Apartment building,,28.177956,84.023034,a6276303,https://www.openstreetmap.org/way/1166300201,,870,380,70,1480,1490,3960
+hw120453038,,,Housing area / colony,,28.240882,83.979878,a6290824,https://www.openstreetmap.org/way/120453038,,380,870,150,380,390,7560
+hw364313533,,"Nahar Marg, Pokhara",Apartment building,4.0,28.212704,83.966088,a6275741,https://www.openstreetmap.org/way/364313533,,140,440,230,220,790,4690
+hw365725484,,"internal street, pokhara",Housing area / colony,,28.252609,83.975404,a6290826,https://www.openstreetmap.org/way/365725484,,500,170,440,630,880,
+hw401728352,,,Housing area / colony,,28.259928,83.96296,a6290823,https://www.openstreetmap.org/way/401728352,,790,350,370,720,1870,
+hw407345592,,,Apartment building,,28.265471,83.969651,a6290823,https://www.openstreetmap.org/way/407345592,,240,440,510,480,1460,
+hw415111229,,"Panchse Marga sedi lake side, Pokhara",Residential building,,28.224206,83.951872,a6290824,https://www.openstreetmap.org/way/415111229,,1270,1110,620,120,1800,6420
+hw417228248,,,Residential building,2.0,28.263426,83.979517,a6290826,https://www.openstreetmap.org/way/417228248,,30,570,90,640,640,
+hw419430655,,,Apartment building,,28.261639,83.971777,a6290823,https://www.openstreetmap.org/way/419430655,,50,250,140,30,1070,
+hw420511801,,,Apartment building,,28.212706,83.965838,a6275741,https://www.openstreetmap.org/way/420511801,,150,420,220,200,770,4700
+hw445858081,,,Apartment building,,28.253926,83.978501,a6290826,https://www.openstreetmap.org/way/445858081,,170,50,460,450,570,
+hw543838678,,,Apartment building,,28.261818,83.971924,a6290823,https://www.openstreetmap.org/way/543838678,,50,270,160,20,1070,
+hw555241705,,,Housing area / colony,,28.210783,83.974733,a6272780,https://www.openstreetmap.org/way/555241705,,220,120,130,480,380,4270
+hw562944257,,Nityananda Marga,Housing area / colony,,28.260066,83.985127,a6290826,https://www.openstreetmap.org/way/562944257,,420,120,300,780,380,
+hw691343009,,,Residential building,3.0,28.257162,83.978297,a6290826,https://www.openstreetmap.org/way/691343009,,320,200,370,110,370,
+hw693292527,,,Housing area / colony,,28.260963,83.957656,a6290827,https://www.openstreetmap.org/way/693292527,,880,550,110,270,2400,
+hw717610492,,,Housing area / colony,,28.24694,83.981058,a6273322,https://www.openstreetmap.org/way/717610492,,530,820,230,520,840,
+hw1526167457,,,Housing area / colony,,28.212275,83.941114,a6290686,https://www.openstreetmap.org/way/1526167457,,1580,1530,580,1560,1790,5940
+hw406653112,,,Apartment building,,28.217727,83.994317,a6290413,https://www.openstreetmap.org/way/406653112,,380,230,240,120,350,5120
+hw410888403,,,Housing area / colony,,28.211944,83.991318,a6272283,https://www.openstreetmap.org/way/410888403,,440,130,300,490,450,4430
+hw416503175,residential area,,Housing area / colony,,28.21057,83.988102,a6272283,https://www.openstreetmap.org/way/416503175,,150,140,430,190,190,4220
+hw420232812,,Sundar Marga,Apartment building,2.0,28.223207,83.985577,a6272283,https://www.openstreetmap.org/way/420232812,,160,540,240,50,230,5600
+hw421051183,,"1 Gaighat, Pokhara lekthnath municipility",Residential building,0.0,28.244348,83.985812,a6273322,https://www.openstreetmap.org/way/421051183,,290,380,70,280,310,7950
+hw421303819,,"247 Bhaskar Marga, Pokhara",Residential building,1.0,28.228382,83.998593,a6290413,https://www.openstreetmap.org/way/421303819,,750,550,130,240,750,6370
+hw424868446,,,Housing area / colony,,28.211113,83.995254,a6290413,https://www.openstreetmap.org/way/424868446,,440,340,50,570,250,4430
+hw447951746,,,Housing area / colony,,28.213119,84.001606,a6272231,https://www.openstreetmap.org/way/447951746,,230,180,150,120,80,4850
+hw721959195,,,Housing area / colony,,28.214099,83.995513,a6290413,https://www.openstreetmap.org/way/721959195,,410,90,260,460,160,4760
+hw722261673,,,Housing area / colony,,28.236248,83.990275,a6273322,https://www.openstreetmap.org/way/722261673,,70,230,300,200,600,7080
+hw722261674,,,Housing area / colony,,28.235904,83.990256,a6273323,https://www.openstreetmap.org/way/722261674,,40,190,260,160,600,7040
+hw722271459,,,Housing area / colony,,28.216728,84.009596,a6290683,https://www.openstreetmap.org/way/722271459,,280,300,190,810,630,5560
+hw1283877310,,"Street No. 8, Nadipur, Pokhara",Residential building,2.0,28.231908,83.98981,a6273323,https://www.openstreetmap.org/way/1283877310,,130,250,140,290,650,6600

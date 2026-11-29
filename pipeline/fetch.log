@@ -31,3 +31,65 @@ pokhara areas
   pokhara/areas tile 1/4
   pokhara/areas tile 2/4
     retry 1: HTTP Error 504: Gateway Time-out
+    retry 2: The read operation timed out
+    retry 3: <urlopen error [Errno 104] Connection reset by peer>
+  pokhara/areas tile 3/4
+  pokhara/areas tile 4/4
+  pokhara/munis tile 1/1
+    retry 1: HTTP Error 504: Gateway Time-out
+    retry 2: The read operation timed out
+    retry 3: <urlopen error [Errno 104] Connection reset by peer>
+    retry 4: The read operation timed out
+    retry 5: HTTP Error 504: Gateway Time-out
+    retry 6: HTTP Error 504: Gateway Timeout
+    retry 7: <urlopen error [Errno 104] Connection reset by peer>
+    retry 8: The read operation timed out
+    retry 9: HTTP Error 504: Gateway Time-out
+    retry 10: The read operation timed out
+    retry 11: <urlopen error [Errno 104] Connection reset by peer>
+    retry 12: The read operation timed out
+pokhara places
+  pokhara/places tile 1/1
+pokhara homes
+  pokhara/homes tile 1/4
+  pokhara/homes tile 2/4
+  pokhara/homes tile 3/4
+  pokhara/homes tile 4/4
+pokhara pois
+  pokhara/pois tile 1/16
+  pokhara/pois tile 2/16
+  pokhara/pois tile 3/16
+  pokhara/pois tile 4/16
+  pokhara/pois tile 5/16
+    retry 1: HTTP Error 504: Gateway Time-out
+    retry 2: HTTP Error 504: Gateway Timeout
+    retry 3: <urlopen error [Errno 104] Connection reset by peer>
+    retry 4: The read operation timed out
+    retry 5: HTTP Error 504: Gateway Time-out
+    retry 6: HTTP Error 504: Gateway Timeout
+    retry 7: <urlopen error [Errno 104] Connection reset by peer>
+    retry 8: HTTP Error 502: Bad Gateway
+    retry 9: HTTP Error 504: Gateway Timeout
+    retry 10: The read operation timed out
+    retry 11: <urlopen error [Errno 104] Connection reset by peer>
+    retry 12: [Errno 104] Connection reset by peer
+  pokhara/pois tile 6/16
+  pokhara/pois tile 7/16
+  pokhara/pois tile 8/16
+  pokhara/pois tile 9/16
+  pokhara/pois tile 10/16
+  pokhara/pois tile 11/16
+    retry 1: HTTP Error 504: Gateway Time-out
+    retry 2: The read operation timed out
+    retry 3: <urlopen error [Errno 104] Connection reset by peer>
+    retry 4: The read operation timed out
+  pokhara/pois tile 12/16
+  pokhara/pois tile 13/16
+  pokhara/pois tile 14/16
+    retry 1: HTTP Error 504: Gateway Time-out
+    retry 2: The read operation timed out
+    retry 3: <urlopen error [Errno 104] Connection reset by peer>
+    retry 4: HTTP Error 504: Gateway Timeout
+  pokhara/pois tile 15/16
+  pokhara/pois tile 16/16
+pokhara done
