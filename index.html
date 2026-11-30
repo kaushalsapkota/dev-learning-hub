@@ -7,8 +7,8 @@
   <meta name="description" content="Every suburb of Sydney and every ward of the Kathmandu Valley and Pokhara on one night map. Set bedrooms, budget and how far you will walk to a station, park or beach, and watch the places that fit light up.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-DaMjATga.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D8yjNFam.css">
+  <script type="module" crossorigin src="./assets/index-DVt4GtVw.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cm2CvDg6.css">
 </head>
 <body>
   <div class="space" aria-hidden="true"></div>
@@ -22,6 +22,18 @@
     <button id="btn-theme" title="Light or dark" aria-label="Switch light or dark"></button>
     <button id="btn-log" title="Show or hide the research log">Research log</button>
     <button id="btn-hide" title="Hide panels for a clean view">Hide panels</button>
+  </div>
+
+  <div class="sunbar" id="sunbar" data-phase="day">
+    <button id="sun-now" class="sun-ic" title="Back to the real time now" aria-label="Live sun"><i></i></button>
+    <div class="sun-main">
+      <div class="sun-top"><b id="sun-time">12:00</b><span id="sun-label">Daylight</span></div>
+      <input type="range" id="sun-range" min="0" max="1435" step="5" value="720" aria-label="Time of day">
+    </div>
+    <div class="sun-presets">
+      <button data-m="390">Dawn</button><button data-m="720">Noon</button><button data-m="golden">Golden</button><button data-m="1290">Night</button>
+      <button id="sun-play" title="Play a whole day" aria-label="Play a whole day">▶</button>
+    </div>
   </div>
 
   <div class="mtabs" id="mtabs">
