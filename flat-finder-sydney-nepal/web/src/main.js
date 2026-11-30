@@ -1132,11 +1132,11 @@ function clearExplore() {
   if (map) { setWalkCircle(map, null); setRays(map, [], []); }
 }
 
-async function openExplore(ll) {
+async function openExplore(ll, { you = false } = {}) {
   if (!map) return;
   stopOrbit();
   setSel(null);
-  exploreAt = { lng: +ll.lng, lat: +ll.lat };
+  exploreAt = { lng: +ll.lng, lat: +ll.lat, you };
   if (!exploreMarker) {
     const el = document.createElement('div');
     el.className = 'explore-pin';
@@ -1226,7 +1226,7 @@ function renderExplore({ loading, error, addr, rep, w, elev: elevIn, official })
       ${listing.length ? `<h4>Homes here</h4><div class="links">${listing.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : ''}`;
   }
   el.innerHTML = `<button class="iconbtn x" id="card-x" aria-label="Close">×</button>
-    <div class="k">Explore · anywhere on Earth</div>
+    <div class="k">${at.you ? 'You are here · live report' : 'Explore · anywhere on Earth'}</div>
     <h2>${esc(title)}</h2>
     <div class="sub">${subParts.map(esc).join(' · ') || `${at.lat.toFixed(5)}, ${at.lng.toFixed(5)}`}</div>
     ${official ? '<div class="tags" style="margin-top:6px"><span class="tag">✓ Official NSW address · NSW Spatial Services</span></div>' : ''}
@@ -1335,14 +1335,15 @@ async function locateMe() {
     me = { lng: p.coords.longitude, lat: p.coords.latitude, acc: Math.round(p.coords.accuracy || 0) };
     showMe();
     const a = areaAt(me.lng, me.lat);
+    // the live report starts from where you stand (walking lines, nearest of everything); the suburb or ward card is one tap away
+    openExplore({ lng: me.lng, lat: me.lat }, { you: true });
     if (a) {
       toast(`You are in ${a.name}${me.acc ? ` (±${me.acc} m)` : ''}`);
-      openPlace(a.id, { fly: false });
-      map?.flyTo({ center: [me.lng, me.lat], zoom: 15.2, pitch: is3d ? 55 : 0, duration: 2600, essential: true });
+      map?.flyTo({ center: [me.lng, me.lat], zoom: 16.2, pitch: is3d ? 55 : 0, duration: 2600, essential: true });
     } else {
       const d = distM([me.lng, me.lat], data.city.center);
-      toast(`You are ${d > 5000 ? `${Math.round(d / 1000).toLocaleString()} km` : `${d} m`} from ${data.city.name}. Showing where you are.`);
-      map?.flyTo({ center: [me.lng, me.lat], zoom: 13, duration: 3000, essential: true });
+      toast(`You are ${d > 5000 ? `${Math.round(d / 1000).toLocaleString()} km` : `${d} m`} from ${data.city.name}. Here is your spot.`);
+      map?.flyTo({ center: [me.lng, me.lat], zoom: 15.5, duration: 3000, essential: true });
     }
     if (!$('f-sort').querySelector('[value=me]')) $('f-sort').insertAdjacentHTML('afterbegin', '<option value="me">Closest to me</option>');
     $('f-sort').value = 'me'; sortBy = 'me'; shown = 40; renderResults();
