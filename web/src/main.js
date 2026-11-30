@@ -1201,7 +1201,7 @@ function renderExplore({ loading, error, addr, rep, w, elev: elevIn, official })
       const p = n.nearest;
       const ok = p && p.m <= WALK_M;
       const mark = ok ? '<svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '<svg viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>';
-      return `<div class="need ${ok ? 'ok' : 'no'}"><span class="mark">${mark}</span><span class="ic"><svg viewBox="0 0 24 24">${ICON[n.icon] || ICON.park}</svg></span>
+      return `<div class="need ${ok ? 'ok' : 'no'}"><span class="chk">${mark}</span><span class="ic"><svg viewBox="0 0 24 24">${ICON[n.icon] || ICON.park}</svg></span>
         <span class="lbl">${esc(n.label)}${p ? `<small>${esc(p.name || p.label)}</small>` : '<small>none mapped within a few km</small>'}</span>
         <span class="d">${p ? `${metres(p.m)}<small>${walkMins(p.m)} min${n.within > 1 ? ` · ${n.within} in walk` : ''}</small>` : '—'}</span></div>`;
     }).join('');
