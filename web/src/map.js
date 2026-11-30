@@ -29,6 +29,11 @@ export const POI_COLORS = {
   school: '#d7a6ff', uni: '#a3b1ff', hospital: '#ff8a80', supermarket: '#6fe3d6', mall: '#ffd54f',
 };
 
+// the glow marks matches from afar and fades once the 3D buildings themselves are visible
+const glowOpacity = (yes, unknown) => ['interpolate', ['linear'], ['zoom'],
+  12, ['match', ['feature-state', 'st'], 2, yes, 1, unknown, 0],
+  15, ['match', ['feature-state', 'st'], 2, yes * 0.3, 1, unknown * 0.3, 0]];
+
 const byState = (c, yes = c.yes) => ['case', ['boolean', ['feature-state', 'sel'], false], c.sel,
   ['match', ['feature-state', 'st'], 2, yes, 1, c.unknown, c.no]];
 
@@ -177,7 +182,7 @@ export function addLayers(map, { areas, shapes, pts, pois }) {
   map.addLayer({ id: 'glow', type: 'circle', source: 'pts', maxzoom: 15.5,
     paint: { 'circle-color': byState(c), 'circle-blur': 1,
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 1.5, 12, 5, 15, 20],
-      'circle-opacity': ['match', ['feature-state', 'st'], 2, 0.5, 1, 0.3, 0] } });
+      'circle-opacity': glowOpacity(0.5, 0.3) } });
   map.addLayer({ id: 'bld', type: 'fill-extrusion', source: 'shapes', minzoom: 11.5, filter: ['==', ['get', 'role'], 'bld'],
     paint: { 'fill-extrusion-color': byState(c), 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': 0.95, 'fill-extrusion-vertical-gradient': true } });
   map.addLayer({ id: 'poi', type: 'circle', source: 'pois', filter: ['in', ['get', 'k'], ['literal', []]],
@@ -217,7 +222,7 @@ export function setBaseMode(map, mode) {
   map.setPaintProperty('bld', 'fill-extrusion-color', byState(c));
   map.setPaintProperty('site-fill', 'fill-color', byState(c));
   map.setPaintProperty('glow', 'circle-color', byState(c));
-  map.setPaintProperty('glow', 'circle-opacity', ['match', ['feature-state', 'st'], 2, mode === 'light' ? 0.3 : 0.5, 1, mode === 'light' ? 0.18 : 0.3, 0]);
+  map.setPaintProperty('glow', 'circle-opacity', glowOpacity(mode === 'light' ? 0.3 : 0.5, mode === 'light' ? 0.18 : 0.3));
   map.setPaintProperty('area-line', 'line-color', ['case', ['boolean', ['feature-state', 'sel'], false], c.sel, ['match', ['feature-state', 'st'], 2, c.area, 1, c.unknown, c.areaNo]]);
   map.setPaintProperty('area-fill', 'fill-color', ['case', ['boolean', ['feature-state', 'sel'], false], c.sel,
     ['match', ['feature-state', 'st'], 2, mode === 'light' ? ['interpolate', ['linear'], ['coalesce', ['feature-state', 'p'], 0.5], 0, '#f6c896', 1, '#c2410c'] :
@@ -294,7 +299,7 @@ export function setSun(map, sun, mode) {
   const night = ph.t === 'night' || ph.t === 'dusk';
   // after dark, matching homes glow like lit windows
   map.setPaintProperty('bld', 'fill-extrusion-color', byState(night ? { ...PAL.earth, yes: '#ffcf6a', no: '#3d3a44', unknown: '#9c7c4c' } : PAL.earth));
-  map.setPaintProperty('glow', 'circle-opacity', ['match', ['feature-state', 'st'], 2, night ? 0.75 : 0.5, 1, night ? 0.45 : 0.3, 0]);
+  map.setPaintProperty('glow', 'circle-opacity', glowOpacity(night ? 0.75 : 0.5, night ? 0.45 : 0.3));
   for (const id of ['e-road']) map.setPaintProperty(id, 'line-opacity', night ? 0.95 : ['interpolate', ['linear'], ['zoom'], 5, 0.75, 12, 0.85, 15, 0.9]);
   map.setPaintProperty('e-road', 'line-color', night
     ? ['match', ['get', 'class'], ['motorway', 'trunk'], '#ffb347', ['primary', 'secondary'], '#ffd58a', '#c9a66b']
@@ -315,7 +320,7 @@ export function addRayLayers(map) {
     paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 4, 17, 8], 'circle-color': ['get', 'c'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } });
   map.addLayer({ id: 'ray-labels', type: 'symbol', source: 'ray-ends',
     layout: { 'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-offset': [0, -1.5], 'text-anchor': 'bottom',
-      'text-allow-overlap': false, 'text-optional': true },
+      'text-allow-overlap': true, 'text-ignore-placement': true },
     paint: { 'text-color': '#ffffff', 'text-halo-color': ['get', 'c'], 'text-halo-width': 2.2, 'text-halo-blur': 0.5 } });
   // marching ants: the dashes flow from the place out to each destination
   const seq = [[0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1], [2.5, 4, 0.5], [3, 4, 0], [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5], [0, 2, 3, 2], [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5]];
