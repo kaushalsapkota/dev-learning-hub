@@ -4,17 +4,9 @@
   "country": "Australia",
   "currency": "AUD",
   "rent_period": "week",
-  "bbox": [
-   -34.2,
-   150.55,
-   -33.55,
-   151.35
-  ],
-  "center": [
-   150.98,
-   -33.86
-  ],
-  "zoom": 10.0,
+  "bbox": [-34.4, 150.1, -32.95, 151.65],
+  "center": [150.95, -33.72],
+  "zoom": 9.6,
   "area_word": "suburb",
   "state": "NSW",
   "tz": "Australia/Sydney"

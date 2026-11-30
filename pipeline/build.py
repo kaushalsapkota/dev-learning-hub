@@ -398,7 +398,7 @@ def build(city):
     city_meta = {"id": city, **{k: cfg[k] for k in ("name", "country", "currency", "rent_period", "area_word")},
                  "center": city_center, "zoom": city_zoom, "state": state, "tz": cfg.get("tz")}
     kinds = dict(KINDS)
-    if state == "VIC":
+    if state in ("VIC", "SA"):  # Melbourne's and Adelaide's light rail is trams
         kinds["light_rail"] = "Tram stop"
     sources = [{"name": "OpenStreetMap contributors (ODbL)", "url": "https://www.openstreetmap.org/copyright",
                 "what": "suburb/ward outlines, buildings, housing areas, stations, parks, schools, hospitals, shops"}]

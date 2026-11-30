@@ -46,9 +46,18 @@ MEL_CODES = {"SUY": "Sunbury", "WGS": "Sunbury", "WFY": "Sunbury", "CBE": "Cranb
 MEL_TERMINI = ("Southern Cross", "Flinders Street", "Melbourne")
 
 
+# Adelaide Metro's service codes -> the line names on its maps (Gawler Central is the Gawler line's end)
+ADL = {"BEL": "Belair", "FLNDRS": "Flinders", "GAW": "Gawler", "GAWC": "Gawler", "GRNG": "Grange", "NOAR": "Noarlunga",
+       "OSBORN": "Osborne", "OUTHA": "Outer Harbor", "PTDOCK": "Port Dock", "SALIS": "Salisbury", "SEAFRD": "Seaford",
+       "BTANIC": "Botanic", "FESTVL": "Festival", "GLNELG": "Glenelg"}
+
+
 def line_keys(city, t):
     """The line(s) a route relation belongs to, as (key, badge, label); both directions and all variants together."""
     route, ref, name = t.get("route"), (t.get("ref") or "").strip(), t.get("name") or ""
+    if city == "adelaide" and ref in ADL:
+        n = ADL[ref]
+        return [(f"{route} {n}", n, f"{n} {'tram' if route == 'tram' else 'line'}")]
     if route == "tram":
         return [(f"tram {ref}", ref, f"Tram {ref}")]
     if city in ("sydney", "newcastle", "wollongong") and ref:
