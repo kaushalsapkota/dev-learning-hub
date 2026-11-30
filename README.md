@@ -1,8 +1,22 @@
 # Flat Finder · Sydney & Nepal
 
-Every suburb of Greater Sydney and every ward of the Kathmandu Valley and Pokhara on one map. Pick bedrooms, home type, a rent or buy budget, and how far you are willing to walk to a station, bus stop, park, beach, supermarket, school, hospital or gym, and watch the places that fit light up.
+A Google Earth-style globe of the whole world (true-colour imagery, real terrain, every road and street with its name, 3D buildings everywhere), with Flat Finder data on top for every suburb of Sydney and every ward of the Kathmandu Valley and Pokhara. Pick bedrooms, home type, a rent or buy budget, and how far you are willing to walk to a station, bus stop, park, beach, supermarket, school, hospital or gym, and watch the places that fit light up.
 
 A new build in the spirit of [kairothq/flat-finder](https://github.com/kairothq/flat-finder) (Gurugram): primary sources only, nothing estimated, every number links to where it came from.
+
+## The globe
+
+- **Earth view** (default): Esri World Imagery in true colour on a 3D globe, Mapzen/AWS open elevation for real terrain (the Himalaya rise behind Pokhara), a blue atmosphere and stars. Anywhere on the planet you can zoom to street level: every road from motorways to footpaths, street names, rail, borders, water names and 3D buildings, all from OpenStreetMap via OpenFreeMap.
+- **Night, Dark map, Day map**: the other looks, from the layers button.
+- Drag to move; right-drag (or two fingers) to tilt and turn, like Google Earth. The compass resets north.
+- Glowing pins mark the cities that have Flat Finder data; click one to fly there.
+- Search finds suburbs, wards, toles and buildings in the data, and any place on Earth (OpenStreetMap search via Photon).
+
+## Your location
+
+The locate button (bottom right) asks the browser for your position, puts a pulsing blue dot with its accuracy circle on the map, opens the suburb or ward you are in, and adds "Closest to me" to the results sort. Your position stays in your browser.
+
+It works in Chrome, Safari, Firefox, Edge and Samsung Internet on computers, iPhone, iPad and Android, as long as the site is opened over **https** (GitHub Pages, Cloudflare Pages, Netlify are all https). If location is blocked, the app shows the exact steps for the browser and device you are on. A preview embedded in another page (such as a Claude artifact) cannot use location: open the site directly.
 
 ## Cities
 
@@ -42,6 +56,10 @@ Dots are apartment blocks, multi-storey residential buildings and named housing 
 - `/data/<city>-areas.csv`: one row per suburb or ward, with rents per bedroom, sale medians and nearest distances.
 - `/data/<city>-homes.csv`: one row per building, with distances.
 - "Export CSV" on the site downloads whatever your filters currently match.
+
+## Host it (free)
+
+Push to GitHub, then in the repo open **Settings → Pages → Source: GitHub Actions**. The workflow in `.github/workflows/pages.yml` tests, builds and publishes the site on every push to `main`, at `https://<you>.github.io/<repo>/`.
 
 ## Run it
 

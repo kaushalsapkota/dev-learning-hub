@@ -494,5 +494,5 @@ if __name__ == "__main__":
             built[c] = build(c)
     idx = WEB / "cities.json"
     allc = json.loads(idx.read_text()) if idx.exists() else {}
-    allc.update({k: {"name": v["name"], "country": v["country"]} for k, v in built.items()})
+    allc.update({k: {"name": v["name"], "country": v["country"], "center": v["center"], "zoom": v["zoom"]} for k, v in built.items()})
     idx.write_text(json.dumps(allc))

@@ -47,6 +47,15 @@
 [hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font: 13.5px/1.45 var(--body); -webkit-font-smoothing: antialiased; }
 #map { position: fixed; inset: 0; }
+/* deep space behind the globe: a few hundred fixed stars, drawn once in CSS */
+.space { position: fixed; inset: 0; background:
+  radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 27% 72%, #dfe8ff 50%, transparent 51%),
+  radial-gradient(1.5px 1.5px at 41% 33%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 58% 84%, #fff 50%, transparent 51%),
+  radial-gradient(1px 1px at 66% 12%, #cfe0ff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 79% 56%, #fff 50%, transparent 51%),
+  radial-gradient(1px 1px at 88% 27%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 93% 81%, #ffe9cf 50%, transparent 51%),
+  radial-gradient(1px 1px at 6% 61%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 35% 91%, #fff 50%, transparent 51%),
+  radial-gradient(ellipse at 50% 120%, rgba(40, 70, 140, .35), transparent 60%), #02040a;
+  background-size: 310px 310px, 270px 270px, 430px 430px, 350px 350px, 390px 390px, 520px 520px, 290px 290px, 460px 460px, 330px 330px, 410px 410px, 100% 100%, 100% 100%; }
 .vignette { position: fixed; inset: 0; pointer-events: none; z-index: 1;
   background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, .55) 100%); }
 :root[data-theme='light'] .vignette { background: radial-gradient(120% 90% at 50% 45%, transparent 60%, rgba(245, 243, 239, .5) 100%); }
@@ -228,6 +237,7 @@ body:not(.nolog) .controls, body.carded .controls { right: calc(var(--right-w) +
 .layer-menu > button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px; border: 0; border-radius: 9px; background: none; cursor: pointer; text-align: left; }
 .layer-menu > button.on { background: var(--chip); color: var(--accent); }
 .layer-menu i { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line); }
+.sw-earth { background: radial-gradient(circle at 40% 40%, #3f7bc4 0 30%, #2f6e3a 31% 45%, #1d4f8f 46%); }
 .sw-night { background: radial-gradient(circle at 60% 40%, #ffd9a0 0 3px, transparent 4px), linear-gradient(135deg, #0b0d10, #1b1a17); }
 .sw-streets { background: linear-gradient(135deg, #202124 40%, #646a75 41% 45%, #202124 46%); }
 .sw-light { background: linear-gradient(135deg, #f5f3ef 40%, #fbd277 41% 46%, #c8e6c4 47%); }
@@ -257,7 +267,11 @@ body:not(.nolog) .controls, body.carded .controls { right: calc(var(--right-w) +
 
 .maplibregl-popup-content { background: var(--glass-strong); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; font-size: 12px; box-shadow: var(--shadow); }
 .maplibregl-popup-tip { display: none; }
-.maplibregl-ctrl-bottom-right { right: calc(var(--gap) + 48px); }
+body .maplibregl-ctrl-bottom-right { right: calc(var(--gap) + 48px); }
+body:not(.nolog) .maplibregl-ctrl-bottom-right, body.carded .maplibregl-ctrl-bottom-right { right: calc(var(--right-w) + var(--gap) * 2 + 48px); }
+.maplibregl-ctrl-group { background: var(--glass); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 12px !important; box-shadow: none !important; }
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1) brightness(1.4); }
+:root[data-theme='light'] .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: none; }
 .maplibregl-ctrl-attrib { background: transparent !important; font-size: 10px; }
 .maplibregl-ctrl-attrib a { color: var(--muted); }
 .maplibregl-ctrl-scale { background: var(--glass); color: var(--muted); border-color: var(--muted); }
@@ -286,3 +300,30 @@ body:not(.nolog) .controls, body.carded .controls { right: calc(var(--right-w) +
   .big { grid-template-columns: repeat(2, 1fr); }
   .tiles { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* my location */
+.me-dot { width: 16px; height: 16px; border-radius: 50%; background: #4c8dff; border: 3px solid #fff; box-shadow: 0 0 0 0 rgba(76, 141, 255, .6); animation: mepulse 2s infinite; }
+@keyframes mepulse { 0% { box-shadow: 0 0 0 0 rgba(76, 141, 255, .55); } 70% { box-shadow: 0 0 0 18px rgba(76, 141, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(76, 141, 255, 0); } }
+#ctl-locate.on { color: #4c8dff; border-color: #4c8dff; }
+#ctl-locate.busy svg { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loc-h { font: 400 28px/1.1 var(--display); margin: 6px 0 8px; }
+.loc-steps { display: grid; gap: 6px; margin: 12px 0; max-height: 46vh; overflow-y: auto; }
+.loc-steps details { background: var(--chip); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+.loc-steps summary { cursor: pointer; font-weight: 500; }
+.loc-steps summary small { color: var(--accent); font-weight: 400; }
+.loc-steps p { color: var(--muted); margin: 8px 0 2px; font-size: 12.5px; line-height: 1.55; }
+.loc-steps b { color: var(--text); font-weight: 500; }
+/* compass and scale sit bottom-left, clear of the panels and our controls */
+body .maplibregl-ctrl-bottom-left { left: calc(var(--panel-w) + var(--gap) * 2); bottom: calc(var(--gap) + 40px); }
+@media (max-width: 760px) { body .maplibregl-ctrl-bottom-left { left: 8px; bottom: calc(62vh + 8px); } }
+
+/* city pins on the globe */
+.city-pin { display: none; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; cursor: pointer; color: #fff; font: 500 12px/1.2 var(--body); }
+body.far .city-pin { display: flex; }
+.city-pin i { order: 2; width: 12px; height: 12px; border-radius: 50%; background: #ffd9a0; box-shadow: 0 0 0 4px rgba(255, 217, 160, .25), 0 0 22px #ffd9a0; animation: mepulse 2.4s infinite; }
+.city-pin span { order: 1; background: rgba(10, 10, 12, .78); border: 1px solid rgba(255, 217, 160, .45); border-radius: 999px; padding: 4px 10px; white-space: nowrap; text-align: center; }
+.city-pin small { display: block; color: #ffd9a0; font-size: 10px; letter-spacing: .04em; }
+.city-pin.here span { border-color: #ffd9a0; }
+.city-pin.below i { order: 1; }
+.city-pin.below span { order: 2; }

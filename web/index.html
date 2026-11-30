@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 </head>
 <body>
+  <div class="space" aria-hidden="true"></div>
   <div id="map"></div>
   <div class="vignette" aria-hidden="true"></div>
 
@@ -95,6 +96,7 @@
   <div class="controls">
     <div class="layers" id="layers">
       <div class="layer-menu">
+        <button data-mode="earth"><i class="sw-earth"></i>Earth</button>
         <button data-mode="night"><i class="sw-night"></i>Night</button>
         <button data-mode="streets"><i class="sw-streets"></i>Dark map</button>
         <button data-mode="light"><i class="sw-light"></i>Day map</button>
@@ -121,6 +123,17 @@
       <div class="steps" id="ob-steps"></div>
       <div class="ob-body" id="ob-body"></div>
       <div class="row-between"><button class="linkbtn" id="ob-skip">Skip</button><span class="row-gap"><button class="ghost" id="ob-back">Back</button><button class="primary" id="ob-next">Next</button></span></div>
+    </div>
+  </div>
+
+  <div class="modal" id="loc-help" hidden>
+    <div class="sheet">
+      <div class="k">Your location</div>
+      <h3 class="loc-h">Let Flat Finder see where you are</h3>
+      <p class="fine" id="loc-why"></p>
+      <div class="loc-steps" id="loc-steps"></div>
+      <p class="fine">Your position stays in your browser. It is only used to put you on the map and sort places by distance; nothing is sent or saved.</p>
+      <div class="row-between"><button class="linkbtn" id="loc-close">Not now</button><button class="primary" id="loc-retry">Try again</button></div>
     </div>
   </div>
 

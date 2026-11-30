@@ -43,14 +43,14 @@ const NEAR_STEPS = [400, 800, 1500, 3000];
 const STATE = { yes: 'Matches your search', unknown: 'Passes, but no published price', no: 'Does not match' };
 const CODE = { no: 0, unknown: 1, yes: 2 };
 
-let data, cityId, map, feed;
+let data, cityId, map, feed, cities = {};
 let crit = structuredClone(DEFAULT_CRITERIA);
 let states = { areaStates: new Map(), homeStates: new Map() };
 let selected = null;
 let sortBy = 'price';
 let shown = 40;
 let is3d = !mobile;
-let baseMode = BASE_MODES.includes(params.get('map')) ? params.get('map') : store.get('ff-base', 'night');
+let baseMode = BASE_MODES.includes(params.get('map')) ? params.get('map') : store.get('ff-base2', 'earth');
 let theme = document.documentElement.dataset.theme || store.get('ff-theme', null) || 'dark';
 const highlights = { glow: true, bounds: true, labels: true, ...store.get('ff-hl', {}) };
 const poiOn = new Set();
@@ -65,17 +65,11 @@ let overview = null;
 // ---------- boot ----------
 async function boot() {
   document.documentElement.dataset.theme = theme;
-  const cities = await fetch('data/cities.json').then((r) => r.json());
+  cities = await fetch('data/cities.json').then((r) => r.json());
   const want = params.get('city') || location.hash.slice(1).split(':')[0];
   cityId = cities[want] ? want : Object.keys(cities)[0];
   $('city-pick').replaceChildren(...Object.entries(cities).map(([id, c]) => new Option(`${c.name}`, id, false, id === cityId)));
-  $('city-pick').onchange = () => {
-    const u = new URL(location.href);
-    u.search = '';
-    u.hash = $('city-pick').value;
-    location.replace(u.toString());
-    location.reload();
-  };
+  $('city-pick').onchange = () => switchCity($('city-pick').value);
   const [d, areas, shapes] = await Promise.all([
     fetch(`data/${cityId}.json`).then((r) => r.json()),
     fetch(`data/${cityId}-areas.geojson`).then((r) => r.json()),
@@ -105,6 +99,7 @@ async function boot() {
 
   try {
     map = createMap('map', { center: data.city.center, zoom: data.city.zoom, mobile });
+    window.__map = map; // handy in the console
   } catch {
     $('note').textContent = 'Your browser could not start WebGL, so the map is off. Filters and results still work.';
     apply();
@@ -119,6 +114,7 @@ async function boot() {
     setHighlights(map, highlights);
     setPoiKinds(map, poiOn);
     startPulse(map);
+    addCityPins();
     for (const ev of ['dragstart', 'wheel', 'touchstart']) map.on(ev, (e) => { if (e.originalEvent) stopTour(); });
     const pop = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 12 });
     map.on('click', (e) => {
@@ -158,12 +154,16 @@ function intro() {
   if (mobile || params.has('nointro')) { map.jumpTo(overview); apply(); feed.ambient(); return; }
   apply({ dark: true });
   const c = data.city.center;
-  map.jumpTo({ center: [c[0] - 20, c[1] + 8], zoom: 2.2, pitch: 0, bearing: 0 });
+  // start with the whole Earth in view, turn it towards the city, then fly down
+  map.jumpTo({ center: [c[0] - 75, c[1] * 0.3], zoom: 1.35, pitch: 0, bearing: 0 });
   setTimeout(() => {
-    map.flyTo({ ...overview, duration: 4400, curve: 1.6, essential: true });
-    feed.sweep(data.areas.filter((a) => a.homes || a.rent), 4600, (a) => [a.muni, a.postcode && `postcode ${a.postcode}`, a.homes && `${a.homes} blocks`].filter(Boolean).join(' · '));
-  }, 250);
-  map.once('moveend', () => apply());
+    map.easeTo({ center: [c[0] - 18, c[1] * 0.75], zoom: 1.7, duration: 2200, easing: (t) => t * (2 - t), essential: true });
+    map.once('moveend', () => {
+      map.flyTo({ ...overview, duration: 5200, curve: 1.5, essential: true });
+      feed.sweep(data.areas.filter((a) => a.homes || a.rent), 5200, (a) => [a.muni, a.postcode && `postcode ${a.postcode}`, a.homes && `${a.homes} blocks`].filter(Boolean).join(' · '));
+      map.once('moveend', () => apply());
+    });
+  }, 300);
 }
 
 // ---------- panel ----------
@@ -197,8 +197,10 @@ function buildPanel() {
     : `Rents are the NSW Government's medians of new bonds lodged with NSW Fair Trading (${esc(data.rent_meta.period)}), by postcode, home type and bedrooms. Sale prices are settled sales (${esc(data.rent_meta.sales_period)}). Where the government suppresses a figure (30 or fewer bonds), we show nothing rather than guess. `) +
     'Distances are straight lines to the nearest mapped place; walking minutes use 80 m a minute. ' +
     data.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(' · ');
-  $('dl-areas').href = `data/${cityId}-areas.csv`;
-  $('dl-homes').href = `data/${cityId}-homes.csv`;
+  for (const [id, f] of [['dl-areas', `${cityId}-areas.csv`], ['dl-homes', `${cityId}-homes.csv`]]) {
+    $(id).href = `data/${f}`;
+    $(id).onclick = async (e) => { e.preventDefault(); const t = await fetch(`data/${f}`).then((r) => r.text()); saveFile(f, t); };
+  }
   $('dl-results').onclick = exportResults;
   $('sec-type').hidden = nepal;
   $('f-mode').querySelector('[data-m=buy]').disabled = nepal;
@@ -312,6 +314,7 @@ function sorted() {
     homes: (a) => -a.homes,
     life: (a) => -((a.counts?.food || 0) + (a.counts?.supermarket || 0) + (a.counts?.convenience || 0)),
     name: () => 0,
+    me: (a) => (me ? distM([me.lng, me.lat], [a.lng, a.lat]) : 0),
   }[sortBy];
   return data.areas.filter((a) => st.get(a.id) !== 'no')
     .sort((x, y) => (order[st.get(x.id)] - order[st.get(y.id)]) || (key(x) - key(y)) || x.name.localeCompare(y.name));
@@ -361,11 +364,23 @@ function exportResults() {
     const a = areaById.get(h.area);
     rows.push(['building', h.id, h.name || h.addr || h.kind, a?.name, a?.postcode, s, a ? priceOf(a)?.median : null, h.near?.train?.m, h.near?.bus_stop?.m, h.near?.park?.m, h.near?.supermarket?.m, h.near?.school?.m, h.lat, h.lng, `https://www.openstreetmap.org/${h.osm}`]);
   }
+  saveFile(`flat-finder-${cityId}-matches.csv`, toCSV(rows)).then((ok) => { if (ok) toast(`Saved ${(rows.length - 1).toLocaleString()} rows`); });
+}
+
+/** Save a file. Inside the Claude viewer this goes through its downloads permission; on a normal site, a plain download. */
+async function saveFile(filename, text) {
+  const dl = await window.claude?.use?.('downloads').catch(() => null);
+  if (dl) {
+    try { await dl.save({ filename, data: new Blob([text], { type: 'text/csv' }) }); return true; } catch (e) {
+      if (e?.code !== 'declined') toast('Could not save the file here. Open the site directly to download it.');
+      return false;
+    }
+  }
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([toCSV(rows)], { type: 'text/csv' }));
-  a.download = `flat-finder-${cityId}-matches.csv`;
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' }));
+  a.download = filename;
   a.click();
-  toast(`Exported ${(rows.length - 1).toLocaleString()} rows`);
+  return true;
 }
 
 // ---------- card ----------
@@ -582,8 +597,39 @@ function buildSearch() {
     list.hidden = !hits.length;
     list.innerHTML = hits.map((h, i) => `<li class="${i === cur ? 'on' : ''}" data-i="${i}">${esc(h.label)}<span>${esc(h.sub || '')}</span></li>`).join('');
   };
-  const pick = (h) => { list.hidden = true; q.blur(); stopTour(); openPlace(h.id); };
-  q.oninput = () => { hits = search(data, q.value); cur = 0; render(); };
+  const pick = (h) => {
+    list.hidden = true; q.blur(); stopTour();
+    if (h.kind !== 'world') { openPlace(h.id); return; }
+    closeCard();
+    map?.flyTo({ center: h.lnglat, zoom: h.zoom, pitch: is3d ? 60 : 0, duration: 5000, curve: 1.6, essential: true });
+    const near = Object.entries(cities).find(([, c]) => c.center && Math.abs(c.center[0] - h.lnglat[0]) < 0.5 && Math.abs(c.center[1] - h.lnglat[1]) < 0.5);
+    toast(near && near[0] !== cityId ? `Flat Finder has data for ${cities[near[0]].name}. Pick it in the city menu.` : near ? `${h.label.replace('🌍 ', '')}` : 'Full map, roads and 3D buildings here. Flat Finder data covers Sydney, Kathmandu and Pokhara so far.');
+  };
+  let worldTimer = null;
+  let worldReq = 0;
+  q.oninput = () => {
+    hits = search(data, q.value); cur = 0; render();
+    clearTimeout(worldTimer);
+    const text = q.value.trim();
+    if (text.length < 3) return;
+    // anywhere on Earth: OpenStreetMap place search (Photon). The query goes from this browser to photon.komoot.io.
+    worldTimer = setTimeout(async () => {
+      const my = ++worldReq;
+      try {
+        const r = await fetch(`https://photon.komoot.io/api/?limit=5&lang=en&q=${encodeURIComponent(text)}`);
+        const j = await r.json();
+        if (my !== worldReq) return;
+        const world = (j.features || []).map((f) => {
+          const p = f.properties || {};
+          const sub = [p.street, p.city, p.state, p.country].filter((x) => x && x !== p.name).join(', ');
+          const zoom = { country: 5, state: 7, city: 11.5, district: 13.5, locality: 13.5, street: 16.5, house: 17.5 }[p.type] || 14.5;
+          return { kind: 'world', label: `🌍 ${p.name || sub}`, sub, lnglat: f.geometry.coordinates, zoom };
+        });
+        hits = [...search(data, q.value, 8), ...world];
+        render();
+      } catch { /* offline or blocked: local results only */ }
+    }, 350);
+  };
   q.onkeydown = (e) => {
     if (e.key === 'ArrowDown') { cur = Math.min(cur + 1, hits.length - 1); render(); e.preventDefault(); }
     if (e.key === 'ArrowUp') { cur = Math.max(cur - 1, 0); render(); e.preventDefault(); }
@@ -606,7 +652,7 @@ function buildControls() {
     document.documentElement.dataset.theme = theme;
     store.set('ff-theme', theme);
     themeLabel();
-    setBase(theme === 'light' ? 'light' : 'night');
+    setBase(theme === 'light' ? 'light' : 'earth');
   };
   $('btn-replay').onclick = () => { stopTour(); intro(); };
   $('btn-tour').onclick = tour;
@@ -628,19 +674,157 @@ function buildControls() {
   $('ctl-home').onclick = () => { closeCard(); map?.flyTo({ ...overview, pitch: is3d ? 48 : 0, duration: 2000 }); };
   $('ctl-tilt').textContent = is3d ? '2D' : '3D';
   $('ctl-tilt').onclick = () => { is3d = !is3d; $('ctl-tilt').textContent = is3d ? '2D' : '3D'; map?.easeTo({ pitch: is3d ? 50 : 0, bearing: 0, duration: 800 }); };
-  $('ctl-locate').onclick = () => {
-    if (!navigator.geolocation) return toast('Location is not available in this browser.');
-    navigator.geolocation.getCurrentPosition((p) => map?.flyTo({ center: [p.coords.longitude, p.coords.latitude], zoom: 15, duration: 2000 }),
-      () => toast('Could not get your location. Allow location access and try again.'));
-  };
+  $('ctl-locate').onclick = locateMe;
+  $('loc-close').onclick = () => { $('loc-help').hidden = true; };
+  $('loc-retry').onclick = () => { $('loc-help').hidden = true; locateMe(); };
   for (const b of $('layers').querySelectorAll('[data-mode]')) b.classList.toggle('on', b.dataset.mode === baseMode);
 }
 
 function setBase(mode) {
   baseMode = mode;
-  store.set('ff-base', mode);
+  store.set('ff-base2', mode);
   for (const b of $('layers').querySelectorAll('[data-mode]')) b.classList.toggle('on', b.dataset.mode === mode);
   if (map?.getLayer('bld')) setBaseMode(map, mode);
+}
+
+function switchCity(id) {
+  const u = new URL(location.href);
+  u.search = '';
+  u.hash = id;
+  location.replace(u.toString());
+  location.reload();
+}
+
+/** Glowing pins on the globe for every city that has Flat Finder data. Shown when zoomed out. */
+function addCityPins() {
+  const pins = [];
+  const placed = [];
+  for (const [id, c] of Object.entries(cities)) {
+    if (!c.center) continue;
+    const el = document.createElement('button');
+    // a city close to one already pinned shows its label below the dot, so Kathmandu and Pokhara do not overlap
+    const below = placed.some((p) => Math.abs(p[0] - c.center[0]) < 4 && Math.abs(p[1] - c.center[1]) < 4);
+    placed.push(c.center);
+    el.className = `city-pin${id === cityId ? ' here' : ''}${below ? ' below' : ''}`;
+    el.innerHTML = `<i></i><span>${esc(c.name)}<small>${esc(c.country)} · Flat Finder data</small></span>`;
+    el.onclick = (e) => { e.stopPropagation(); if (id === cityId) map.flyTo({ ...overview, duration: 3500, essential: true }); else switchCity(id); };
+    pins.push(new maplibregl.Marker({ element: el, anchor: below ? 'top' : 'bottom' }).setLngLat(c.center).addTo(map));
+  }
+  const sync = () => document.body.classList.toggle('far', map.getZoom() < 8.5);
+  map.on('zoom', sync);
+  sync();
+}
+
+// ---------- my location ----------
+let me = null;          // { lng, lat, acc }
+let meMarker = null;
+
+function inRing(pt, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < ((xj - xi) * (pt[1] - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+function areaAt(lng, lat) {
+  const f = shapesAreas.features.find((x) => x.geometry.coordinates.some((poly) => inRing([lng, lat], poly[0])));
+  return f ? areaById.get(f.properties.id) : null;
+}
+function distM(a, b) {
+  const r = Math.PI / 180, x = (b[0] - a[0]) * r * Math.cos(((a[1] + b[1]) / 2) * r), y = (b[1] - a[1]) * r;
+  return Math.round(Math.sqrt(x * x + y * y) * 6371008);
+}
+function circle(lng, lat, m) {
+  const pts = [];
+  for (let i = 0; i <= 64; i++) {
+    const t = (i / 64) * 2 * Math.PI;
+    pts.push([lng + (m / (111320 * Math.cos(lat * Math.PI / 180))) * Math.cos(t), lat + (m / 110540) * Math.sin(t)]);
+  }
+  return { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [pts] } };
+}
+
+/** Which browser and device, so the help sheet can show the right steps first. */
+function browserKey() {
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua)) return 'ios';
+  if (/Android/.test(ua)) return /SamsungBrowser/.test(ua) ? 'samsung' : 'android';
+  if (/Edg\//.test(ua)) return 'edge';
+  if (/Firefox\//.test(ua)) return 'firefox';
+  if (/Safari\//.test(ua) && !/Chrome\//.test(ua)) return 'safari';
+  return 'chrome';
+}
+
+function showLocHelp(reason) {
+  const framed = window.self !== window.top;
+  const insecure = !window.isSecureContext;
+  const steps = {
+    chrome: ['Chrome on a computer', 'Click the icon at the left of the address bar (the slider or lock), open <b>Site settings</b>, set <b>Location</b> to <b>Allow</b>, then reload. On a Mac also check System Settings → Privacy &amp; Security → Location Services → Google Chrome is on. On Windows: Settings → Privacy &amp; security → Location → on.'],
+    android: ['Chrome on Android', 'Turn on Location in the quick settings. Then in Chrome tap ⋮ → <b>Settings</b> → <b>Site settings</b> → <b>Location</b>, make sure it is on and this site is not under Blocked. Reload the page.'],
+    samsung: ['Samsung Internet', 'Turn on Location in the quick settings. Tap ≡ → <b>Settings</b> → <b>Sites and downloads</b> → <b>Site permissions</b> → <b>Location</b>, allow this site, then reload.'],
+    ios: ['Safari or Chrome on iPhone / iPad', 'Open the Settings app → <b>Privacy &amp; Security</b> → <b>Location Services</b> → on. Scroll to <b>Safari Websites</b> (or <b>Chrome</b>) → <b>While Using the App</b>. Back in Safari, tap <b>aA</b> in the address bar → <b>Website Settings</b> → <b>Location</b> → <b>Allow</b>. Reload.'],
+    safari: ['Safari on a Mac', 'Safari menu → <b>Settings</b> → <b>Websites</b> → <b>Location</b>, set this site to <b>Allow</b>. Also System Settings → Privacy &amp; Security → Location Services → Safari is on. Reload.'],
+    firefox: ['Firefox', 'Click the icon at the left of the address bar, find <b>Access your location</b> and clear the block (×). Reload and choose <b>Allow</b> when asked.'],
+    edge: ['Microsoft Edge', 'Click the lock at the left of the address bar → <b>Permissions for this site</b> → <b>Location</b> → <b>Allow</b>. On Windows: Settings → Privacy &amp; security → Location → on. Reload.'],
+  };
+  const key = browserKey();
+  const order = [key, ...Object.keys(steps).filter((k) => k !== key)];
+  $('loc-why').innerHTML = framed
+    ? 'This copy of Flat Finder is shown inside another page (a preview), and that page does not pass location through. <b>Open the site directly</b> in Chrome, Safari or any browser and it will ask for your location.'
+    : insecure ? 'Browsers only share location with secure pages. Open the <b>https://</b> address of this site.'
+      : reason === 'timeout' ? 'Your device took too long to find a position. Step outside or near a window, check that Location is on, and try again.'
+        : reason === 'unavailable' ? 'Your device could not work out a position. Check that Location (GPS / Wi-Fi location) is turned on.'
+          : 'Location is blocked for this site. Here is how to allow it:';
+  $('loc-steps').innerHTML = order.map((k, i) => `<details ${i === 0 ? 'open' : ''}><summary>${steps[k][0]}${i === 0 ? ' <small>(this device)</small>' : ''}</summary><p>${steps[k][1]}</p></details>`).join('');
+  $('loc-help').hidden = false;
+}
+
+async function locateMe() {
+  if (!('geolocation' in navigator) || !window.isSecureContext) { showLocHelp('insecure'); return; }
+  try {
+    const st = await navigator.permissions?.query({ name: 'geolocation' });
+    if (st?.state === 'denied') { showLocHelp('denied'); return; }
+  } catch { /* Safari: permissions query not supported, just ask */ }
+  $('ctl-locate').classList.add('busy');
+  toast('Finding you…');
+  navigator.geolocation.getCurrentPosition((p) => {
+    $('ctl-locate').classList.remove('busy');
+    $('ctl-locate').classList.add('on');
+    me = { lng: p.coords.longitude, lat: p.coords.latitude, acc: Math.round(p.coords.accuracy || 0) };
+    showMe();
+    const a = areaAt(me.lng, me.lat);
+    if (a) {
+      toast(`You are in ${a.name}${me.acc ? ` (±${me.acc} m)` : ''}`);
+      openPlace(a.id, { fly: false });
+      map?.flyTo({ center: [me.lng, me.lat], zoom: 15.2, pitch: is3d ? 55 : 0, duration: 2600, essential: true });
+    } else {
+      const d = distM([me.lng, me.lat], data.city.center);
+      toast(`You are ${d > 5000 ? `${Math.round(d / 1000).toLocaleString()} km` : `${d} m`} from ${data.city.name}. Showing where you are.`);
+      map?.flyTo({ center: [me.lng, me.lat], zoom: 13, duration: 3000, essential: true });
+    }
+    if (!$('f-sort').querySelector('[value=me]')) $('f-sort').insertAdjacentHTML('afterbegin', '<option value="me">Closest to me</option>');
+    $('f-sort').value = 'me'; sortBy = 'me'; shown = 40; renderResults();
+  }, (err) => {
+    $('ctl-locate').classList.remove('busy');
+    showLocHelp(err.code === 1 ? 'denied' : err.code === 3 ? 'timeout' : 'unavailable');
+  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+}
+
+function showMe() {
+  if (!map || !me) return;
+  const ring = { type: 'FeatureCollection', features: [circle(me.lng, me.lat, Math.max(me.acc, 15))] };
+  if (map.getSource('me-acc')) map.getSource('me-acc').setData(ring);
+  else {
+    map.addSource('me-acc', { type: 'geojson', data: ring });
+    map.addLayer({ id: 'me-acc', type: 'fill', source: 'me-acc', paint: { 'fill-color': '#4c8dff', 'fill-opacity': 0.16 } });
+    map.addLayer({ id: 'me-acc-line', type: 'line', source: 'me-acc', paint: { 'line-color': '#4c8dff', 'line-width': 1.2, 'line-opacity': 0.7 } });
+  }
+  if (!meMarker) {
+    const el = document.createElement('div');
+    el.className = 'me-dot';
+    el.title = 'You are here';
+    meMarker = new maplibregl.Marker({ element: el }).setLngLat([me.lng, me.lat]).addTo(map);
+  } else meMarker.setLngLat([me.lng, me.lat]);
 }
 
 // ---------- tour ----------
