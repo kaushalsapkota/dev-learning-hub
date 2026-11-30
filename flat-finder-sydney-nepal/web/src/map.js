@@ -674,13 +674,15 @@ export function startTrains(map, lines) {
     return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   };
   const t0 = performance.now();
-  let raf = 0, last = 0;
+  let raf = 0, last = 0, busy = false;
   const frame = (now) => {
     raf = requestAnimationFrame(frame);
-    if (now - last < 45) return;
-    last = now;
+    if (busy || now - last < 60) return;
     const src = map.getSource('trains');
     if (!src || map.isMoving() || !map.getLayer('train-dot') || map.getLayoutProperty('train-dot', 'visibility') === 'none' || map.getZoom() < 9.5) return;
+    // the map's own tiles come first: trains wait while the base map loads, so its workers are never kept busy by them
+    for (const id of ['omt', 'mtk']) if (map.getSource(id) && !map.isSourceLoaded(id)) return;
+    last = now;
     const s = (now - t0) / 1000;
     const features = [];
     for (const r of runs) {
@@ -690,7 +692,9 @@ export function startTrains(map, lines) {
           geometry: { type: 'Point', coordinates: at(r, (k % 2 ? 1 - ph : ph) * r.total) } });
       }
     }
-    src.setData({ type: 'FeatureCollection', features });
+    // one update in flight at a time: the next waits until the worker has taken this one
+    busy = true;
+    Promise.resolve(src.setData({ type: 'FeatureCollection', features })).catch(() => {}).finally(() => { busy = false; });
   };
   raf = requestAnimationFrame(frame);
   return () => cancelAnimationFrame(raf);
