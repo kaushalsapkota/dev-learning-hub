@@ -4,8 +4,16 @@
   "country": "Australia",
   "currency": "AUD",
   "rent_period": "week",
-  "bbox": [-34.2, 150.55, -33.55, 151.35],
-  "center": [150.98, -33.86],
+  "bbox": [
+   -34.2,
+   150.55,
+   -33.55,
+   151.35
+  ],
+  "center": [
+   150.98,
+   -33.86
+  ],
   "zoom": 10.0,
   "area_word": "suburb",
   "state": "NSW",
@@ -128,5 +136,125 @@
   "zoom": 10.6,
   "area_word": "suburb",
   "tz": "Australia/Melbourne"
+ },
+ "brisbane": {
+  "name": "Brisbane",
+  "country": "Australia",
+  "currency": "AUD",
+  "rent_period": "week",
+  "area_word": "suburb",
+  "state": "QLD",
+  "bbox": [
+   -27.7,
+   152.8,
+   -27.2,
+   153.25
+  ],
+  "center": [
+   153.025,
+   -27.47
+  ],
+  "zoom": 10.6,
+  "tz": "Australia/Brisbane"
+ },
+ "perth": {
+  "name": "Perth",
+  "country": "Australia",
+  "currency": "AUD",
+  "rent_period": "week",
+  "area_word": "suburb",
+  "state": "WA",
+  "bbox": [
+   -32.3,
+   115.7,
+   -31.7,
+   116.1
+  ],
+  "center": [
+   115.86,
+   -31.95
+  ],
+  "zoom": 10.4,
+  "tz": "Australia/Perth"
+ },
+ "adelaide": {
+  "name": "Adelaide",
+  "country": "Australia",
+  "currency": "AUD",
+  "rent_period": "week",
+  "area_word": "suburb",
+  "state": "SA",
+  "bbox": [
+   -35.15,
+   138.45,
+   -34.7,
+   138.8
+  ],
+  "center": [
+   138.6,
+   -34.93
+  ],
+  "zoom": 10.6,
+  "tz": "Australia/Adelaide"
+ },
+ "canberra": {
+  "name": "Canberra",
+  "country": "Australia",
+  "currency": "AUD",
+  "rent_period": "week",
+  "area_word": "suburb",
+  "state": "ACT",
+  "bbox": [
+   -35.5,
+   148.95,
+   -35.12,
+   149.25
+  ],
+  "center": [
+   149.13,
+   -35.28
+  ],
+  "zoom": 10.8,
+  "tz": "Australia/Sydney"
+ },
+ "newcastle": {
+  "name": "Newcastle",
+  "country": "Australia",
+  "currency": "AUD",
+  "rent_period": "week",
+  "area_word": "suburb",
+  "state": "NSW",
+  "bbox": [
+   -33.05,
+   151.55,
+   -32.8,
+   151.82
+  ],
+  "center": [
+   151.75,
+   -32.93
+  ],
+  "zoom": 11.2,
+  "tz": "Australia/Sydney"
+ },
+ "wollongong": {
+  "name": "Wollongong",
+  "country": "Australia",
+  "currency": "AUD",
+  "rent_period": "week",
+  "area_word": "suburb",
+  "state": "NSW",
+  "bbox": [
+   -34.55,
+   150.75,
+   -34.3,
+   150.95
+  ],
+  "center": [
+   150.89,
+   -34.42
+  ],
+  "zoom": 11.2,
+  "tz": "Australia/Sydney"
  }
 }

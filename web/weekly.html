@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Flat Finder Weekly</title>
+  <meta name="description" content="A weekly brief for every Flat Finder city: official rents that moved, the week ahead, every train line, 3D landmarks and what is new on the map.">
+  <link rel="alternate" type="application/rss+xml" title="Flat Finder Weekly · Sydney" href="weekly/sydney.xml" id="wk-feed">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body class="wk">
+  <header class="wk-bar">
+    <a class="wk-brand" href="./" title="Back to the map"><span class="mark" aria-hidden="true"></span>Flat Finder</a>
+    <nav class="wk-nav" aria-label="Sections">
+      <a href="./" id="nav-map">Map</a>
+      <a href="weekly.html" class="on" aria-current="page">Weekly</a>
+      <a href="#s-lines" data-jump>Lines</a>
+      <a href="#s-links" data-jump>Jobs &amp; homes</a>
+    </nav>
+    <label class="wk-pick"><span class="sr">City</span><select id="wk-city" aria-label="City"></select></label>
+  </header>
+
+  <main class="wk-main">
+    <section class="wk-hero">
+      <div class="wk-art hero" id="wk-art" aria-hidden="true"></div>
+      <div class="wk-intro">
+        <div class="k">Flat Finder Weekly</div>
+        <h1 id="wk-title">Every city, every Monday.</h1>
+        <p class="lede" id="wk-lede">Rents that moved, the week ahead, every line and what is new on the map. Free, from official and open data, nothing estimated.</p>
+        <div class="wk-sub">
+          <a class="btn primary" id="wk-rss" href="weekly/sydney.xml">Follow the feed (RSS)</a>
+          <button class="btn" id="wk-copy" type="button">Copy feed link</button>
+          <a class="btn" id="wk-map" href="./">Open the map</a>
+        </div>
+        <p class="fine">No email sign-up: this site keeps nothing about you. Any feed reader (Feedly, Inoreader, Reeder, Outlook) can follow a city.</p>
+      </div>
+    </section>
+
+    <nav class="wk-jump" id="wk-jump" aria-label="In this issue"></nav>
+    <article class="wk-issue" id="wk-issue" aria-live="polite"><p class="wk-loading">Loading this week's issue…</p></article>
+    <section class="wk-past" id="wk-past"></section>
+
+    <footer class="wk-foot">
+      <p>Rents: official government figures only (NSW Government DCJ Rent and Sales Report, by postcode). Buildings, suburbs, stations and lines: © OpenStreetMap contributors (ODbL). Heights and weather: Open-Meteo. Public holidays: the <code>holidays</code> library. 3D landmarks built with Blosm. Jobs and homes links go to the sites named; nothing is copied from them.</p>
+      <p><a href="./">Back to the map</a></p>
+    </footer>
+  </main>
+  <div class="toast" id="toast" hidden></div>
+  <script type="module" src="/src/weekly.js"></script>
+</body>
+</html>

@@ -284,5 +284,138 @@
    "wall",
    "yellow"
   ]
+ },
+ "brisbane-cbd": {
+  "city": "brisbane",
+  "name": "Brisbane CBD and the river",
+  "file": "models/brisbane-cbd.glb",
+  "origin": [
+   153.0255,
+   -27.47
+  ],
+  "bbox": [
+   -27.476,
+   153.018,
+   -27.464,
+   153.033
+  ],
+  "height": 269.7,
+  "triangles": 15138,
+  "materials": [
+   "9d4937",
+   "bc8f8f",
+   "black",
+   "blue",
+   "green",
+   "grey",
+   "orange",
+   "red",
+   "roof",
+   "silver",
+   "wall",
+   "white",
+   "yellow"
+  ]
+ },
+ "perth-cbd": {
+  "city": "perth",
+  "name": "Perth CBD and Elizabeth Quay",
+  "file": "models/perth-cbd.glb",
+  "origin": [
+   115.858,
+   -31.955
+  ],
+  "bbox": [
+   -31.962,
+   115.85,
+   -31.948,
+   115.866
+  ],
+  "height": 249.0,
+  "triangles": 17083,
+  "materials": [
+   "03537e",
+   "2b477f",
+   "a2a0a0",
+   "c0bfbc",
+   "gainsboro",
+   "gray",
+   "grey",
+   "lightgrey",
+   "roof",
+   "silver",
+   "wall",
+   "white"
+  ]
+ },
+ "adelaide-cbd": {
+  "city": "adelaide",
+  "name": "Adelaide's North Terrace and city centre",
+  "file": "models/adelaide-cbd.glb",
+  "origin": [
+   138.60250000000002,
+   -34.924
+  ],
+  "bbox": [
+   -34.93,
+   138.595,
+   -34.918,
+   138.61
+  ],
+  "height": 138.0,
+  "triangles": 18425,
+  "materials": [
+   "000000",
+   "716d6e",
+   "c0c0b8",
+   "dacdb8",
+   "e2d9c8",
+   "e8b8ac",
+   "f4f3ee",
+   "fcfffc",
+   "fdf8f4",
+   "fefefe",
+   "roof",
+   "wall",
+   "white"
+  ]
+ },
+ "canberra-parliament": {
+  "city": "canberra",
+  "name": "Parliament House and the Parliamentary Triangle",
+  "file": "models/canberra-parliament.glb",
+  "origin": [
+   149.127,
+   -35.304
+  ],
+  "bbox": [
+   -35.312,
+   149.118,
+   -35.296,
+   149.136
+  ],
+  "height": 57.0,
+  "triangles": 13593,
+  "materials": [
+   "66aacc",
+   "77bbdd",
+   "888888",
+   "90a050",
+   "99aa99",
+   "9bad60",
+   "a0a0a0",
+   "beige",
+   "c8c8d8",
+   "d8d8c8",
+   "ddd5be",
+   "e8e8e8",
+   "gold",
+   "green",
+   "orange",
+   "roof",
+   "silver",
+   "wall",
+   "white"
+  ]
  }
 }

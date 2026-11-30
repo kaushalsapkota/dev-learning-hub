@@ -11,6 +11,8 @@ What is in it, at a glance:
 - **Every train, metro, light-rail and tram line** in its network's own colour, with little trains running along them, line badges on every station, and the elevation profile of any line you pick.
 - **Six base maps**: Day map (default), Earth (satellite imagery), Vivid, Night, Dark map and **Maptoolkit** (free OpenStreetMap vector maps in seven styles, with Maptoolkit's 3D buildings, trees and legend).
 - **Real-roof 3D landmarks** built with **Blosm** (a Blender add-on) from OpenStreetMap: Kathmandu, Patan and Bhaktapur Durbar Squares, Boudhanath, Swayambhu, Sydney's harbour and CBD, Melbourne's CBD.
+- **Flat Finder Weekly** (`weekly.html`): a brief for every city, every Monday: official rents that moved, the cheapest 2-bedroom units near a station, the week ahead (live forecast, public holidays), every line with its length and heights, 3D landmarks, what is new on the map, jobs and homes links, past issues and an RSS feed.
+- **Maptoolkit's way of working**: a style bar along the top (Summer, Hiking, Winter, Street, Light, Dark, Cycling, in Maptoolkit's official 3D versions, plus this app's own looks), a label-language picker (local names or 13 languages), and a place bar along the bottom to fly to each city's landmarks and districts, or out to every city.
 - Live weather and rain radar, a sun you can move through the day, flowing rivers, an animated landscape header (the Himalaya with prayer flags, or Sydney Harbour), scenic flights, and "Explore anywhere" reports for any point on Earth.
 
 A new build in the spirit of [kairothq/flat-finder](https://github.com/kairothq/flat-finder) (Gurugram): primary sources only, nothing estimated, every number links to where it came from.
@@ -26,6 +28,16 @@ A new build in the spirit of [kairothq/flat-finder](https://github.com/kairothq/
 - Drag to move; right-drag (or two fingers) to tilt and turn, like Google Earth. The compass resets north.
 - Glowing pins mark the cities that have Flat Finder data; click one to fly there.
 - Search finds suburbs, wards, toles and buildings in the data, and any place on Earth (OpenStreetMap search via Photon).
+
+## Flat Finder Weekly
+
+`weekly.html#<city>` (the "Weekly" button on the map) is a newsletter-style brief, rebuilt every week by `pipeline/weekly.py` from the city's data:
+
+- **Rent watch** (cities with official rents): the median of new leases, the biggest yearly rises and falls (postcodes with 30+ new leases), the cheapest 2-bedroom units within 1 km of a station, the busiest markets. Suburbs sharing a postcode share its official figures and are listed together.
+- **Where the homes are** (Nepal, where no rents are published): wards with the most apartment blocks and the most everyday places.
+- **The week ahead**: the live 7-day forecast (Open-Meteo) and public holidays for the state or country (the `holidays` library).
+- **Getting around**: every line with its length, its stations on the map and its lowest and highest ground (Open-Meteo heights), the longest line, the one that climbs highest, the biggest interchange.
+- **3D landmarks** with "Fly there in 3D" links, **New on the map** (`data/changelog.json`), **Jobs, homes and getting around** links (SEEK, Indeed, LinkedIn, Jora, realestate.com.au, Domain, Flatmates, journey planners; merojob, Nepal Homes and others for Nepal), **Past issues**, and an **RSS feed** per city (`weekly/<city>.xml`). There is no email sign-up: the site stores nothing about its visitors.
 
 ## Trains, metro, light rail and trams
 
@@ -50,6 +62,10 @@ Sydney and Melbourne show every line of their own networks, from OpenStreetMap's
 - **Maptoolkit's logo and the "© Maptoolkit © Openstreetmap" line** stay visible and uncovered, as their licence requires.
 
 Maptoolkit's [Community License](https://www.maptoolkit.org/tos/) in short: it is free for non-commercial and educational use, open-source projects, and small businesses (under EUR 1M revenue and 10 staff), and is meant for professional use rather than purely personal use; the logo and the copyright line must always be visible; tiles, fonts and icons must come from Maptoolkit's own servers (no proxying or downloading in bulk); and the map may not be used in screenshots for printed or static documents. Read the full terms before relying on it.
+
+### MapLibre
+
+The map runs on [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) 6. Every layer the app defines is checked against the [MapLibre Style Spec](https://github.com/maplibre/maplibre-style-spec) by the official validator in the tests (`web/src/style.test.js`), and Maptoolkit's styles are Style Spec documents loaded as they are. MapLibre 6 also reads [MapLibre Tiles (MLT)](https://github.com/maplibre/maplibre-tile-spec); OpenFreeMap and Maptoolkit serve classic vector tiles today, and the map reads whichever a server sends. [Martin](https://github.com/maplibre/martin) is a tile server: it needs a machine running all the time, which GitHub Pages does not offer, so this site ships its own data as files instead; Martin is the way to serve it as tiles from a server later. [MapLibre Native](https://github.com/maplibre/maplibre-native) is for iPhone and Android apps rather than websites; the same styles and data would work in such an app.
 
 ## Real-roof 3D landmarks (Blosm)
 
@@ -95,6 +111,8 @@ It works in Chrome, Safari, Firefox, Edge and Samsung Internet on computers, iPh
 |---|---|---|---|
 | **Sydney**, Australia (Greater Sydney: the city, the west to Penrith and the Blue Mountains' foot, the south-west to Liverpool, Campbelltown and Camden, the south to the Sutherland Shire, the north to Hornsby and the Northern Beaches) | 742 suburbs (OSM), **official postcodes** from NSW Spatial Services' suburb boundaries | **official** NSW Government rents and sale prices by postcode (731 suburbs) | OpenStreetMap; every train, metro and light-rail line |
 | **Melbourne**, Australia | 297 suburbs (OSM, with postcodes) | **official** Homes Victoria Rental Report by suburb: being added (see below) | OpenStreetMap; every train line and tram route |
+| **Brisbane**, **Perth**, **Adelaide**, **Canberra**, Australia | every suburb (OSM) | official state figures being added (Queensland RTA, WA, SA and ACT sources linked in each city's Weekly) | OpenStreetMap; train, light-rail and tram lines |
+| **Newcastle**, **Wollongong**, Australia | every suburb (OSM), official NSW postcodes | **official** NSW Government rents by postcode | OpenStreetMap; light rail and the intercity lines |
 | **Kathmandu Valley**, Nepal (Kathmandu, Lalitpur, Bhaktapur) | wards (OSM), with tole/neighbourhood names | none published, see below | OpenStreetMap |
 | **Pokhara**, Nepal | wards (OSM) | none published | OpenStreetMap |
 | **Chitwan (Bharatpur)**, Nepal (Bharatpur, Ratnanagar/Sauraha, Khairahani, Kalika) | wards (OSM) | none published | OpenStreetMap |
@@ -155,8 +173,12 @@ python3 fetch.py                          # OpenStreetMap via Overpass, tiled, c
 python3 pbf_extract.py sydney raw/osm/sydney.osm.pbf   # or read a city from a .pbf extract (BBBike, Geofabrik)
 python3 fetch_extra.py sydney-ring        # Greater Sydney beyond the extract + official NSW suburb postcodes
 python3 fetch_extra.py routes sydney      # train / metro / light-rail / tram route relations (also: melbourne)
+python3 fetch_extra.py sydney-outer       # the rest of ABS Greater Sydney: Blue Mountains, Hawkesbury, Central Coast, Wollondilly
+python3 fetch_extra.py nsw-postcodes newcastle   # official postcodes for another NSW city
+bash add_cities.sh                        # Brisbane, Perth, Adelaide, Canberra (BBBike extracts), Newcastle, Wollongong (Overpass)
 python3 transit.py sydney melbourne       # -> out/<city>_transit.json: lines, colours, stop positions, train runs
 python3 build.py                          # -> web/public/data/ (python3 build.py --transit <city> refreshes lines only)
+pip install holidays && python3 weekly.py # -> web/public/weekly/: this week's brief for every city, the archive and RSS feeds
 
 # real-roof 3D landmarks (optional): Blender's Python module + the Blosm add-on
 python3.13 -m venv ~/blender-venv && ~/blender-venv/bin/pip install bpy==5.3.0

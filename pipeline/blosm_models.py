@@ -43,6 +43,10 @@ AREAS = {
                          "bbox": [27.6705, 85.4260, 27.6735, 85.4300]},
     "boudhanath": {"city": "kathmandu", "name": "Boudhanath Stupa", "bbox": [27.7202, 85.3598, 27.7230, 85.3636]},
     "swayambhu": {"city": "kathmandu", "name": "Swayambhunath", "bbox": [27.7135, 85.2885, 27.7160, 85.2920]},
+    "brisbane-cbd": {"city": "brisbane", "name": "Brisbane CBD and the river", "bbox": [-27.4760, 153.0180, -27.4640, 153.0330]},
+    "perth-cbd": {"city": "perth", "name": "Perth CBD and Elizabeth Quay", "bbox": [-31.9620, 115.8500, -31.9480, 115.8660]},
+    "adelaide-cbd": {"city": "adelaide", "name": "Adelaide's North Terrace and city centre", "bbox": [-34.9300, 138.5950, -34.9180, 138.6100]},
+    "canberra-parliament": {"city": "canberra", "name": "Parliament House and the Parliamentary Triangle", "bbox": [-35.3120, 149.1180, -35.2960, 149.1360]},
 }
 
 QUERY = """[out:xml][timeout:150][bbox:{s},{w},{n},{e}];

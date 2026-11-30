@@ -8,7 +8,7 @@ import { LogoControl } from '@maptoolkit/maplibre-logo-control';
 import '@maptoolkit/maplibre-logo-control/style.css';
 import { Scene3dControl } from '@maptoolkit/maplibre-scene3d-control';
 import '@maptoolkit/maplibre-scene3d-control/style.css';
-import { BASE_MODES, MTK_STYLES, POI_COLORS, addLayers, addRayLayers, addTransit, baseStyle, createMap, highlightLine, isOwnStyle, mtkStyleUrl, restoreBaseLabels, setAttribution, setBaseMode,
+import { BASE_MODES, MTK_LANGS, MTK_STYLES, POI_COLORS, addLayers, addRayLayers, addTransit, baseStyle, createMap, highlightLine, isOwnStyle, mtkStyleUrl, restoreBaseLabels, setAttribution, setBaseMode,
   setHighlights, setOverlayPalette, setPoiKinds, setRadar, setRays, setSun, setTransitTheme, setTransitVisible, setWalkCircle, startFlow, startPulse, startTrains, swapStyle } from './map.js';
 import { createModelLayer } from './models.js';
 import { NEEDS, WALK_M, fetchAround, reverse, summarise } from './explore.js';
@@ -70,7 +70,7 @@ let mtkStyle = MTK_STYLES.includes(params.get('mtk')) ? params.get('mtk') : stor
 let mtkLogo = null;
 let mtkLegend = null;          // Maptoolkit's legend of what is on screen
 let mtkScene = null;           // Maptoolkit's 3D scene: buildings with roof shapes, landmarks, trees
-let mtkEn = store.get('ff-mtk-en', false); // Maptoolkit labels in English instead of local script
+let mtkLang = MTK_LANGS[params.get('lang')] ? params.get('lang') : store.get('ff-mtk-lang', store.get('ff-mtk-en', false) ? 'en' : ''); // Maptoolkit label language ('' = local names)
 let elevCtl = null;            // elevation profile of a picked line
 let styleBusy = false;         // a base-map style swap is in flight
 let transit = null;            // the city's train / metro / light-rail / tram lines (GeoJSON)
@@ -192,6 +192,7 @@ async function boot() {
       const a = f.find((x) => x.layer.id === 'area-fill');
       const z = map.getZoom();
       if (a && z < 13.5) return openPlace(a.properties.id, { fly: false });
+      if (baseMode === 'mtk' && mtkWhatsHere(e)) return;
       if (z >= 9) return openExplore(e.lngLat);
     });
     // right-click (or long-press on touch screens) explores any point, at any zoom
@@ -231,6 +232,14 @@ function intro() {
   openUsed = true;
   closeCard();
   if (open) { map.jumpTo(overview); apply(); setTimeout(() => openPlace(open), 300); return; }
+  // ?at=lng,lat,zoom,pitch,bearing (from the Weekly's "Fly there in 3D"): straight to that view
+  const at = params.get('at')?.split(',').map(Number);
+  if (at?.length >= 2 && at.every(Number.isFinite)) {
+    map.jumpTo({ ...overview, zoom: 11 });
+    apply();
+    map.flyTo({ center: [at[0], at[1]], zoom: at[2] || 16.5, pitch: at[3] ?? 60, bearing: at[4] || 0, duration: 4200, essential: true });
+    return;
+  }
   if (mobile || params.has('nointro')) { map.jumpTo(overview); apply(); feed.ambient(); return; }
   apply({ dark: true });
   const c = data.city.center;
@@ -265,7 +274,7 @@ const STEPS = {
 const RM = () => data.rent_meta || {};
 const rentsPending = () => !!RM().pending;
 const hasRents = () => !!data.rent_meta && !RM().pending;
-const STATE_NAME = { NSW: 'NSW', VIC: 'Victorian' };
+const STATE_NAME = { NSW: 'NSW', VIC: 'Victorian', QLD: 'Queensland', WA: 'Western Australian', SA: 'South Australian', ACT: 'ACT' };
 function rentSourceLine() {
   const r = RM();
   if (r.pending) return `Official Victorian rents (${r.publisher} ${r.name}) are being added.`;
@@ -768,6 +777,7 @@ function buildControls() {
   $('btn-replay').onclick = () => { stopTour(); intro(); };
   $('btn-tour').onclick = tour;
   $('btn-scenic').onclick = scenicFlight;
+  $('btn-weekly').href = `weekly.html#${cityId}`;
   $('btn-log').onclick = () => document.body.classList.toggle('nolog');
   $('log-close').onclick = () => document.body.classList.add('nolog');
   $('btn-hide').onclick = () => { document.body.classList.toggle('hidepanels'); $('btn-hide').textContent = document.body.classList.contains('hidepanels') ? 'Show panels' : 'Hide panels'; };
@@ -792,12 +802,14 @@ function buildControls() {
     b.onclick = () => { mtkStyle = name; store.set('ff-mtk', name); syncMtk(); if (baseMode === 'mtk') { syncTheme(); if (map && !styleBusy) enterMaptoolkit(); } else setBase('mtk'); };
     return b;
   }));
-  const en = document.createElement('button');
-  en.className = 'en';
-  en.textContent = 'English labels';
-  en.title = 'Maptoolkit labels in English instead of the local script';
-  en.onclick = () => { mtkEn = !mtkEn; store.set('ff-mtk-en', mtkEn); syncMtk(); if (baseMode === 'mtk' && map && !styleBusy) enterMaptoolkit(); };
-  $('mtk-styles').append(en);
+  // label language: local names (with Maptoolkit's 3D terrain style) or one of Maptoolkit's 13 languages
+  const lang = document.createElement('select');
+  lang.className = 'mtk-lang';
+  lang.title = 'Label language of the Maptoolkit map';
+  lang.append(new Option('Local names · 3D', ''), ...Object.entries(MTK_LANGS).map(([k, v]) => new Option(`Labels: ${v}`, k)));
+  lang.onchange = () => { mtkLang = lang.value; store.set('ff-mtk-lang', mtkLang); if (baseMode === 'mtk' && map && !styleBusy) enterMaptoolkit(); else setBase('mtk'); };
+  $('mtk-styles').append(lang);
+  buildDock();
   syncMtk();
   $('ctl-in').onclick = () => map?.zoomIn();
   $('ctl-out').onclick = () => map?.zoomOut();
@@ -854,12 +866,21 @@ function setBase(mode) {
 // shown whenever their map is, and nothing of this app's covers them.
 function syncMtk() {
   for (const b of $('mtk-styles').querySelectorAll('button[data-s]')) b.classList.toggle('on', baseMode === 'mtk' && b.dataset.s === mtkStyle);
-  $('mtk-styles').querySelector('.en')?.classList.toggle('on', mtkEn);
+  for (const b of document.querySelectorAll('#sd-mtk button')) b.classList.toggle('on', baseMode === 'mtk' && b.dataset.s === mtkStyle);
+  for (const b of document.querySelectorAll('#sd-own button')) b.classList.toggle('on', b.dataset.mode === baseMode);
+  if ($('sd-lang')) $('sd-lang').value = mtkLang;
+  $('sd-custom').hidden = baseMode !== 'mtk';
+  const lang = $('mtk-styles').querySelector('.mtk-lang');
+  if (lang) lang.value = mtkLang;
 }
+let rtlSet = false;
 function enterMaptoolkit() {
+  if (!rtlSet) { rtlSet = true; try { maplibregl.setRTLTextPlugin('https://cdn.jsdelivr.net/npm/@mapbox/mapbox-gl-rtl-text@0.4.0/dist/mapbox-gl-rtl-text.js', true); } catch { /* set once */ } }
   styleBusy = true;
   dropProfile();
-  swapStyle(map, mtkStyleUrl(mtkStyle, mtkEn ? 'en' : ''), () => {
+  // Maptoolkit's 3D scene reads its source every frame: take it off for the swap, put it back on the new style
+  if (mtkScene) { try { map.removeControl(mtkScene); } catch { /* gone */ } mtkScene = null; }
+  swapStyle(map, mtkStyleUrl(mtkStyle, mtkLang), () => {
     styleBusy = false;
     try { map.setTerrain(map.getSource('rgb-tiles') ? { source: 'rgb-tiles', exaggeration: baseOpts().exaggeration } : null); } catch { /* terrain unsupported */ }
     setAttribution(map, true);
@@ -871,10 +892,9 @@ function enterMaptoolkit() {
       mtkLegend = new LegendControl({ language: 'en' });
       map.addControl(mtkLegend, 'bottom-left');
       map.addControl(map.__nav, 'bottom-left');
-      // Street and Summer carry a 3D scene: buildings with their roof shapes and trees, from zoom 12
-      mtkScene = new Scene3dControl();
-      map.addControl(mtkScene);
     }
+    // Street and Summer carry a 3D scene: buildings with their roof shapes and trees, from zoom 12
+    if (!mtkScene) { mtkScene = new Scene3dControl(); map.addControl(mtkScene); }
     afterSwap();
   });
 }
@@ -910,7 +930,99 @@ function afterSwap() {
   if (radarOn) applyRadar();
   applySun();
 }
+// Maptoolkit map: the named thing under a tap (a peak, place, shop, park, river, street), from the map itself
+const MTK_RANK = { poi_label: 5, place_label: 4, water_label: 3, road_label: 2, housenum_label: 1 };
+const MTK_KIND = { poi_label: 'Place of interest', place_label: 'Place', water_label: 'Water', road_label: 'Street or path', housenum_label: 'Address' };
+let mtkPop = null;
+function mtkWhatsHere(e) {
+  const box = [[e.point.x - 7, e.point.y - 7], [e.point.x + 7, e.point.y + 7]];
+  const hits = map.queryRenderedFeatures(box).filter((f) => f.source === 'mtk' && MTK_RANK[f.sourceLayer] && (f.properties.name || f.properties.housenumber));
+  if (!hits.length) return false;
+  hits.sort((a, b) => MTK_RANK[b.sourceLayer] - MTK_RANK[a.sourceLayer] || (b.properties.rank_new || 0) - (a.properties.rank_new || 0));
+  const p = hits[0].properties;
+  const human = (v) => String(v || '').replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
+  const kind = [human(p.type || p.category || p.class), MTK_KIND[hits[0].sourceLayer]].filter(Boolean)[0];
+  const local = p.is_nonlatin && p.name_en && p.name_en !== p.name ? p.name_en : '';
+  mtkPop?.remove();
+  mtkPop = new maplibregl.Popup({ offset: 10, maxWidth: '280px', className: 'mtk-pop' }).setLngLat(e.lngLat)
+    .setHTML(`<b>${esc(p.name || p.housenumber)}</b>${local ? `<br><span class="muted">${esc(local)}</span>` : ''}<br><span class="muted">${esc(kind)}${p.ele ? ` · ${Math.round(p.ele).toLocaleString()} m` : ''}</span>
+      <button class="linkbtn" id="mtk-explore">Explore this spot →</button>`).addTo(map);
+  document.getElementById('mtk-explore').onclick = () => { mtkPop.remove(); openExplore(e.lngLat); };
+  return true;
+}
+
 const transitTheme = () => (baseMode === 'mtk' ? (mtkStyle === 'dark' ? 'mtk-dark' : 'light') : baseMode);
+
+// ---------- the style dock and the place bar (the way Maptoolkit's own map works) ----------
+const OWN_LOOKS = [['light', 'Day map'], ['earth', 'Earth'], ['vivid', 'Vivid'], ['night', 'Night']];
+function pickMtk(name) {
+  mtkStyle = name;
+  store.set('ff-mtk', name);
+  syncMtk();
+  if (baseMode === 'mtk') { syncTheme(); if (map && !styleBusy) enterMaptoolkit(); } else setBase('mtk');
+}
+function buildDock() {
+  const mk = (label, attrs, onclick) => { const b = document.createElement('button'); b.textContent = label; Object.assign(b.dataset, attrs); b.onclick = onclick; return b; };
+  $('sd-mtk').replaceChildren(...MTK_STYLES.map((n) => mk(n[0].toUpperCase() + n.slice(1), { s: n }, () => pickMtk(n))));
+  $('sd-own').replaceChildren(...OWN_LOOKS.map(([m, l]) => mk(l, { mode: m }, () => setBase(m))));
+  $('sd-lang').replaceChildren(new Option('local', ''), ...Object.entries(MTK_LANGS).map(([k, v]) => new Option(v, k)));
+  $('sd-lang').onchange = () => { mtkLang = $('sd-lang').value; store.set('ff-mtk-lang', mtkLang); syncMtk(); if (baseMode === 'mtk' && map && !styleBusy) enterMaptoolkit(); else setBase('mtk'); };
+  buildPlaces();
+  // a fade at an edge that has more to scroll to
+  for (const el of [document.querySelector('.sd-in'), $('pb-in')]) {
+    const edge = () => {
+      el.classList.toggle('more-r', el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+      el.classList.toggle('more-l', el.scrollLeft > 4);
+    };
+    el.addEventListener('scroll', edge, { passive: true });
+    addEventListener('resize', edge);
+    setTimeout(edge, 50);
+  }
+}
+// places to fly to: the city's landmarks and districts (curated), its 3D landmarks, then out to every city
+const PLACES = {
+  sydney: [['CBD', 151.2070, -33.8688, 14.6, 55], ['Opera House', 151.2153, -33.8568, 16.3, 62], ['Harbour Bridge', 151.2108, -33.8523, 16, 60],
+    ['Bondi', 151.2767, -33.8915, 15.2, 55], ['Manly', 151.2850, -33.7990, 15, 55], ['Parramatta', 151.0035, -33.8150, 14.6, 55],
+    ['Olympic Park', 151.0690, -33.8470, 14.8, 55], ['Chatswood', 151.1830, -33.7966, 15, 55], ['Hurstville', 151.1020, -33.9670, 15, 55],
+    ['Liverpool', 150.9260, -33.9200, 14.8, 55], ['Penrith', 150.6942, -33.7511, 14.2, 55], ['Campbelltown', 150.8150, -34.0650, 14.6, 55],
+    ['Cronulla', 151.1540, -34.0560, 15, 55], ['Blue Mountains', 150.3123, -33.7320, 13.6, 70]],
+  melbourne: [['CBD', 144.9631, -37.8136, 14.8, 55], ['Flinders St', 144.9671, -37.8183, 16, 60], ['Southbank', 144.9631, -37.8226, 15.6, 55],
+    ['St Kilda', 144.9725, -37.8676, 15.4, 55], ['Brighton', 144.9866, -37.9175, 15.6, 55], ['Docklands', 144.9460, -37.8170, 15.4, 55],
+    ['Fitzroy', 144.9780, -37.7990, 15.4, 55], ['Footscray', 144.8990, -37.8000, 15.2, 55], ['Box Hill', 145.1220, -37.8190, 15.2, 55]],
+  brisbane: [['CBD', 153.0251, -27.4698, 14.8, 55], ['South Bank', 153.0217, -27.4787, 15.6, 55], ['Story Bridge', 153.0359, -27.4639, 15.8, 60],
+    ['Fortitude Valley', 153.0350, -27.4575, 15.4, 55], ['Mt Coot-tha', 152.9562, -27.4855, 14, 70], ['Chermside', 153.0300, -27.3860, 15, 55]],
+  perth: [['CBD', 115.8605, -31.9523, 14.8, 55], ['Elizabeth Quay', 115.8573, -31.9590, 16, 60], ['Kings Park', 115.8317, -31.9614, 15, 55],
+    ['Fremantle', 115.7479, -32.0569, 15.2, 55], ['Cottesloe', 115.7515, -31.9937, 15.4, 55], ['Scarborough', 115.7570, -31.8940, 15.2, 55]],
+  adelaide: [['CBD', 138.6007, -34.9285, 14.8, 55], ['North Terrace', 138.6006, -34.9213, 15.8, 55], ['Glenelg', 138.5146, -34.9799, 15.4, 55],
+    ['Port Adelaide', 138.5050, -34.8460, 15.2, 55], ['Mount Lofty', 138.7085, -34.9778, 14, 70]],
+  canberra: [['Civic', 149.1300, -35.2809, 15, 55], ['Parliament House', 149.1244, -35.3081, 15.8, 60], ['Lake Burley Griffin', 149.1153, -35.2952, 14.6, 55],
+    ['Black Mountain', 149.0974, -35.2756, 14.6, 70], ['Belconnen', 149.0650, -35.2380, 15, 55], ['Woden', 149.0870, -35.3460, 15, 55]],
+  newcastle: [['CBD', 151.7801, -32.9271, 15, 55], ['Nobbys', 151.7924, -32.9192, 15.8, 60], ['Merewether', 151.7558, -32.9440, 15.4, 55], ['Hamilton', 151.7480, -32.9230, 15.4, 55]],
+  wollongong: [['CBD', 150.8931, -34.4278, 15, 55], ['North Beach', 150.9014, -34.4183, 15.6, 55], ['Sea Cliff Bridge', 150.9757, -34.2550, 15.2, 65], ['Port Kembla', 150.9000, -34.4730, 15, 55]],
+  kathmandu: [['Thamel', 85.3110, 27.7150, 16, 55], ['Durbar Square', 85.3070, 27.7046, 16.6, 62], ['Swayambhu', 85.2903, 27.7149, 16.2, 60],
+    ['Boudhanath', 85.3620, 27.7215, 16.4, 60], ['Pashupatinath', 85.3487, 27.7105, 16.2, 60], ['Patan', 85.3253, 27.6727, 16.6, 62],
+    ['Bhaktapur', 85.4280, 27.6722, 16.4, 62], ['Everest', 86.9250, 27.9881, 11.4, 74]],
+  pokhara: [['Lakeside', 83.9590, 28.2110, 15.4, 55], ['Phewa Lake', 83.9440, 28.2153, 14.4, 60], ['Peace Pagoda', 83.9446, 28.2009, 15.6, 60],
+    ['Sarangkot', 83.9480, 28.2440, 14.6, 65], ['Machhapuchhre', 83.9494, 28.4947, 12.2, 74], ['Annapurna I', 83.8203, 28.5961, 11.8, 74]],
+  chitwan: [['Narayangarh', 84.4291, 27.6964, 15, 55], ['Bharatpur', 84.4300, 27.6800, 14.6, 55], ['Sauraha', 84.4936, 27.5767, 14.6, 55]],
+  gaindakot: [['Gaindakot', 84.3790, 27.7000, 14.6, 55], ['Narayani bridge', 84.4180, 27.7030, 15.4, 60]],
+  biratnagar: [['Biratnagar', 87.2718, 26.4525, 14.6, 55], ['Traffic Chowk', 87.2780, 26.4560, 15.6, 55]],
+};
+function buildPlaces() {
+  const items = [['All of ' + data.city.name.replace(' Valley', ''), ...overview.center, overview.zoom, is3d ? 48 : 0], ...(PLACES[cityId] || [])];
+  const bs = items.map(([label, lng, lat, z, p]) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.onclick = () => { stopTour(); stopScenic(); closeCard(); map?.flyTo({ center: [lng, lat], zoom: z, pitch: p, bearing: map.getBearing(), duration: 3200, essential: true }); };
+    return b;
+  });
+  const globe = document.createElement('button');
+  globe.className = 'pb-globe';
+  globe.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>All cities';
+  globe.title = 'Out to the globe: every Flat Finder city';
+  globe.onclick = () => { stopTour(); closeCard(); map?.flyTo({ center: [118, -6], zoom: 2.4, pitch: 0, bearing: 0, duration: 3000, essential: true }); };
+  $('pb-in').replaceChildren(...bs, globe);
+}
 
 // ---------- trains, metro, light rail and trams ----------
 const MODE_WORD = { train: 'Train line', metro: 'Metro line', light_rail: 'Light rail line', tram: 'Tram route' };
