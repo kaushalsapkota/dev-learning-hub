@@ -1,5 +1,9 @@
 # Flat Finder · Sydney & Nepal
 
+**Live site: https://kaushalsapkota.github.io/dev-learning-hub/** (open it, tap the locate button, choose Allow)
+
+![Sydney at golden hour](docs/live-1-sydney-locate.png)
+
 A Google Earth-style globe of the whole world (true-colour imagery, real terrain, every road and street with its name, 3D buildings everywhere), with Flat Finder data on top for every suburb of Sydney and every ward of the Kathmandu Valley and Pokhara. Pick bedrooms, home type, a rent or buy budget, and how far you are willing to walk to a station, bus stop, park, beach, supermarket, school, hospital or gym, and watch the places that fit light up.
 
 A new build in the spirit of [kairothq/flat-finder](https://github.com/kairothq/flat-finder) (Gurugram): primary sources only, nothing estimated, every number links to where it came from.
@@ -59,7 +63,14 @@ Dots are apartment blocks, multi-storey residential buildings and named housing 
 
 ## Host it (free)
 
-Push to GitHub, then in the repo open **Settings → Pages → Source: GitHub Actions**. The workflow in `.github/workflows/pages.yml` tests, builds and publishes the site on every push to `main`, at `https://<you>.github.io/<repo>/`.
+The live site is the built `web/dist` folder, published from the `gh-pages` branch of this repository with GitHub Pages:
+
+```bash
+cd web && npm ci && npx vitest run && npx vite build   # -> web/dist
+```
+
+Copy the contents of `web/dist` (plus an empty `.nojekyll` file) to the `gh-pages` branch and push; GitHub serves it within a minute.
+For a standalone repository, `.github/workflows/pages.yml` does the same automatically on every push to `main` (Settings → Pages → Source: GitHub Actions).
 
 ## Run it
 
