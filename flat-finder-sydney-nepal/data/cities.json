@@ -1,0 +1,5 @@
+{
+  "sydney":    { "name": "Sydney",          "country": "Australia", "currency": "AUD", "rent_period": "week",  "bbox": [-34.058, 150.827, -33.681, 151.328], "center": [151.08, -33.87], "zoom": 10.4, "area_word": "suburb" },
+  "kathmandu": { "name": "Kathmandu Valley", "country": "Nepal",     "currency": "NPR", "rent_period": "month", "bbox": [27.62, 85.22, 27.78, 85.48],     "center": [85.33, 27.70],   "zoom": 12.0, "area_word": "neighbourhood" },
+  "pokhara":   { "name": "Pokhara",          "country": "Nepal",     "currency": "NPR", "rent_period": "month", "bbox": [28.15, 83.92, 28.27, 84.05],     "center": [83.985, 28.215], "zoom": 12.6, "area_word": "neighbourhood" }
+}

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Flat Finder Sydney &amp; Nepal</title>
+  <meta name="description" content="Every suburb of Sydney and every ward of the Kathmandu Valley and Pokhara on one night map. Set bedrooms, budget and how far you will walk to a station, park or beach, and watch the places that fit light up.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="space" aria-hidden="true"></div>
+  <div id="map"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <button id="btn-guide" title="How this works">Guide</button>
+    <button id="btn-replay" title="Replay the intro">Replay</button>
+    <button id="btn-tour" title="Fly through the best matches">Tour</button>
+    <button id="btn-theme" title="Light or dark" aria-label="Switch light or dark"></button>
+    <button id="btn-log" title="Show or hide the research log">Research log</button>
+    <button id="btn-hide" title="Hide panels for a clean view">Hide panels</button>
+  </div>
+
+  <div class="sunbar" id="sunbar" data-phase="day">
+    <button id="sun-now" class="sun-ic" title="Back to the real time now" aria-label="Live sun"><i></i></button>
+    <div class="sun-main">
+      <div class="sun-top"><b id="sun-time">12:00</b><span id="sun-label">Daylight</span></div>
+      <input type="range" id="sun-range" min="0" max="1435" step="5" value="720" aria-label="Time of day">
+    </div>
+    <div class="sun-presets">
+      <button data-m="390">Dawn</button><button data-m="720">Noon</button><button data-m="golden">Golden</button><button data-m="1290">Night</button>
+      <button id="sun-play" title="Play a whole day" aria-label="Play a whole day">▶</button>
+    </div>
+  </div>
+
+  <div class="mtabs" id="mtabs">
+    <button data-t="search" class="on">Search</button>
+    <button data-t="place" id="mt-place" disabled>Place</button>
+    <button class="collapse" id="m-collapse" aria-label="Collapse panel">⌄</button>
+  </div>
+
+  <aside class="panel left" id="filters">
+    <div class="k brandline"><span class="mark" aria-hidden="true"></span>Flat Finder · <select id="city-pick" aria-label="City"></select></div>
+    <h1 class="ttl" id="ttl">Find the place that fits.</h1>
+    <p class="lede" id="lede"></p>
+    <div class="search">
+      <input id="q" type="search" placeholder="Suburb, postcode, tole or building" autocomplete="off" aria-label="Search">
+      <kbd>/</kbd>
+      <ol id="q-results" hidden></ol>
+    </div>
+    <div class="row-between">
+      <div class="seg" id="f-mode"><button data-m="rent">Rent</button><button data-m="buy">Buy</button></div>
+      <button class="preset" id="preset">Try an example</button>
+    </div>
+
+    <section id="sec-type">
+      <div class="k">Home type</div>
+      <div class="tiles" id="f-type"></div>
+    </section>
+    <section id="sec-beds">
+      <div class="k">Bedrooms</div>
+      <div class="chips" id="f-beds"></div>
+    </section>
+    <section id="sec-budget">
+      <div class="k row"><span id="l-budget">Budget</span><span class="val" id="v-budget">Any</span></div>
+      <div class="slider" id="f-budget"><div class="track"><i></i></div><input type="range" id="budget" min="0" max="1000" value="1000" aria-label="Budget"><b class="bubble" id="budget-bubble"></b></div>
+      <div class="hint" id="budget-hint"></div>
+    </section>
+    <section>
+      <div class="k row">Within a walk of <span class="val" id="v-near">anything</span></div>
+      <div class="chips" id="f-near"></div>
+      <div class="hint">Tap a place to cycle 400 m · 800 m · 1.5 km · 3 km · off.</div>
+    </section>
+    <section>
+      <div class="k">Buildings</div>
+      <div class="chips" id="f-floors"></div>
+      <label class="sw"><input type="checkbox" id="f-named"> Named buildings and complexes only</label>
+      <label class="sw"><input type="checkbox" id="f-known"> Only places with a published price</label>
+    </section>
+
+    <div class="count">
+      <div class="k" id="count-k">Matching suburbs</div>
+      <div class="n" id="count">0</div>
+      <div class="sub" id="count-sub"></div>
+    </div>
+    <div class="k row">Results <select id="f-sort" aria-label="Sort results">
+      <option value="price">Price, low to high</option><option value="station">Closest to transport</option>
+      <option value="homes">Most apartment blocks</option><option value="life">Most cafes and shops</option><option value="name">Name</option></select></div>
+    <div id="results"></div>
+
+    <div class="downloads">
+      <div class="k">Download</div>
+      <button class="dl" id="dl-results"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span><b>These results</b><small>CSV of what your filters match</small></span></button>
+      <a class="dl" id="dl-areas" download><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h16M4 20h10"/></svg><span><b>Every suburb or ward</b><small>Rents, sales and distances</small></span></a>
+      <a class="dl" id="dl-homes" download><svg viewBox="0 0 24 24"><path d="M5 21V4h9v17M14 9h5v12M8 7h3M8 11h3M8 15h3"/></svg><span><b>Every building</b><small>Floors, address and distances</small></span></a>
+    </div>
+    <p class="fine about" id="about"></p>
+  </aside>
+
+  <aside class="panel right" id="log">
+    <div class="k row">Research log <span class="row-gap"><span class="val" id="log-mode">replay</span><button class="iconbtn" id="log-close" aria-label="Hide research log" title="Hide">×</button></span></div>
+    <div class="feed" id="feed"></div>
+  </aside>
+
+  <article class="card" id="card" hidden></article>
+
+  <div class="controls">
+    <div class="layers" id="layers">
+      <div class="layer-menu">
+        <button data-mode="earth"><i class="sw-earth"></i>Earth</button>
+        <button data-mode="night"><i class="sw-night"></i>Night</button>
+        <button data-mode="streets"><i class="sw-streets"></i>Dark map</button>
+        <button data-mode="light"><i class="sw-light"></i>Day map</button>
+        <div class="hl">
+          <label class="sw"><input type="checkbox" id="hl-glow"> Glow</label>
+          <label class="sw"><input type="checkbox" id="hl-bounds"> Boundaries</label>
+          <label class="sw"><input type="checkbox" id="hl-labels"> Names</label>
+        </div>
+        <div class="hl" id="poi-toggles"></div>
+      </div>
+      <button id="layers-btn" class="layers-btn" title="Map style and places" aria-label="Map style"><svg viewBox="0 0 24 24" width="16" height="16"><path d="m12 3 9 5-9 5-9-5z M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+    </div>
+    <button id="ctl-locate" title="Show my location" aria-label="Show my location"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <button id="ctl-home" title="Show the whole city" aria-label="Show the whole city"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+    <button id="ctl-tilt" title="Switch between flat and 3D" aria-label="Switch between flat and 3D">2D</button>
+    <div class="zoom">
+      <button id="ctl-in" title="Zoom in" aria-label="Zoom in">+</button>
+      <button id="ctl-out" title="Zoom out" aria-label="Zoom out">−</button>
+    </div>
+  </div>
+
+  <div class="modal" id="onboard" hidden>
+    <div class="sheet">
+      <div class="steps" id="ob-steps"></div>
+      <div class="ob-body" id="ob-body"></div>
+      <div class="row-between"><button class="linkbtn" id="ob-skip">Skip</button><span class="row-gap"><button class="ghost" id="ob-back">Back</button><button class="primary" id="ob-next">Next</button></span></div>
+    </div>
+  </div>
+
+  <div class="modal" id="loc-help" hidden>
+    <div class="sheet">
+      <div class="k">Your location</div>
+      <h3 class="loc-h">Let Flat Finder see where you are</h3>
+      <p class="fine" id="loc-why"></p>
+      <div class="loc-steps" id="loc-steps"></div>
+      <p class="fine">Your position stays in your browser. It is only used to put you on the map and sort places by distance; nothing is sent or saved.</p>
+      <div class="row-between"><button class="linkbtn" id="loc-close">Not now</button><button class="primary" id="loc-retry">Try again</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <div class="note" id="note"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
