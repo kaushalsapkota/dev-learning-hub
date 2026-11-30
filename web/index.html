@@ -22,6 +22,18 @@
     <button id="btn-hide" title="Hide panels for a clean view">Hide panels</button>
   </div>
 
+  <div class="sunbar" id="sunbar" data-phase="day">
+    <button id="sun-now" class="sun-ic" title="Back to the real time now" aria-label="Live sun"><i></i></button>
+    <div class="sun-main">
+      <div class="sun-top"><b id="sun-time">12:00</b><span id="sun-label">Daylight</span></div>
+      <input type="range" id="sun-range" min="0" max="1435" step="5" value="720" aria-label="Time of day">
+    </div>
+    <div class="sun-presets">
+      <button data-m="390">Dawn</button><button data-m="720">Noon</button><button data-m="golden">Golden</button><button data-m="1290">Night</button>
+      <button id="sun-play" title="Play a whole day" aria-label="Play a whole day">▶</button>
+    </div>
+  </div>
+
   <div class="mtabs" id="mtabs">
     <button data-t="search" class="on">Search</button>
     <button data-t="place" id="mt-place" disabled>Place</button>

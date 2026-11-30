@@ -1,6 +1,7 @@
 import './style.css';
 import maplibregl from 'maplibre-gl';
-import { BASE_MODES, POI_COLORS, addLayers, createMap, setBaseMode, setHighlights, setPoiKinds, startPulse } from './map.js';
+import { BASE_MODES, POI_COLORS, addLayers, addRayLayers, createMap, setBaseMode, setHighlights, setPoiKinds, setRays, setSun, startPulse } from './map.js';
+import { localTimeToday, sunPosition } from './sun.js';
 import { createFeed } from './feed.js';
 import { BEDS, DEFAULT_CRITERIA, NEAR, evaluate, listingLinks, metres, money, rentFor, saleFor, search, toCSV, walkMins } from './filters.js';
 
@@ -92,6 +93,7 @@ async function boot() {
   buildPanel();
   buildSearch();
   buildControls();
+  buildSun();
   buildOnboarding();
   buildMobile();
   feed = createFeed($('feed'), $('log-mode'), { events: data.events || [], name: (sid) => areaById.get(sid)?.name || homeById.get(sid)?.name || '' });
@@ -110,12 +112,14 @@ async function boot() {
   const pois = { type: 'FeatureCollection', features: data.pois.map((p) => ({ type: 'Feature', properties: { k: p.k, name: p.name || '' }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } })) };
   map.once('style.load', () => {
     addLayers(map, { areas, shapes, pts, pois });
+    addRayLayers(map);
     setBaseMode(map, baseMode);
+    applySun();
     setHighlights(map, highlights);
     setPoiKinds(map, poiOn);
     startPulse(map);
     addCityPins();
-    for (const ev of ['dragstart', 'wheel', 'touchstart']) map.on(ev, (e) => { if (e.originalEvent) stopTour(); });
+    for (const ev of ['dragstart', 'wheel', 'touchstart', 'pitchstart', 'rotatestart']) map.on(ev, (e) => { if (e.originalEvent) { stopTour(); stopOrbit(); } });
     const pop = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 12 });
     map.on('click', (e) => {
       stopTour();
@@ -401,8 +405,10 @@ function openPlace(id, { fly = true } = {}) {
   const a = areaById.get(id);
   const h = homeById.get(id);
   if (!a && !h) return;
+  stopOrbit();
   setSel(id);
   renderCard();
+  showRays(a || h);
   document.body.classList.add('carded');
   $('mt-place').disabled = false;
   if (mobile) showMobile('place');
@@ -422,6 +428,8 @@ function openPlace(id, { fly = true } = {}) {
 }
 
 function closeCard() {
+  stopOrbit();
+  if (map) setRays(map, [], []);
   setSel(null);
   $('card').hidden = true;
   document.body.classList.remove('carded');
@@ -438,6 +446,10 @@ function renderCard() {
   el.hidden = false;
   el.innerHTML = '<button class="iconbtn x" id="card-x" aria-label="Close">×</button>' + (a ? areaCard(a) : homeCard(h));
   $('card-x').onclick = closeCard;
+  $('cam-orbit').onclick = () => (orbitRaf ? stopOrbit() : orbitSelected());
+  $('cam-street').onclick = streetLevel;
+  $('cam-lines').onclick = () => { raysOn = !raysOn; showRays(areaById.get(selected) || homeById.get(selected)); renderCamState(); };
+  renderCamState();
   for (const li of el.querySelectorAll('[data-open]')) li.onclick = () => openPlace(li.dataset.open);
 }
 
@@ -523,6 +535,7 @@ function areaCard(a) {
     <h2>${esc(a.name)}</h2>
     <div class="sub">${[a.name_local, a.postcode ? `Postcode ${a.postcode}` : null, `${a.area_km2} km²`].filter(Boolean).map(esc).join(' · ')}</div>
     <div class="state ${st}">${STATE[st]}</div>
+    ${camButtons()}
     ${a.places?.length ? `<div class="tags">${a.places.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</div>` : ''}
     <h4>At a glance</h4>
     <div class="big">
@@ -562,6 +575,7 @@ function homeCard(h) {
     <h2>${esc(h.name || h.addr || h.kind)}</h2>
     <div class="sub">${[h.name ? h.addr : null, h.operator, h.year ? `built ${h.year}` : null].filter(Boolean).map(esc).join(' · ') || '&nbsp;'}</div>
     <div class="state ${st}">${STATE[st]}</div>
+    ${camButtons()}
     <h4>At a glance</h4>
     <div class="big">
       <div><b class="acc">${h.levels ? Math.round(h.levels) : '—'}</b><span>floors</span></div>
@@ -684,7 +698,7 @@ function setBase(mode) {
   baseMode = mode;
   store.set('ff-base2', mode);
   for (const b of $('layers').querySelectorAll('[data-mode]')) b.classList.toggle('on', b.dataset.mode === mode);
-  if (map?.getLayer('bld')) setBaseMode(map, mode);
+  if (map?.getLayer('bld')) { setBaseMode(map, mode); applySun(); }
 }
 
 function switchCity(id) {
@@ -713,6 +727,170 @@ function addCityPins() {
   const sync = () => document.body.classList.toggle('far', map.getZoom() < 8.5);
   map.on('zoom', sync);
   sync();
+}
+
+// ---------- camera: orbit and street level ----------
+let orbitRaf = null;
+let raysOn = true;
+
+function camButtons() {
+  return `<div class="cam">
+    <button id="cam-orbit" title="Circle the camera around this place"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="4"/><path d="M12 3v3M19 7l-2 1"/><circle cx="12" cy="12" r="2"/></svg><span>Orbit</span></button>
+    <button id="cam-street" title="Drop to street level among the buildings"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M9 21l3-7 3 7M8 11h8"/></svg><span>Street level</span></button>
+    <button id="cam-lines" title="Show or hide walking lines to nearby places"><svg viewBox="0 0 24 24"><path d="M4 18 10 8M10 8l10 4M10 8l-2-5"/><circle cx="10" cy="8" r="2"/></svg><span>Walk lines</span></button>
+  </div>`;
+}
+function renderCamState() {
+  $('cam-orbit')?.classList.toggle('on', !!orbitRaf);
+  $('cam-lines')?.classList.toggle('on', raysOn);
+}
+function stopOrbit() {
+  if (orbitRaf) cancelAnimationFrame(orbitRaf);
+  orbitRaf = null;
+  renderCamState();
+}
+function startOrbit(speed = 0.009) {
+  if (!map || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (orbitRaf) cancelAnimationFrame(orbitRaf);
+  let last = performance.now();
+  const step = (t) => {
+    map.setBearing(map.getBearing() + (t - last) * speed);
+    last = t;
+    orbitRaf = requestAnimationFrame(step);
+  };
+  orbitRaf = requestAnimationFrame(step);
+  renderCamState();
+}
+function selectedPoint() {
+  const it = areaById.get(selected) || homeById.get(selected);
+  return it ? [it.lng, it.lat] : null;
+}
+function orbitSelected() {
+  const c = selectedPoint();
+  if (!c || !map) return;
+  const home = homeById.has(selected);
+  map.easeTo({ center: c, zoom: Math.max(map.getZoom(), home ? 16.4 : 14.2), pitch: 62, duration: 1400, essential: true });
+  map.once('moveend', () => startOrbit());
+  renderCamState();
+}
+function bearingTo(a, b) {
+  const r = Math.PI / 180;
+  const y = Math.sin((b[0] - a[0]) * r) * Math.cos(b[1] * r);
+  const x = Math.cos(a[1] * r) * Math.sin(b[1] * r) - Math.sin(a[1] * r) * Math.cos(b[1] * r) * Math.cos((b[0] - a[0]) * r);
+  return (Math.atan2(y, x) / r + 360) % 360;
+}
+function streetLevel() {
+  const c = selectedPoint();
+  if (!c || !map) return;
+  stopOrbit();
+  // look towards the nearest station (or bus park) so the view opens down a real street
+  const kinds = data.city.country === 'Nepal' ? ['bus_station', 'supermarket'] : ['train', 'light_rail', 'supermarket'];
+  let target = null;
+  for (const k of kinds) {
+    for (const p of data.pois) if (p.k === k) { const d = distM(c, [p.lng, p.lat]); if (!target || d < target.d) target = { d, p }; }
+    if (target) break;
+  }
+  const brg = target ? bearingTo(c, [target.p.lng, target.p.lat]) : map.getBearing();
+  // stand a little back from the building, facing it and the street beyond
+  const back = 0.0006;
+  const from = [c[0] - Math.sin(brg * Math.PI / 180) * back / Math.cos(c[1] * Math.PI / 180), c[1] - Math.cos(brg * Math.PI / 180) * back];
+  map.flyTo({ center: from, zoom: 18.3, pitch: 80, bearing: brg, duration: 3200, essential: true });
+  toast('Street level. Drag to look around; right-drag or two fingers to turn.');
+}
+
+// ---------- walking lines to the nearest everyday places ----------
+const RAY_KINDS = {
+  Australia: ['train', 'light_rail', 'ferry', 'beach', 'park', 'supermarket', 'school', 'hospital'],
+  Nepal: ['bus_station', 'park', 'supermarket', 'school', 'hospital', 'uni'],
+};
+function showRays(item) {
+  if (!map || !item) return;
+  if (!raysOn) { setRays(map, [], []); return; }
+  const from = [item.lng, item.lat];
+  const lines = [];
+  const ends = [];
+  for (const k of RAY_KINDS[data.city.country]) {
+    const want = item.near?.[k]?.name;
+    let best = null;
+    for (const p of data.pois) {
+      if (p.k !== k) continue;
+      const d = distM(from, [p.lng, p.lat]);
+      const score = want && p.name === want ? d * 0.5 : d; // prefer the same place the card names
+      if (!best || score < best.score) best = { score, d, p };
+    }
+    if (!best || best.d > (k === 'train' || k === 'beach' ? 6000 : 3500)) continue;
+    const c = POI_COLORS[k] || '#ffffff';
+    const name = best.p.name || data.kinds[k];
+    const label = `${name.length > 24 ? name.slice(0, 23) + '…' : name} · ${walkMins(best.d)} min`;
+    lines.push({ type: 'Feature', properties: { c }, geometry: { type: 'LineString', coordinates: [from, [best.p.lng, best.p.lat]] } });
+    ends.push({ type: 'Feature', properties: { c, label }, geometry: { type: 'Point', coordinates: [best.p.lng, best.p.lat] } });
+  }
+  setRays(map, lines, ends);
+}
+
+// ---------- time of day: the real sun ----------
+const TZ = { Australia: 'Australia/Sydney', Nepal: 'Asia/Kathmandu' };
+let sunMinutes = null;   // minutes after local midnight; null = live
+let sunPlay = null;
+
+function cityMinutesNow() {
+  const tz = TZ[data.city.country];
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now);
+  return +parts.find((p) => p.type === 'hour').value * 60 + +parts.find((p) => p.type === 'minute').value;
+}
+function sunAt(minutes) {
+  const tz = TZ[data.city.country];
+  const when = localTimeToday(tz, minutes);
+  return sunPosition(when, data.city.center[1], data.city.center[0]);
+}
+const COMPASS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+function applySun() {
+  if (!map?.getLayer('bld') || !data) return;
+  const live = sunMinutes == null;
+  const m = live ? cityMinutesNow() : sunMinutes;
+  const sun = sunAt(m);
+  const phase = setSun(map, sun, baseMode);
+  const hh = String(Math.floor(m / 60)).padStart(2, '0'), mm = String(m % 60).padStart(2, '0');
+  $('sun-time').textContent = `${hh}:${mm}`;
+  const word = { night: 'Night', dusk: sun.alt > -2 ? 'Sunset glow' : 'Dusk', golden: 'Golden hour', day: 'Daylight' }[phase];
+  $('sun-label').textContent = `${live ? 'Live · ' : ''}${word} in ${data.city.name.replace(' Valley', '')}` +
+    (sun.alt > 0 ? ` · sun ${Math.round(sun.alt)}° high in the ${COMPASS[Math.round(sun.az / 45) % 8]}` : '');
+  $('sun-range').value = m;
+  $('sunbar').dataset.phase = phase;
+  for (const b of $('sunbar').querySelectorAll('[data-m]')) b.classList.remove('on');
+}
+function goldenMinute() {
+  for (let m = 13 * 60; m < 22 * 60; m += 5) if (sunAt(m).alt < 7) return m;
+  return 18 * 60;
+}
+function buildSun() {
+  $('sun-range').oninput = () => { stopSunPlay(); sunMinutes = +$('sun-range').value; applySun(); };
+  $('sun-now').onclick = () => { stopSunPlay(); sunMinutes = null; applySun(); toast('Live: the sun as it is right now'); };
+  for (const b of $('sunbar').querySelectorAll('[data-m]')) {
+    b.onclick = () => {
+      stopSunPlay();
+      sunMinutes = b.dataset.m === 'golden' ? goldenMinute() : +b.dataset.m;
+      applySun();
+      b.classList.add('on');
+    };
+  }
+  $('sun-play').onclick = () => {
+    if (sunPlay) { stopSunPlay(); return; }
+    // a day in about 20 seconds
+    sunMinutes = sunMinutes ?? cityMinutesNow();
+    $('sun-play').classList.add('live');
+    $('sun-play').textContent = '❚❚';
+    sunPlay = setInterval(() => { sunMinutes = (sunMinutes + 6) % 1440; applySun(); }, 80);
+  };
+  setInterval(() => { if (sunMinutes == null) applySun(); }, 60000); // live mode follows the clock
+}
+function stopSunPlay() {
+  if (!sunPlay) return;
+  clearInterval(sunPlay);
+  sunPlay = null;
+  $('sun-play').classList.remove('live');
+  $('sun-play').textContent = '▶';
 }
 
 // ---------- my location ----------
@@ -849,7 +1027,8 @@ function tour() {
     if (!touring) return;
     if (i >= list.length) { stopTour(); closeCard(); map.flyTo({ ...overview, duration: 4000 }); return; }
     openPlace(list[i++].id);
-    tourTimer = setTimeout(next, 7000);
+    map.once('moveend', () => { if (touring) startOrbit(0.006); });
+    tourTimer = setTimeout(next, 8000);
   };
   next();
 }

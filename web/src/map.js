@@ -2,6 +2,7 @@
 // State is drawn with feature-state `st`: 2 = matches, 1 = passes but no published price, 0 = no match.
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+export { sunPosition } from './sun.js';
 
 export const BASE_MODES = ['earth', 'night', 'streets', 'light'];
 
@@ -38,7 +39,7 @@ export function createMap(container, { center, zoom, mobile }) {
     center: mobile ? center : [center[0] - 20, center[1] + 8],
     zoom: mobile ? zoom - 0.6 : 2.2,
     pitch: mobile ? 40 : 0,
-    maxPitch: 78,
+    maxPitch: 85,
     // like Google Earth: drag to pan, right-drag or two fingers to tilt and turn
     dragRotate: true,
     pitchWithRotate: true,
@@ -251,4 +252,81 @@ export function startPulse(map) {
     const k = 1 + 0.32 * Math.sin(performance.now() / 430);
     map.setPaintProperty('glow', 'circle-radius', ['interpolate', ['linear'], ['zoom'], 9, 1.5 * k, 12, 5 * k, 15, 20 * k]);
   }, 80);
+}
+
+
+// ---------- time of day: the real sun for this city and hour ----------
+const mix = (a, b, t) => {
+  const pa = a.match(/\w\w/g).map((x) => parseInt(x, 16)), pb = b.match(/\w\w/g).map((x) => parseInt(x, 16));
+  return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, '0')).join('');
+};
+// looks at four sun heights; anything between is blended
+const PHASES = [
+  { alt: -12, sky: '05070f', hor: '1a2140', fog: '0b0e1a', city: '2a2833', light: '9fb4ff', li: 0.18, bright: 0.2, sat: -0.35 },
+  { alt: -2, sky: '2b2f5e', hor: 'ff7a45', fog: '5a4a6a', city: '8d7f8f', light: 'ff9a6a', li: 0.3, bright: 0.5, sat: -0.1 },
+  { alt: 8, sky: '7a7fb8', hor: 'ffb070', fog: 'f0c49a', city: 'f3d6b0', light: 'ffc78a', li: 0.42, bright: 0.86, sat: 0.2 },
+  { alt: 30, sky: '5d9ee8', hor: 'd7ecff', fog: 'c9dff5', city: 'ebe7df', light: 'ffffff', li: 0.5, bright: 1, sat: 0.12 },
+];
+function phaseAt(alt) {
+  if (alt <= PHASES[0].alt) return { ...PHASES[0], t: 'night' };
+  for (let i = 1; i < PHASES.length; i++) {
+    if (alt <= PHASES[i].alt) {
+      const a = PHASES[i - 1], b = PHASES[i], t = (alt - a.alt) / (b.alt - a.alt);
+      const o = { t: alt < -2 ? 'dusk' : alt < 8 ? 'golden' : 'day' };
+      for (const k of ['sky', 'hor', 'fog', 'city', 'light']) o[k] = mix(a[k], b[k], t).slice(1);
+      for (const k of ['li', 'bright', 'sat']) o[k] = a[k] + (b[k] - a[k]) * t;
+      return o;
+    }
+  }
+  return { ...PHASES[PHASES.length - 1], t: 'day' };
+}
+
+/** Light the scene for a sun position. Building faces are shaded from the sun's direction; Earth view also gets sky and imagery tone. */
+export function setSun(map, sun, mode) {
+  const ph = phaseAt(sun.alt);
+  const polar = Math.max(12, Math.min(84, 90 - Math.max(sun.alt, 4)));
+  try { map.setLight({ anchor: 'map', position: [1.4, sun.az, polar], color: '#' + ph.light, intensity: ph.li }); } catch { /* older GL */ }
+  if (mode !== 'earth' || !map.getLayer('earth')) return ph.t;
+  map.setPaintProperty('earth', 'raster-brightness-max', ph.bright);
+  map.setPaintProperty('earth', 'raster-saturation', ph.sat);
+  map.setPaintProperty('city', 'fill-extrusion-color', '#' + ph.city);
+  map.setSky({ ...SKY.earth, 'sky-color': '#' + ph.sky, 'horizon-color': '#' + ph.hor, 'fog-color': '#' + ph.fog });
+  const night = ph.t === 'night' || ph.t === 'dusk';
+  // after dark, matching homes glow like lit windows
+  map.setPaintProperty('bld', 'fill-extrusion-color', byState(night ? { ...PAL.earth, yes: '#ffcf6a', no: '#3d3a44', unknown: '#9c7c4c' } : PAL.earth));
+  map.setPaintProperty('glow', 'circle-opacity', ['match', ['feature-state', 'st'], 2, night ? 0.75 : 0.5, 1, night ? 0.45 : 0.3, 0]);
+  for (const id of ['e-road']) map.setPaintProperty(id, 'line-opacity', night ? 0.95 : ['interpolate', ['linear'], ['zoom'], 5, 0.75, 12, 0.85, 15, 0.9]);
+  map.setPaintProperty('e-road', 'line-color', night
+    ? ['match', ['get', 'class'], ['motorway', 'trunk'], '#ffb347', ['primary', 'secondary'], '#ffd58a', '#c9a66b']
+    : ['match', ['get', 'class'], ['motorway'], '#ffc24d', ['trunk'], '#ffd37a', ['primary'], '#fff0b3', ['secondary', 'tertiary'], '#ffffff', 'rgba(255,255,255,.9)']);
+  return ph.t;
+}
+
+// ---------- walking lines from a place to the nearest everyday places ----------
+export function addRayLayers(map) {
+  const empty = { type: 'FeatureCollection', features: [] };
+  map.addSource('rays', { type: 'geojson', data: empty });
+  map.addSource('ray-ends', { type: 'geojson', data: empty });
+  map.addLayer({ id: 'rays-glow', type: 'line', source: 'rays', layout: { 'line-cap': 'round' },
+    paint: { 'line-color': ['get', 'c'], 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 4, 17, 12], 'line-blur': 6, 'line-opacity': 0.35 } });
+  map.addLayer({ id: 'rays', type: 'line', source: 'rays', layout: { 'line-cap': 'round' },
+    paint: { 'line-color': ['get', 'c'], 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 1.6, 17, 3.5], 'line-dasharray': [0, 4, 3] } });
+  map.addLayer({ id: 'ray-ends', type: 'circle', source: 'ray-ends',
+    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 4, 17, 8], 'circle-color': ['get', 'c'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } });
+  map.addLayer({ id: 'ray-labels', type: 'symbol', source: 'ray-ends',
+    layout: { 'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-offset': [0, -1.5], 'text-anchor': 'bottom',
+      'text-allow-overlap': false, 'text-optional': true },
+    paint: { 'text-color': '#ffffff', 'text-halo-color': ['get', 'c'], 'text-halo-width': 2.2, 'text-halo-blur': 0.5 } });
+  // marching ants: the dashes flow from the place out to each destination
+  const seq = [[0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1], [2.5, 4, 0.5], [3, 4, 0], [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5], [0, 2, 3, 2], [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5]];
+  let i = 0;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => { if (map.getLayer('rays')) map.setPaintProperty('rays', 'line-dasharray', seq[(i = (i + 1) % seq.length)]); }, 70);
+  }
+}
+
+export function setRays(map, lines, ends) {
+  if (!map.getSource('rays')) return;
+  map.getSource('rays').setData({ type: 'FeatureCollection', features: lines });
+  map.getSource('ray-ends').setData({ type: 'FeatureCollection', features: ends });
 }

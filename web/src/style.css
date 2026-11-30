@@ -328,3 +328,40 @@ body.far .city-pin { display: flex; }
 .city-pin.here span { border-color: #ffd9a0; }
 .city-pin.below i { order: 1; }
 .city-pin.below span { order: 2; }
+
+/* ---- sun & time of day ---- */
+.sunbar { position: fixed; top: var(--gap); left: calc(var(--panel-w) + var(--gap) * 2); z-index: 6; display: flex; align-items: center; gap: 10px;
+  background: var(--glass); backdrop-filter: blur(16px); border: 1px solid var(--line); border-radius: 18px; padding: 8px 12px 8px 8px; box-shadow: var(--shadow); width: min(470px, calc(100vw - var(--panel-w) - 560px)); min-width: 330px; }
+.sun-ic { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 120%, #ffb347, #ff7a45 45%, #3a2a5a); cursor: pointer; display: grid; place-items: center; flex: none; }
+.sun-ic i { width: 14px; height: 14px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 14px 4px rgba(255, 214, 120, .85); }
+.sunbar[data-phase='night'] .sun-ic { background: radial-gradient(circle at 50% 120%, #1a2140, #05070f); }
+.sunbar[data-phase='night'] .sun-ic i { background: #e8ecff; box-shadow: 0 0 10px 2px rgba(180, 200, 255, .6); width: 12px; height: 12px; }
+.sunbar[data-phase='day'] .sun-ic { background: radial-gradient(circle at 50% 30%, #9fd0ff, #3e7fd6); }
+.sun-main { flex: 1; min-width: 0; }
+.sun-top { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; overflow: hidden; }
+.sun-top b { font: 400 22px/1 var(--display); font-variant-numeric: tabular-nums; }
+.sun-top span { color: var(--muted); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; }
+#sun-range { width: 100%; margin: 6px 0 0; height: 6px; -webkit-appearance: none; appearance: none; border-radius: 3px; cursor: pointer;
+  background: linear-gradient(90deg, #0b0e1a 0%, #1a2140 20%, #ff7a45 26%, #ffd37a 32%, #9fd0ff 45%, #9fd0ff 70%, #ffd37a 75%, #ff7a45 79%, #1a2140 85%, #0b0e1a 100%); }
+#sun-range::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid #ffb347; box-shadow: 0 0 10px #ffb347; }
+#sun-range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid #ffb347; }
+.sun-presets { display: grid; grid-template-columns: repeat(3, auto); gap: 4px; flex: none; }
+.sun-presets button { border: 1px solid var(--line); background: var(--chip); border-radius: 8px; padding: 3px 7px; font-size: 11px; cursor: pointer; color: var(--muted); }
+.sun-presets button:hover, .sun-presets button.on { color: var(--accent); border-color: var(--accent); }
+#sun-play.live { background: var(--accent); color: var(--accent-ink); }
+@media (max-width: 1360px) { .sunbar { top: calc(var(--gap) + 50px); width: min(470px, calc(100vw - var(--panel-w) - var(--gap) * 3 - (var(--right-w) + var(--gap)))); } }
+@media (max-width: 760px) {
+  .sunbar { left: var(--gap); right: var(--gap); width: auto; min-width: 0; top: 54px; padding: 6px 8px; gap: 8px; }
+  .sun-ic { width: 32px; height: 32px; }
+  .sun-presets { grid-template-columns: repeat(5, auto); }
+  .sun-presets button { padding: 2px 5px; }
+  .sun-top span { display: none; }
+}
+body.hidepanels .sunbar { opacity: 0; pointer-events: none; }
+
+/* ---- camera buttons on cards ---- */
+.cam { display: flex; gap: 6px; margin: 12px 0 2px; flex-wrap: wrap; }
+.cam button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--chip-line); background: var(--chip); border-radius: 999px; padding: 6px 12px 6px 9px; cursor: pointer; font-size: 12.5px; }
+.cam button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.cam button:hover { border-color: var(--accent); }
+.cam button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
