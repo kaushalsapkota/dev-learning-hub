@@ -411,9 +411,9 @@ body.flash .wx-fog { opacity: 1; background: rgba(255, 255, 255, .35); transitio
 .ex-big .wide b span { display: inline; font-size: 18px; color: var(--muted); margin: 0; }
 .needs { display: grid; gap: 2px; }
 .need { display: grid; grid-template-columns: 16px 22px 1fr auto; gap: 4px 8px; align-items: center; padding: 6px 4px; border-bottom: 1px solid var(--line); }
-.need .mark { font-weight: 700; font-size: 13px; text-align: center; }
-.need.ok .mark { color: var(--good); }
-.need.no .mark { color: var(--muted); }
+.need .chk { display: grid; place-items: center; }
+.need.ok .chk { color: var(--good); }
+.need.no .chk { color: var(--muted); }
 .need.no { opacity: .78; }
 .need .ic { width: 18px; height: 18px; color: var(--muted); }
 .need .ic svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
