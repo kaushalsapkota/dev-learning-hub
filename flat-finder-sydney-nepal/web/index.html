@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Flat Finder Sydney &amp; Nepal</title>
-  <meta name="description" content="Every suburb of Sydney and every ward of the Kathmandu Valley and Pokhara on one night map. Set bedrooms, budget and how far you will walk to a station, park or beach, and watch the places that fit light up.">
+  <meta name="description" content="Every suburb of Greater Sydney, Melbourne and the cities of Nepal on one living 3D map, with every train line. Set bedrooms, budget and how far you will walk to a station, park or beach, and watch the places that fit light up.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Bebas+Neue&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="space" aria-hidden="true"></div>
@@ -17,6 +17,7 @@
     <button id="btn-guide" title="How this works">Guide</button>
     <button id="btn-replay" title="Replay the intro">Replay</button>
     <button id="btn-tour" title="Fly through the best matches">Tour</button>
+    <button id="btn-scenic" title="A cinematic flight over the city's landmarks, river and mountains">Scenic flight</button>
     <button id="btn-theme" title="Light or dark" aria-label="Switch light or dark"></button>
     <button id="btn-log" title="Show or hide the research log">Research log</button>
     <button id="btn-hide" title="Hide panels for a clean view">Hide panels</button>
@@ -46,6 +47,7 @@
   </div>
 
   <aside class="panel left" id="filters">
+    <div class="hero" id="hero"></div>
     <div class="k brandline"><span class="mark" aria-hidden="true"></span>Flat Finder · <select id="city-pick" aria-label="City"></select></div>
     <h1 class="ttl" id="ttl">Find the place that fits.</h1>
     <p class="lede" id="lede"></p>
@@ -113,15 +115,23 @@
   <div class="controls">
     <div class="layers" id="layers">
       <div class="layer-menu">
+        <button data-mode="light"><i class="sw-light"></i>Day map</button>
         <button data-mode="earth"><i class="sw-earth"></i>Earth</button>
+        <button data-mode="vivid"><i class="sw-vivid"></i>Vivid</button>
         <button data-mode="night"><i class="sw-night"></i>Night</button>
         <button data-mode="streets"><i class="sw-streets"></i>Dark map</button>
-        <button data-mode="light"><i class="sw-light"></i>Day map</button>
+        <button data-mode="mtk"><i class="sw-mtk"></i><span>Maptoolkit<small>free OpenStreetMap vector map</small></span></button>
+        <div class="mtk-styles" id="mtk-styles" aria-label="Maptoolkit styles"></div>
         <div class="hl">
           <label class="sw"><input type="checkbox" id="hl-glow"> Glow</label>
           <label class="sw"><input type="checkbox" id="hl-bounds"> Boundaries</label>
           <label class="sw"><input type="checkbox" id="hl-labels"> Names</label>
         </div>
+        <div class="hl" id="transit-ctl" hidden>
+          <label class="sw"><input type="checkbox" id="hl-transit"> Train &amp; tram lines</label>
+          <label class="sw"><input type="checkbox" id="hl-trains"> Moving trains</label>
+        </div>
+        <div class="legend" id="line-legend" hidden></div>
         <div class="hl" id="poi-toggles"></div>
       </div>
       <button id="layers-btn" class="layers-btn" title="Map style and places" aria-label="Map style"><svg viewBox="0 0 24 24" width="16" height="16"><path d="m12 3 9 5-9 5-9-5z M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
@@ -153,6 +163,10 @@
       <div class="row-between"><button class="linkbtn" id="loc-close">Not now</button><button class="primary" id="loc-retry">Try again</button></div>
     </div>
   </div>
+
+  <button class="hud" id="hud" title="Compass: tap to face north" aria-label="Compass"><span class="ring"><i>N</i><i>E</i><i>S</i><i>W</i></span><b id="hud-deg">000°</b></button>
+
+  <div class="scenic-cap" id="scenic-cap" hidden><div class="k" id="sc-k"></div><b id="sc-t"></b><span id="sc-x"></span><div class="sc-dots" id="sc-dots"></div></div>
 
   <div class="toast" id="toast" hidden></div>
   <div class="note" id="note"></div>

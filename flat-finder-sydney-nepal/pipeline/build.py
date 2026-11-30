@@ -104,9 +104,32 @@ def en_name(t):
     return t.get("name:en") or t.get("int_name") or t.get("name")
 
 
+# extra Overpass fetches that widen a city beyond its .pbf extract (fetch_extra.py): Greater Sydney's west, south and north
+EXTRA = {"areas": ["x_areas"], "munis": ["x_munis"], "homes": ["x_homes_west", "x_homes_south", "x_homes_north"],
+         "pois": ["x_pois_west", "x_pois_south", "x_pois_north"]}
+
+
 def load(city, name):
-    f = CACHE / city / f"{name}.json"
-    return json.loads(f.read_text())["elements"] if f.exists() else []
+    """A cache file's elements, merged with any wider fetches of the same kind (one copy of each OSM element)."""
+    els, seen = [], {}
+    for part in [name] + EXTRA.get(name, []):
+        f = CACHE / city / f"{part}.json"
+        if not f.exists():
+            continue
+        for el in json.loads(f.read_text())["elements"]:
+            k = (el["type"], el["id"])
+            if k not in seen:
+                seen[k] = len(els)
+                els.append(el)
+            elif part.startswith("x_") and name in ("areas", "munis"):
+                els[seen[k]] = el  # Overpass outlines are whole; an extract clips the ones crossing its edge
+    return els
+
+
+def norm_name(n):
+    n = re.sub(r"[\u2019']", "", (n or "").upper())
+    n = re.sub(r"^SAINT ", "ST ", n)
+    return re.sub(r"\s+", " ", n).strip()
 
 
 # ---------- areas ----------
@@ -140,6 +163,23 @@ def build_areas(city, nepal):
         pc = (el["tags"].get("addr:postcode") or "").strip()
         if a and re.fullmatch(r"\d{4}", pc):
             votes[a["id"]][pc] += 1
+    # official postcodes from NSW Spatial Services' suburb boundaries (fetched once into cache/<city>/nsw_suburbs.json)
+    off = CACHE / city / "nsw_suburbs.json"
+    if off.exists():
+        byname = defaultdict(list)
+        for f in json.loads(off.read_text()).get("features", []):
+            at, c = f["attributes"], f.get("centroid") or {}
+            if at.get("postcode") and "x" in c:
+                byname[norm_name(at["suburbname"])].append(((c["x"], c["y"]), int(at["postcode"])))
+        n_off = 0
+        for a in areas:
+            cands = byname.get(norm_name(a["name"]))
+            if cands:
+                c, pc = min(cands, key=lambda x: geo.dist_m(x[0], (a["lng"], a["lat"])))
+                if geo.dist_m(c, (a["lng"], a["lat"])) < 15000:
+                    a["postcode"], a["postcode_from"] = f"{pc:04d}", "official suburb boundary, NSW Spatial Services"
+                    n_off += 1
+        print(f"  official postcodes for {n_off} of {len(areas)} suburbs", flush=True)
     for a in areas:
         if not a.get("postcode") and votes[a["id"]]:
             pc, n = votes[a["id"]].most_common(1)[0]
@@ -383,6 +423,7 @@ def build(city):
              for i, a in enumerate(areas)]
     (WEB / f"{city}-areas.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, separators=(",", ":")))
     write_shapes(city, homes)
+    write_transit(city, data)
     events = build_events(out_areas, homes, rent_meta)
     data["events"] = events
     (WEB / f"{city}.json").write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
@@ -429,6 +470,33 @@ def write_shapes(city, homes):
                       "geometry": {"type": "Polygon", "coordinates": [ring]}})
     (WEB / f"{city}-shapes.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, separators=(",", ":")))
     print("  shapes", len(feats), round((WEB / f"{city}-shapes.geojson").stat().st_size / 1e6, 1), "MB", flush=True)
+
+
+def write_transit(city, data):
+    """Train / metro / light-rail / tram lines (from transit.py) as a map layer, and line badges on each station."""
+    f = ROOT / "out" / f"{city}_transit.json"
+    if not f.exists():
+        return
+    t = json.loads(f.read_text())
+    (WEB / f"{city}-lines.geojson").write_text(json.dumps(t["lines"], separators=(",", ":")))
+    stops = t["stops"]
+    grid = geo.Grid(stops, lambda s: (s["lng"], s["lat"]))
+    order = {k: i for i, k in enumerate(sorted(t["badges"], key=lambda k: (t["badges"][k]["m"] != "train", t["badges"][k]["b"])))}
+    n = 0
+    for p in data["pois"]:
+        if p["k"] not in ("train", "light_rail"):
+            continue
+        keys = set()
+        for s in grid.near((p["lng"], p["lat"]), 1):
+            if geo.dist_m((p["lng"], p["lat"]), (s["lng"], s["lat"])) <= 220:
+                keys.update(s["keys"])
+        if keys:
+            p["lines"] = [{"b": t["badges"][k]["b"], "c": t["badges"][k]["c"], "m": t["badges"][k]["m"]} for k in sorted(keys, key=lambda k: order[k])][:10]
+            n += 1
+    data["transit"] = {"lines": len(t["badges"]), "file": f"data/{city}-lines.geojson",
+                       "legend": sorted(({"k": k, "b": v["b"], "c": v["c"], "m": v["m"], "n": v["n"]} for k, v in t["badges"].items()),
+                                         key=lambda v: (v["m"] != "train", v["m"], v["b"].zfill(4) if v["b"].isdigit() else v["b"]))}
+    print(f"  transit: {len(t['badges'])} lines, badges on {n} stations")
 
 
 def build_events(areas, homes, rent_meta):
@@ -550,7 +618,21 @@ def write_csvs(city, areas, homes, has_rent):
                        [(h["near"].get(k) or {}).get("m") for k in ks])
 
 
+def transit_only(city):
+    """Refresh just the transit lines and station badges of a built city (after transit.py)."""
+    f = WEB / f"{city}.json"
+    data = json.loads(f.read_text())
+    for p in data["pois"]:
+        p.pop("lines", None)
+    write_transit(city, data)
+    f.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--transit"]:
+        for c in sys.argv[2:]:
+            transit_only(c)
+        sys.exit()
     built = {}
     for c in sys.argv[1:] or CITIES:
         if (CACHE / c / "pois.json").exists():

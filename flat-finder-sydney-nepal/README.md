@@ -2,19 +2,70 @@
 
 **Live site: https://kaushalsapkota.github.io/dev-learning-hub/** (open it, tap the locate button, choose Allow)
 
-![Sydney at golden hour](docs/live-1-sydney-locate.png)
+![Greater Sydney on the Day map, every train line in its colour](docs/greater-sydney-lines.png)
 
-A Google Earth-style globe of the whole world (true-colour imagery, real terrain, every road and street with its name, 3D buildings everywhere), with Flat Finder data on top for every suburb of Sydney and every ward of the Kathmandu Valley and Pokhara. Pick bedrooms, home type, a rent or buy budget, and how far you are willing to walk to a station, bus stop, park, beach, supermarket, school, hospital or gym, and watch the places that fit light up.
+A living 3D map of the whole world (true-colour imagery, real terrain, every road and street with its name, 3D buildings everywhere), with Flat Finder data on top for every suburb of **Greater Sydney** (Penrith, Liverpool, Campbelltown, Hurstville and the rest: 742 suburbs) and **Melbourne**, and every ward of the **Kathmandu Valley, Pokhara, Chitwan, Gaindakot and Biratnagar**. Pick bedrooms, home type, a rent or buy budget, and how far you are willing to walk to a station, bus stop, park, beach, supermarket, school, hospital or gym, and watch the places that fit light up.
+
+What is in it, at a glance:
+
+- **Every train, metro, light-rail and tram line** in its network's own colour, with little trains running along them, line badges on every station, and the elevation profile of any line you pick.
+- **Six base maps**: Day map (default), Earth (satellite imagery), Vivid, Night, Dark map and **Maptoolkit** (free OpenStreetMap vector maps in seven styles, with Maptoolkit's 3D buildings, trees and legend).
+- **Real-roof 3D landmarks** built with **Blosm** (a Blender add-on) from OpenStreetMap: Kathmandu, Patan and Bhaktapur Durbar Squares, Boudhanath, Swayambhu, Sydney's harbour and CBD, Melbourne's CBD.
+- Live weather and rain radar, a sun you can move through the day, flowing rivers, an animated landscape header (the Himalaya with prayer flags, or Sydney Harbour), scenic flights, and "Explore anywhere" reports for any point on Earth.
 
 A new build in the spirit of [kairothq/flat-finder](https://github.com/kairothq/flat-finder) (Gurugram): primary sources only, nothing estimated, every number links to where it came from.
 
-## The globe
+## The globe and its base maps
 
-- **Earth view** (default): Esri World Imagery in true colour on a 3D globe, Mapzen/AWS open elevation for real terrain (the Himalaya rise behind Pokhara), a blue atmosphere and stars. Anywhere on the planet you can zoom to street level: every road from motorways to footpaths, street names, rail, borders, water names and 3D buildings, all from OpenStreetMap via OpenFreeMap.
-- **Night, Dark map, Day map**: the other looks, from the layers button.
+- **Day map** (default): a clean light map with hill shading and 3D terrain, rivers that flow and water that shimmers.
+- **Earth**: Esri World Imagery in true colour on a 3D globe, government aerial photos over NSW and Victoria, Mapzen/AWS open elevation for real terrain (the Himalaya rise behind Pokhara), a blue atmosphere and stars. Anywhere on the planet you can zoom to street level: every road from motorways to footpaths, street names, rail, borders, water names and 3D buildings, all from OpenStreetMap via OpenFreeMap.
+- **Vivid**: an original game-like look, pastel by day and neon after dark, with a heads-up compass.
+- **Night** and **Dark map**: the dark looks.
+- **Maptoolkit**: see below.
+- All of them from the layers button (bottom right). The sun moves with the real time (or the slider), and lights the 3D buildings and landmarks from its true direction.
 - Drag to move; right-drag (or two fingers) to tilt and turn, like Google Earth. The compass resets north.
 - Glowing pins mark the cities that have Flat Finder data; click one to fly there.
 - Search finds suburbs, wards, toles and buildings in the data, and any place on Earth (OpenStreetMap search via Photon).
+
+## Trains, metro, light rail and trams
+
+Sydney and Melbourne show every line of their own networks, from OpenStreetMap's route relations (`pipeline/transit.py`):
+
+- **Sydney**: Sydney Trains T1 to T9, Sydney Metro M1, light rail L1 to L4 (Parramatta's L4 included) and the intercity lines through the city (Blue Mountains, Central Coast & Newcastle, South Coast, Southern Highlands), each in its official colour.
+- **Melbourne**: every Metro Trains line (Sunbury, Pakenham and Cranbourne through the Metro Tunnel; Werribee, Williamstown and Sandringham; Frankston; the Burnley, Clifton Hill and Northern groups), V/Line regional lines, and every tram route.
+- **On the map**: each line glows in its colour with a white casing, pulses of light flow along the track, and little trains run both ways (a stylised speed so you can see them move; not a timetable).
+- **Station badges**: every station shows the lines that stop there (on the map, on suburb and building cards under "nearest station", and in Explore reports): Penrith `T1` `BMT`, Liverpool `T2` `T3` `T5`, Campbelltown `T8` `SHL`, Town Hall `T1` `T2` `T3` `T4` `T8` `T9` ...
+- **Lines legend** (layers menu): tap a line to follow it across the map; the others fade, and its **elevation profile** opens (Maptoolkit's elevation control, with 100 heights along the line from Open-Meteo): the Blue Mountains Line climbs past 1,000 m.
+- Switches for the lines and the moving trains are in the layers menu.
+
+![Central Sydney: every line with its station badges](docs/central-sydney-lines.png)
+
+## Maptoolkit maps
+
+[Maptoolkit.org](https://www.maptoolkit.org/) serves free OpenStreetMap vector maps with no API key. Pick **Maptoolkit** in the layers menu, then a style: **Summer** (default), **Hiking** (trails and contours, made for Nepal), **Winter**, **Street**, **Light**, **Dark** or **Cycling**, and optionally **English labels** (Nepal's local labels are in Devanagari). Inside Maptoolkit's maps:
+
+- their own style is loaded unchanged from their servers, with hill shading, contour lines, water depths and 3D terrain from their elevation tiles (mapterhorn), and this app's layers (suburbs, buildings, places, train lines, rain radar) drawn on top;
+- **Maptoolkit's 3D scene** (Street and Summer): buildings with their roof shapes, landmarks and 3D trees, from zoom 12-15;
+- **Maptoolkit's legend**: what each colour and line on screen means;
+- **Maptoolkit's logo and the "© Maptoolkit © Openstreetmap" line** stay visible and uncovered, as their licence requires.
+
+Maptoolkit's [Community License](https://www.maptoolkit.org/tos/) in short: it is free for non-commercial and educational use, open-source projects, and small businesses (under EUR 1M revenue and 10 staff), and is meant for professional use rather than purely personal use; the logo and the copyright line must always be visible; tiles, fonts and icons must come from Maptoolkit's own servers (no proxying or downloading in bulk); and the map may not be used in screenshots for printed or static documents. Read the full terms before relying on it.
+
+## Real-roof 3D landmarks (Blosm)
+
+At street zoom, these places are drawn as true 3D models with their real roof shapes, heights, building parts and OpenStreetMap colours (pagoda tiers, domes, hipped and gabled roofs), instead of flat-topped boxes:
+
+| City | Landmark models |
+|---|---|
+| Kathmandu Valley | Kathmandu Durbar Square (Basantapur), Patan Durbar Square, Bhaktapur Durbar Square and Taumadhi, Boudhanath Stupa, Swayambhunath |
+| Sydney | Circular Quay, the Opera House and The Rocks; the CBD towers |
+| Melbourne | the CBD and Federation Square |
+
+They are made in the data pipeline with [Blosm](https://github.com/vvoovv/blosm) (GPL-3.0), a Blender add-on that turns OpenStreetMap buildings into 3D meshes, run headless through Blender's Python module (`pipeline/blosm_models.py`), exported as glTF, compressed with gltfpack (meshopt, 20-210 kB each) and drawn in the map with three.js (`web/src/models.js`), lit by the app's sun. The basemap's flat boxes are flattened under each model. Blosm is used as a tool; none of its code ships with the site.
+
+![Kathmandu Durbar Square built with Blosm: real roofs and OpenStreetMap's colours](docs/kathmandu-durbar-blosm.png)
+
+![Sydney's CBD at dusk in Earth view: the landmark models lit like windows](docs/sydney-cbd-earth-dusk.png)
 
 ## Explore anywhere on Earth
 
@@ -42,8 +93,8 @@ It works in Chrome, Safari, Firefox, Edge and Samsung Internet on computers, iPh
 
 | City | Areas | Prices | Buildings and amenities |
 |---|---|---|---|
-| **Sydney**, Australia | 464 suburbs (OSM, with postcodes) | **official** NSW Government rents and sale prices by postcode | OpenStreetMap |
-| **Melbourne**, Australia | 297 suburbs (OSM, with postcodes) | **official** Homes Victoria Rental Report by suburb: being added (see below) | OpenStreetMap, trams included |
+| **Sydney**, Australia (Greater Sydney: the city, the west to Penrith and the Blue Mountains' foot, the south-west to Liverpool, Campbelltown and Camden, the south to the Sutherland Shire, the north to Hornsby and the Northern Beaches) | 742 suburbs (OSM), **official postcodes** from NSW Spatial Services' suburb boundaries | **official** NSW Government rents and sale prices by postcode (731 suburbs) | OpenStreetMap; every train, metro and light-rail line |
+| **Melbourne**, Australia | 297 suburbs (OSM, with postcodes) | **official** Homes Victoria Rental Report by suburb: being added (see below) | OpenStreetMap; every train line and tram route |
 | **Kathmandu Valley**, Nepal (Kathmandu, Lalitpur, Bhaktapur) | wards (OSM), with tole/neighbourhood names | none published, see below | OpenStreetMap |
 | **Pokhara**, Nepal | wards (OSM) | none published | OpenStreetMap |
 | **Chitwan (Bharatpur)**, Nepal (Bharatpur, Ratnanagar/Sauraha, Khairahani, Kalika) | wards (OSM) | none published | OpenStreetMap |
@@ -85,7 +136,7 @@ Dots are apartment blocks, multi-storey residential buildings and named housing 
 
 ## Host it (free)
 
-The live site is the built `web/dist` folder, published from the `gh-pages` branch of this repository with GitHub Pages:
+The live site is the built `web/dist` folder, published from the `gh-pages` branch of [kaushalsapkota/dev-learning-hub](https://github.com/kaushalsapkota/dev-learning-hub) with GitHub Pages (the project's source is in that repository's `flat-finder-sydney-nepal/` folder and on its `flat-finder` branch):
 
 ```bash
 cd web && npm ci && npx vitest run && npx vite build   # -> web/dist
@@ -98,19 +149,30 @@ For a standalone repository, `.github/workflows/pages.yml` does the same automat
 
 ```bash
 cd pipeline
-pip install openpyxl
-python3 nsw_rent.py                 # parse raw/nsw/rent.xlsx + sales.xlsx (download the latest from the DCJ page above)
-python3 fetch.py                    # OpenStreetMap via Overpass, tiled, cached, resumable
-python3 build.py                    # -> web/public/data/
+pip install openpyxl osmium
+python3 nsw_rent.py                       # parse raw/nsw/rent.xlsx + sales.xlsx (download the latest from the DCJ page above)
+python3 fetch.py                          # OpenStreetMap via Overpass, tiled, cached, resumable
+python3 pbf_extract.py sydney raw/osm/sydney.osm.pbf   # or read a city from a .pbf extract (BBBike, Geofabrik)
+python3 fetch_extra.py sydney-ring        # Greater Sydney beyond the extract + official NSW suburb postcodes
+python3 fetch_extra.py routes sydney      # train / metro / light-rail / tram route relations (also: melbourne)
+python3 transit.py sydney melbourne       # -> out/<city>_transit.json: lines, colours, stop positions, train runs
+python3 build.py                          # -> web/public/data/ (python3 build.py --transit <city> refreshes lines only)
+
+# real-roof 3D landmarks (optional): Blender's Python module + the Blosm add-on
+python3.13 -m venv ~/blender-venv && ~/blender-venv/bin/pip install bpy==5.3.0
+git clone -b release https://github.com/vvoovv/blosm ~/vvoovv/blosm
+python3 blosm_models.py fetch && ~/blender-venv/bin/python blosm_models.py build   # -> web/public/models/
 
 cd ../web && npm install && npm run dev
 ```
+
+The web app uses MapLibre GL JS 6, three.js (loaded only near a 3D landmark), and Maptoolkit's MapLibre plugins (logo, legend, 3D scene, elevation profile).
 
 Tests: `cd web && npx vitest run`.
 
 Cities live in `data/cities.json` (bounding box, currency, rent period, time zone, and for Nepal an `area_filter` that keeps one municipality's wards when neighbours share the box, e.g. Bharatpur and Gaindakot across the Narayani). To add one, add a line there and run `fetch.py <city>` (or `pbf_extract.py <city> <extract.osm.pbf>`) and `build.py <city>`. Australian cities need their state's rent table: `nsw_rent.py` for NSW, `vic_rent.py` for Victoria.
 
-Useful links: `?city=sydney`, `?city=kathmandu`, `?city=pokhara`, `?open=<id>` opens one suburb, ward or building. Press `/` to search suburbs, postcodes, tole names or buildings.
+Useful links: `#sydney`, `#kathmandu`, `#pokhara`, `?map=earth` (or `light`, `vivid`, `night`, `streets`, `mtk`), `?mtk=hiking` (a Maptoolkit style), `?open=<id>` opens one suburb, ward or building. Press `/` to search suburbs, postcodes, tole names or buildings.
 
 ## Add verified research
 

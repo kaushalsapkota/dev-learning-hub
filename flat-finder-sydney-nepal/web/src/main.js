@@ -1,10 +1,21 @@
 import './style.css';
-import maplibregl from 'maplibre-gl';
-import { BASE_MODES, POI_COLORS, addLayers, addRayLayers, createMap, setBaseMode, setHighlights, setPoiKinds, setRadar, setRays, setSun, setWalkCircle, startPulse } from './map.js';
+import * as maplibregl from 'maplibre-gl';
+import { ElevationControl } from '@maptoolkit/maplibre-elevation-control';
+import '@maptoolkit/maplibre-elevation-control/style.css';
+import { LegendControl } from '@maptoolkit/maplibre-legend-control';
+import '@maptoolkit/maplibre-legend-control/style.css';
+import { LogoControl } from '@maptoolkit/maplibre-logo-control';
+import '@maptoolkit/maplibre-logo-control/style.css';
+import { Scene3dControl } from '@maptoolkit/maplibre-scene3d-control';
+import '@maptoolkit/maplibre-scene3d-control/style.css';
+import { BASE_MODES, MTK_STYLES, POI_COLORS, addLayers, addRayLayers, addTransit, baseStyle, createMap, highlightLine, isOwnStyle, mtkStyleUrl, restoreBaseLabels, setAttribution, setBaseMode,
+  setHighlights, setOverlayPalette, setPoiKinds, setRadar, setRays, setSun, setTransitTheme, setTransitVisible, setWalkCircle, startFlow, startPulse, startTrains, swapStyle } from './map.js';
+import { createModelLayer } from './models.js';
 import { NEEDS, WALK_M, fetchAround, reverse, summarise } from './explore.js';
 import { fetchElevation, fetchWeather, hourAt, windFrom } from './weather.js';
 import { localTimeToday, sunPosition } from './sun.js';
 import { createFeed } from './feed.js';
+import { createHero } from './hero.js';
 import { BEDS, DEFAULT_CRITERIA, NEAR, evaluate, listingLinks, metres, money, rentFor, saleFor, search, toCSV, walkMins } from './filters.js';
 
 const $ = (id) => document.getElementById(id);
@@ -53,8 +64,22 @@ let selected = null;
 let sortBy = 'price';
 let shown = 40;
 let is3d = !mobile;
-let baseMode = BASE_MODES.includes(params.get('map')) ? params.get('map') : store.get('ff-base2', 'earth');
+let baseMode = BASE_MODES.includes(params.get('map')) ? params.get('map') : store.get('ff-base3', 'light');
 let theme = document.documentElement.dataset.theme || store.get('ff-theme', null) || 'dark';
+let mtkStyle = MTK_STYLES.includes(params.get('mtk')) ? params.get('mtk') : store.get('ff-mtk', 'summer');
+let mtkLogo = null;
+let mtkLegend = null;          // Maptoolkit's legend of what is on screen
+let mtkScene = null;           // Maptoolkit's 3D scene: buildings with roof shapes, landmarks, trees
+let mtkEn = store.get('ff-mtk-en', false); // Maptoolkit labels in English instead of local script
+let elevCtl = null;            // elevation profile of a picked line
+let styleBusy = false;         // a base-map style swap is in flight
+let transit = null;            // the city's train / metro / light-rail / tram lines (GeoJSON)
+let lineKey = null;            // one line picked in the legend
+let transitOn = store.get('ff-transit', true);
+let trainsOn = store.get('ff-trains', true);
+const stationLines = new Map(); // "train|Penrith" -> [{ b, c, m }]
+let models = [];               // real-roof 3D landmarks built with Blosm
+let modelLayer = null;
 const highlights = { glow: true, bounds: true, labels: true, ...store.get('ff-hl', {}) };
 const poiOn = new Set();
 const areaById = new Map();
@@ -87,6 +112,9 @@ async function boot() {
   ]);
   data = d;
   shapesAreas = areas;
+  for (const p of data.pois) if (p.lines && p.name) stationLines.set(`${p.k}|${p.name}`, p.lines);
+  const linesP = data.transit ? fetch(data.transit.file).then((r) => r.json()).catch(() => null) : Promise.resolve(null);
+  const modelsP = fetch('models/models.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   for (const a of data.areas) areaById.set(a.id, a);
   for (const h of data.homes) {
     homeById.set(h.id, h);
@@ -118,20 +146,43 @@ async function boot() {
     return;
   }
   const pts = { type: 'FeatureCollection', features: data.homes.map((h) => ({ type: 'Feature', properties: { id: h.id, name: h.name || '', nm: h.name ? 1 : 0 }, geometry: { type: 'Point', coordinates: [h.lng, h.lat] } })) };
-  const pois = { type: 'FeatureCollection', features: data.pois.map((p) => ({ type: 'Feature', properties: { k: p.k, name: p.name || '' }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } })) };
+  const pois = { type: 'FeatureCollection', features: data.pois.map((p, i) => ({ type: 'Feature', properties: { k: p.k, name: p.name || '', i }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } })) };
   map.once('style.load', () => {
     addLayers(map, { areas, shapes, pts, pois });
     addRayLayers(map);
-    setBaseMode(map, baseMode);
+    setBaseMode(map, baseMode === 'mtk' ? 'light' : baseMode, baseOpts());
+    document.body.classList.toggle('vivid', baseMode === 'vivid');
+    document.body.classList.toggle('mtk', baseMode === 'mtk');
     applySun();
     setHighlights(map, highlights);
     setPoiKinds(map, poiOn);
     startPulse(map);
+    startFlow(map);
+    linesP.then((l) => {
+      if (!l) return;
+      const add = () => {
+        transit = l;
+        addTransit(map, l);
+        setTransitVisible(map, transitOn, trainsOn);
+        setTransitTheme(map, transitTheme(), lineKey);
+        startTrains(map, l);
+        buildLegend();
+      };
+      if (styleBusy) map.once('style.load', () => setTimeout(add, 0)); else add();
+    });
+    modelsP.then((all) => {
+      models = Object.entries(all).filter(([, m]) => m.city === cityId).map(([id, m]) => ({ id, ...m }));
+      if (styleBusy) map.once('style.load', () => setTimeout(addModels, 0)); else addModels();
+    });
+    if (baseMode === 'mtk') enterMaptoolkit();
     addCityPins();
+    buildHud();
     map.on('zoomend', () => { const live = sunMinutes == null; setEffects(live ? wx?.now : hourAt(wx, sunMinutes, sunDay)); });
     addEventListener('resize', () => { if (fx.raf) setEffects(sunMinutes == null ? wx?.now : hourAt(wx, sunMinutes, sunDay)); });
     if (radarOn) applyRadar();
-    for (const ev of ['dragstart', 'wheel', 'touchstart', 'pitchstart', 'rotatestart']) map.on(ev, (e) => { if (e.originalEvent) { stopTour(); stopOrbit(); } });
+    let legendTimer = 0;
+    map.on('moveend', () => { clearTimeout(legendTimer); legendTimer = setTimeout(() => mtkLegend?.update(), 700); });
+    for (const ev of ['dragstart', 'wheel', 'touchstart', 'pitchstart', 'rotatestart']) map.on(ev, (e) => { if (e.originalEvent) { stopTour(); stopOrbit(); stopScenic(); } });
     const pop = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 12 });
     map.on('click', (e) => {
       stopTour();
@@ -157,9 +208,18 @@ async function boot() {
     map.on('mousemove', 'poi', (e) => {
       const p = e.features[0].properties;
       map.getCanvas().style.cursor = 'pointer';
-      pop.setLngLat(e.lngLat).setHTML(`<b>${esc(p.name || data.kinds[p.k])}</b><br>${esc(data.kinds[p.k])}`).addTo(map);
+      const lines = data.pois[p.i]?.lines;
+      pop.setLngLat(e.lngLat).setHTML(`<b>${esc(p.name || data.kinds[p.k])}</b><br>${esc(data.kinds[p.k])}${lines ? `<div class="lbs">${lines.map(lineBadge).join('')}</div>` : ''}`).addTo(map);
     });
     map.on('mouseleave', 'poi', () => { map.getCanvas().style.cursor = ''; pop.remove(); });
+    map.on('mousemove', 'transit-line', (e) => {
+      if (map.getZoom() < 9 || map.queryRenderedFeatures(e.point, { layers: ['poi'] }).length) return;
+      const p = e.features[0].properties;
+      const l = data.transit?.legend.find((x) => x.k === p.key);
+      if (!l) return;
+      pop.setLngLat(e.lngLat).setHTML(`<div class="lbs">${lineBadge(l)}</div><b>${esc(l.n)}</b><br><span class="muted">${esc(MODE_WORD[l.m] || 'Line')}</span>`).addTo(map);
+    });
+    map.on('mouseleave', 'transit-line', () => pop.remove());
     intro();
   });
 }
@@ -212,8 +272,12 @@ function rentSourceLine() {
   return `${r.publisher} ${r.name}`;
 }
 
+let hero = null;
 function buildPanel() {
   const c = data.city;
+  hero = createHero($('hero'), { country: c.country, city: cityId });
+  const s0 = sunAt(cityMinutesNow());
+  hero.update({ alt: s0.alt, az: s0.az });
   const nepal = c.country === 'Nepal';
   const areaWord = nepal ? 'wards' : 'suburbs';
   document.title = `Flat Finder · ${c.name}`;
@@ -491,7 +555,7 @@ function nearList(item, keys) {
   const rows = keys.filter((k) => item.near?.[k]).map((k) => {
     const n = item.near[k];
     return `<span class="ic"><svg viewBox="0 0 24 24">${ICON[k] || ICON.park}</svg></span>
-      <span class="lbl">${esc(data.kinds[k])}${n.name ? `<small>${esc(n.name)}</small>` : ''}</span>
+      <span class="lbl">${esc(data.kinds[k])}${n.name ? `<small>${esc(n.name)}${stationBadges(k, n.name)}</small>` : ''}</span>
       <span class="d ${n.m <= 500 ? 'close' : ''}">${metres(n.m)}<small>${walkMins(n.m)} min walk</small></span>`;
   });
   return rows.length ? `<div class="near">${rows.join('')}</div>` : '<p class="empty">No mapped places nearby.</p>';
@@ -699,17 +763,11 @@ function buildSearch() {
 
 // ---------- controls ----------
 function buildControls() {
-  const themeLabel = () => { $('btn-theme').textContent = theme === 'dark' ? 'Light' : 'Dark'; };
-  themeLabel();
-  $('btn-theme').onclick = () => {
-    theme = theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = theme;
-    store.set('ff-theme', theme);
-    themeLabel();
-    setBase(theme === 'light' ? 'light' : 'earth');
-  };
+  syncTheme();
+  $('btn-theme').onclick = () => setBase(theme === 'dark' ? 'light' : 'earth');
   $('btn-replay').onclick = () => { stopTour(); intro(); };
   $('btn-tour').onclick = tour;
+  $('btn-scenic').onclick = scenicFlight;
   $('btn-log').onclick = () => document.body.classList.toggle('nolog');
   $('log-close').onclick = () => document.body.classList.add('nolog');
   $('btn-hide').onclick = () => { document.body.classList.toggle('hidepanels'); $('btn-hide').textContent = document.body.classList.contains('hidepanels') ? 'Show panels' : 'Hide panels'; };
@@ -723,6 +781,24 @@ function buildControls() {
   const kinds = Object.keys(POI_COLORS).filter((k) => data.counts.poi_kinds[k]);
   $('poi-toggles').innerHTML = kinds.map((k) => `<label class="sw"><input type="checkbox" data-k="${k}" ${poiOn.has(k) ? 'checked' : ''}><i style="background:${POI_COLORS[k]}"></i>${esc(data.kinds[k])}</label>`).join('');
   for (const cb of $('poi-toggles').querySelectorAll('input')) cb.onchange = () => { if (cb.checked) poiOn.add(cb.dataset.k); else poiOn.delete(cb.dataset.k); if (map) setPoiKinds(map, poiOn); };
+  $('hl-transit').checked = transitOn;
+  $('hl-trains').checked = trainsOn;
+  $('hl-transit').onchange = () => { transitOn = $('hl-transit').checked; store.set('ff-transit', transitOn); if (map) setTransitVisible(map, transitOn, trainsOn); };
+  $('hl-trains').onchange = () => { trainsOn = $('hl-trains').checked; store.set('ff-trains', trainsOn); if (map) setTransitVisible(map, transitOn, trainsOn); };
+  $('mtk-styles').replaceChildren(...MTK_STYLES.map((name) => {
+    const b = document.createElement('button');
+    b.textContent = name[0].toUpperCase() + name.slice(1);
+    b.dataset.s = name;
+    b.onclick = () => { mtkStyle = name; store.set('ff-mtk', name); syncMtk(); if (baseMode === 'mtk') { syncTheme(); if (map && !styleBusy) enterMaptoolkit(); } else setBase('mtk'); };
+    return b;
+  }));
+  const en = document.createElement('button');
+  en.className = 'en';
+  en.textContent = 'English labels';
+  en.title = 'Maptoolkit labels in English instead of the local script';
+  en.onclick = () => { mtkEn = !mtkEn; store.set('ff-mtk-en', mtkEn); syncMtk(); if (baseMode === 'mtk' && map && !styleBusy) enterMaptoolkit(); };
+  $('mtk-styles').append(en);
+  syncMtk();
   $('ctl-in').onclick = () => map?.zoomIn();
   $('ctl-out').onclick = () => map?.zoomOut();
   $('ctl-home').onclick = () => { closeCard(); map?.flyTo({ ...overview, pitch: is3d ? 48 : 0, duration: 2000 }); };
@@ -734,11 +810,190 @@ function buildControls() {
   for (const b of $('layers').querySelectorAll('[data-mode]')) b.classList.toggle('on', b.dataset.mode === baseMode);
 }
 
+// panels follow the map: light glass over the Day map and Vivid, dark glass over Earth, Night and the dark map
+function syncTheme() {
+  theme = ['light', 'vivid'].includes(baseMode) || (baseMode === 'mtk' && mtkStyle !== 'dark') ? 'light' : 'dark';
+  document.documentElement.dataset.theme = theme;
+  if ($('btn-theme')) $('btn-theme').textContent = theme === 'dark' ? 'Day map' : 'Earth';
+}
+
+// Nepal's mountains stand taller and are shaded deeper; Australia's gentler land less so
+const baseOpts = () => (data.city.country === 'Nepal' ? { exaggeration: 1.5, hillshade: 0.5 } : { exaggeration: 1.15, hillshade: 0.3 });
+
+// heads-up compass (Vivid mode): the ring turns with the camera; tap to face north
+function buildHud() {
+  const hud = $('hud');
+  const sync = () => {
+    const b = map.getBearing();
+    hud.querySelector('.ring').style.transform = `rotate(${-b}deg)`;
+    $('hud-deg').textContent = `${String(Math.round((b + 360) % 360)).padStart(3, '0')}°`;
+  };
+  map.on('rotate', sync);
+  hud.onclick = () => map.easeTo({ bearing: 0, duration: 800 });
+  sync();
+}
+
 function setBase(mode) {
   baseMode = mode;
-  store.set('ff-base2', mode);
+  syncTheme();
+  store.set('ff-base3', mode);
   for (const b of $('layers').querySelectorAll('[data-mode]')) b.classList.toggle('on', b.dataset.mode === mode);
-  if (map?.getLayer('bld')) { setBaseMode(map, mode); applySun(); }
+  document.body.classList.toggle('vivid', mode === 'vivid');
+  document.body.classList.toggle('mtk', mode === 'mtk');
+  syncMtk();
+  if (!map?.getLayer('bld') || styleBusy) return; // a swap in flight picks up the latest choice when it lands
+  if (mode === 'mtk') return enterMaptoolkit();
+  if (!isOwnStyle(map)) return leaveMaptoolkit();
+  setBaseMode(map, mode, baseOpts());
+  setTransitTheme(map, transitTheme(), lineKey);
+  applySun();
+}
+
+// ---------- Maptoolkit.org base maps (free vector tiles, no key) ----------
+// Their licence asks for their logo (24 px) and the "© Maptoolkit © Openstreetmap" line always visible, so both are
+// shown whenever their map is, and nothing of this app's covers them.
+function syncMtk() {
+  for (const b of $('mtk-styles').querySelectorAll('button[data-s]')) b.classList.toggle('on', baseMode === 'mtk' && b.dataset.s === mtkStyle);
+  $('mtk-styles').querySelector('.en')?.classList.toggle('on', mtkEn);
+}
+function enterMaptoolkit() {
+  styleBusy = true;
+  dropProfile();
+  swapStyle(map, mtkStyleUrl(mtkStyle, mtkEn ? 'en' : ''), () => {
+    styleBusy = false;
+    try { map.setTerrain(map.getSource('rgb-tiles') ? { source: 'rgb-tiles', exaggeration: baseOpts().exaggeration } : null); } catch { /* terrain unsupported */ }
+    setAttribution(map, true);
+    if (!mtkLogo) {
+      // logo first so it sits lowest in its corner, then the legend, then the compass back on top
+      map.removeControl(map.__nav);
+      mtkLogo = new LogoControl();
+      map.addControl(mtkLogo, 'bottom-left');
+      mtkLegend = new LegendControl({ language: 'en' });
+      map.addControl(mtkLegend, 'bottom-left');
+      map.addControl(map.__nav, 'bottom-left');
+      // Street and Summer carry a 3D scene: buildings with their roof shapes and trees, from zoom 12
+      mtkScene = new Scene3dControl();
+      map.addControl(mtkScene);
+    }
+    afterSwap();
+  });
+}
+function leaveMaptoolkit() {
+  styleBusy = true;
+  dropProfile();
+  if (mtkLogo) {
+    for (const c of [mtkScene, mtkLegend, mtkLogo]) { try { map.removeControl(c); } catch { /* already gone */ } }
+    mtkLogo = mtkLegend = mtkScene = null;
+  }
+  setAttribution(map, false);
+  swapStyle(map, baseStyle(), () => {
+    styleBusy = false;
+    restoreBaseLabels(map);
+    if (baseMode !== 'mtk') setBaseMode(map, baseMode, baseOpts());
+    afterSwap();
+  });
+}
+// a new base style: this app's layers came across, their state did not
+function afterSwap() {
+  if ((baseMode === 'mtk') === isOwnStyle(map)) return setBase(baseMode); // the choice changed mid-swap
+  if (baseMode === 'mtk') setOverlayPalette(map, mtkStyle === 'dark' ? 'streets' : 'light');
+  setHighlights(map, highlights);
+  setPoiKinds(map, poiOn);
+  apply();
+  if (selected) {
+    if (areaById.has(selected)) map.setFeatureState({ source: 'areas', id: selected }, { sel: true });
+    else for (const s of ['shapes', 'pts']) map.setFeatureState({ source: s, id: selected }, { sel: true });
+  }
+  if (transit) { setTransitVisible(map, transitOn, trainsOn); setTransitTheme(map, transitTheme(), lineKey); }
+  if (lineKey) showProfile(lineKey);
+  addModels();
+  if (radarOn) applyRadar();
+  applySun();
+}
+const transitTheme = () => (baseMode === 'mtk' ? (mtkStyle === 'dark' ? 'mtk-dark' : 'light') : baseMode);
+
+// ---------- trains, metro, light rail and trams ----------
+const MODE_WORD = { train: 'Train line', metro: 'Metro line', light_rail: 'Light rail line', tram: 'Tram route' };
+function ink(hex) {
+  const h = (hex || '#888').replace('#', '');
+  const v = parseInt(h.length === 3 ? h.replace(/./g, '$&$&') : h, 16);
+  return 0.299 * ((v >> 16) & 255) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255) > 165 ? '#14161a' : '#ffffff';
+}
+function lineBadge(l) {
+  return `<i class="lb lb-${l.m}" style="background:${esc(l.c)};color:${ink(l.c)}" title="${esc(l.n || l.b)}">${esc(l.b)}</i>`;
+}
+function stationBadges(k, name) {
+  const ls = (k === 'train' || k === 'light_rail') && stationLines.get(`${k}|${name}`);
+  return ls ? `<span class="lbs">${ls.map(lineBadge).join('')}</span>` : '';
+}
+function buildLegend() {
+  const el = $('line-legend');
+  const ok = !!(transit && data.transit?.legend?.length);
+  $('transit-ctl').hidden = !ok;
+  el.hidden = !ok;
+  if (!ok) return;
+  const groups = [['train', 'Trains'], ['metro', 'Metro'], ['light_rail', data.city.state === 'VIC' ? 'Light rail' : 'Light rail'], ['tram', 'Trams']];
+  el.innerHTML = groups.map(([m, label]) => {
+    const ls = data.transit.legend.filter((l) => l.m === m);
+    return ls.length ? `<div class="lg"><span class="k">${label}</span><div>${ls.map((l) => `<button data-key="${esc(l.k)}" title="${esc(l.n)}">${lineBadge(l)}</button>`).join('')}</div></div>` : '';
+  }).join('') + '<p class="fine">Tap a line to follow it across the map.</p>';
+  for (const b of el.querySelectorAll('[data-key]')) {
+    b.onclick = () => {
+      lineKey = lineKey === b.dataset.key ? null : b.dataset.key;
+      highlightLine(map, lineKey);
+      for (const x of el.querySelectorAll('[data-key]')) x.classList.toggle('on', x.dataset.key === lineKey);
+      showProfile(lineKey);
+      if (!lineKey) return;
+      const l = data.transit.legend.find((x) => x.k === lineKey);
+      const bb = new maplibregl.LngLatBounds();
+      for (const f of transit.features) if (f.properties.key === lineKey && !f.properties.run) for (const c of f.geometry.coordinates) bb.extend(c);
+      if (!bb.isEmpty()) map.fitBounds(bb, { padding: mobile ? 40 : { top: 90, bottom: 60, left: 420, right: 120 }, maxZoom: 13.5, duration: 1600 });
+      toast(`${l.b} · ${l.n}`);
+    };
+  }
+}
+
+// a line's ups and downs, from 100 heights along it (Open-Meteo elevation), in Maptoolkit's elevation profile
+function dropProfile() {
+  if (elevCtl) { try { map.removeControl(elevCtl); } catch { /* gone with the style */ } elevCtl = null; }
+}
+async function showProfile(key) {
+  dropProfile();
+  const run = key && transit?.features.find((f) => f.properties.run && f.properties.key === key);
+  const l = key && data.transit?.legend.find((x) => x.k === key);
+  if (!run || !l) return;
+  const c = run.geometry.coordinates;
+  const cum = [0];
+  for (let i = 1; i < c.length; i++) cum.push(cum[i - 1] + distM(c[i - 1], c[i]));
+  const total = cum[cum.length - 1];
+  const pts = [];
+  for (let k = 0, j = 0; k < 100; k++) {
+    const d = (total * k) / 99;
+    while (j < cum.length - 2 && cum[j + 1] < d) j++;
+    const t = Math.min(1, (d - cum[j]) / (cum[j + 1] - cum[j] || 1));
+    pts.push([c[j][0] + (c[j + 1][0] - c[j][0]) * t, c[j][1] + (c[j + 1][1] - c[j][1]) * t]);
+  }
+  try {
+    const u = `https://api.open-meteo.com/v1/elevation?latitude=${pts.map((p) => p[1].toFixed(5)).join(',')}&longitude=${pts.map((p) => p[0].toFixed(5)).join(',')}`;
+    const j = await (await fetch(u)).json();
+    if (lineKey !== key || !j.elevation?.length || styleBusy) return;
+    const coords = pts.map((p, i) => [+p[0].toFixed(5), +p[1].toFixed(5), Math.round(j.elevation[i])]);
+    dropProfile();
+    elevCtl = new ElevationControl({ type: 'Feature', properties: { name: `${l.b} · ${l.n}` }, geometry: { type: 'LineString', coordinates: coords } },
+      { open: !mobile, beforeId: map.getLayer('poi') ? 'poi' : undefined });
+    map.addControl(elevCtl, 'bottom-right');
+    const hs = j.elevation.filter((v) => v != null);
+    toast(`${l.b} · ${l.n}: ${Math.round(total / 1000)} km of track, ${Math.round(Math.min(...hs))} m to ${Math.round(Math.max(...hs))} m above sea level`);
+  } catch { /* the profile is a bonus; the line itself is already shown */ }
+}
+
+// ---------- real-roof 3D landmarks (Blosm) ----------
+function addModels() {
+  if (!models.length || !map || map.getLayer('models') || styleBusy || baseMode === 'mtk') return;
+  modelLayer = createModelLayer(map, models, { country: data.city.country });
+  map.addLayer(modelLayer, map.getLayer('poi') ? 'poi' : undefined);
+  window.__models = modelLayer; // handy in the console
+  applySun();
 }
 
 function switchCity(id) {
@@ -924,7 +1179,9 @@ function applySun() {
   const sun = sunAt(m, day);
   const w = live ? wx?.now : hourAt(wx, m, day);
   const phase = setSun(map, sun, baseMode, w ? { cloud: w.cloud, fx: w.fx } : null);
+  if (map.getLayer('models')) modelLayer?.setSun(sun.az, sun.alt);
   showWeather(w, live, m, day);
+  hero?.update({ alt: sun.alt, az: sun.az, fx: w?.fx || 'clear', cloud: w?.cloud || 0 });
   const hh = String(Math.floor(m / 60)).padStart(2, '0'), mm = String(m % 60).padStart(2, '0');
   $('sun-time').textContent = `${hh}:${mm}`;
   const word = { night: 'Night', dusk: sun.alt > -2 ? 'Sunset glow' : 'Dusk', golden: 'Golden hour', day: 'Daylight' }[phase];
@@ -1202,7 +1459,7 @@ function renderExplore({ loading, error, addr, rep, w, elev: elevIn, official })
       const ok = p && p.m <= WALK_M;
       const mark = ok ? '<svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '<svg viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>';
       return `<div class="need ${ok ? 'ok' : 'no'}"><span class="chk">${mark}</span><span class="ic"><svg viewBox="0 0 24 24">${ICON[n.icon] || ICON.park}</svg></span>
-        <span class="lbl">${esc(n.label)}${p ? `<small>${esc(p.name || p.label)}</small>` : '<small>none mapped within a few km</small>'}</span>
+        <span class="lbl">${esc(n.label)}${p ? `<small>${esc(p.name || p.label)}${p.name ? stationBadges('train', p.name) || stationBadges('light_rail', p.name) : ''}</small>` : '<small>none mapped within a few km</small>'}</span>
         <span class="d">${p ? `${metres(p.m)}<small>${walkMins(p.m)} min${n.within > 1 ? ` · ${n.within} in walk` : ''}</small>` : '—'}</span></div>`;
     }).join('');
     const K = rep.kinds;
@@ -1368,6 +1625,148 @@ function showMe() {
     el.title = 'You are here';
     meMarker = new maplibregl.Marker({ element: el }).setLngLat([me.lng, me.lat]).addTo(map);
   } else meMarker.setLngLat([me.lng, me.lat]);
+}
+
+// ---------- scenic flight: landmarks, the main river, the highest peak ----------
+// [lng, lat], zoom, pitch; facts checked against public references
+const SCENIC = {
+  sydney: [
+    { c: [151.2153, -33.8568], z: 16.2, t: 'Sydney Opera House', x: 'A UNESCO World Heritage Site since 2007.' },
+    { c: [151.2108, -33.8523], z: 16, t: 'Sydney Harbour Bridge', x: 'Opened in 1932; the top of the arch is 134 m above the water.' },
+    { c: [151.2767, -33.8915], z: 15.4, t: 'Bondi Beach', x: 'About a kilometre of sand facing the Pacific.' },
+    { c: [151.2850, -33.7990], z: 15, t: 'Manly', x: 'Ocean beach on one side, the harbour ferry on the other.' },
+    { c: [151.0035, -33.8150], z: 14.8, t: 'Parramatta', x: "Sydney's second CBD, on the Parramatta River." },
+    { c: [150.6942, -33.7511], z: 13.8, t: 'Penrith and the Nepean River', x: 'The western edge of the city, below the Blue Mountains.' },
+    { c: [150.3123, -33.7320], z: 14, p: 70, t: 'The Three Sisters, Blue Mountains', x: 'Part of the Greater Blue Mountains World Heritage Area.' },
+  ],
+  melbourne: [
+    { c: [144.9671, -37.8183], z: 16, t: 'Flinders Street Station', x: "A station has stood here since 1854: Australia's first city railway station." },
+    { c: [144.9631, -37.8226], z: 15.6, t: 'The Yarra and Southbank', x: "Melbourne's river and its riverside promenade." },
+    { c: [144.9796, -37.8304], z: 15.2, t: 'Royal Botanic Gardens', x: 'Gardens on the Yarra, founded in 1846.' },
+    { c: [144.9725, -37.8676], z: 15.6, t: 'St Kilda Pier', x: 'Little penguins live at the breakwater.' },
+    { c: [144.9866, -37.9175], z: 16, t: 'Brighton bathing boxes', x: 'A row of colourful beach boxes on Dendy Street Beach.' },
+  ],
+  kathmandu: [
+    { c: [85.2903, 27.7149], z: 16, t: 'Swayambhunath', x: 'The hilltop stupa, part of the Kathmandu Valley World Heritage Site.' },
+    { c: [85.3070, 27.7046], z: 16.4, t: 'Kathmandu Durbar Square', x: 'The old royal palace square, a World Heritage Site.' },
+    { c: [85.3487, 27.7105], z: 16, t: 'Pashupatinath', x: 'Hindu temple complex on the Bagmati River, a World Heritage Site.' },
+    { c: [85.3620, 27.7215], z: 16.2, t: 'Boudhanath', x: 'One of the largest stupas in the world, a World Heritage Site.' },
+    { c: [85.3253, 27.6727], z: 16.4, t: 'Patan Durbar Square', x: 'Newar temples and palaces in Lalitpur, a World Heritage Site.' },
+    { c: [85.4280, 27.6722], z: 16.2, t: 'Bhaktapur Durbar Square', x: 'The old city of Bhaktapur, a World Heritage Site.' },
+    { c: [86.9250, 27.9881], z: 11.4, p: 74, t: 'Sagarmatha (Mount Everest)', x: "Earth's highest summit, 8,849 m, about 160 km east of Kathmandu." },
+  ],
+  pokhara: [
+    { c: [83.9440, 28.2153], z: 14.4, t: 'Phewa Lake', x: "Nepal's second-largest lake." },
+    { c: [83.9446, 28.2009], z: 15.6, t: 'World Peace Pagoda', x: 'A white stupa on the ridge above the lake.' },
+    { c: [83.9480, 28.2440], z: 14.6, t: 'Sarangkot', x: 'Sunrise viewpoint over the Annapurnas, and a paragliding launch.' },
+    { c: [83.9494, 28.4947], z: 12.2, p: 74, t: 'Machhapuchhre', x: 'The "Fishtail", 6,993 m. Sacred, and closed to climbers.' },
+    { c: [83.8203, 28.5961], z: 11.8, p: 74, t: 'Annapurna I', x: "8,091 m: the world's tenth-highest mountain." },
+  ],
+  chitwan: [
+    { c: [84.4291, 27.6964], z: 14.8, t: 'Narayangarh', x: 'The town on the banks of the Narayani.' },
+    { c: [84.4936, 27.5767], z: 14.4, t: 'Sauraha', x: 'Gateway to Chitwan National Park, a World Heritage Site: one-horned rhinos, gharials and tigers.' },
+  ],
+};
+let scenicOn = false;
+const waitP = (ms) => new Promise((r) => setTimeout(r, ms));
+function flyP(opts) {
+  return new Promise((r) => {
+    if (!scenicOn) return r();
+    map.flyTo({ ...opts, essential: true });
+    map.once('moveend', () => r());
+  });
+}
+function caption(k, t, x, i, n) {
+  $('scenic-cap').hidden = false;
+  $('sc-k').textContent = k;
+  $('sc-t').textContent = t;
+  $('sc-x').textContent = x || '';
+  $('sc-dots').innerHTML = Array.from({ length: n }, (_, j) => `<i class="${j <= i ? 'on' : ''}"></i>`).join('');
+  const cap = $('scenic-cap');
+  cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in');
+}
+function stopScenic() {
+  if (!scenicOn) return;
+  scenicOn = false;
+  stopOrbit();
+  map?.stop();
+  $('scenic-cap').hidden = true;
+  $('btn-scenic').textContent = 'Scenic flight';
+  $('btn-scenic').classList.remove('live');
+}
+// the longest named river in the loaded map, sampled downstream (OSM waterways point the way the water flows)
+function findRiver() {
+  const feats = map.querySourceFeatures('omt', { sourceLayer: 'waterway', filter: ['==', ['get', 'class'], 'river'] });
+  const byName = new Map();
+  for (const f of feats) {
+    const name = f.properties['name:en'] || f.properties.name;
+    if (!name) continue;
+    const lines = f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.type === 'MultiLineString' ? f.geometry.coordinates : [];
+    for (const l of lines) {
+      let len = 0;
+      for (let i = 1; i < l.length; i++) len += distM(l[i - 1], l[i]);
+      const e = byName.get(name) || { total: 0, best: null, bestLen: 0 };
+      e.total += len;
+      if (len > e.bestLen) { e.best = l; e.bestLen = len; }
+      byName.set(name, e);
+    }
+  }
+  let pick = null;
+  for (const [name, e] of byName) if (!pick || e.total > pick.total) pick = { name, ...e };
+  if (!pick || pick.bestLen < 1500) return null;
+  const at = (f) => pick.best[Math.min(pick.best.length - 1, Math.floor(f * (pick.best.length - 1)))];
+  return { name: pick.name, pts: [at(0.1), at(0.5), at(0.9)] };
+}
+function findPeak() {
+  const feats = map.querySourceFeatures('omt', { sourceLayer: 'mountain_peak' });
+  let best = null;
+  for (const f of feats) {
+    const ele = +f.properties.ele;
+    const name = f.properties['name:en'] || f.properties.name;
+    if (name && ele && (!best || ele > best.ele)) best = { name, ele, c: f.geometry.coordinates };
+  }
+  return best && best.ele >= 1000 ? best : null;
+}
+async function scenicFlight() {
+  if (scenicOn) { stopScenic(); return; }
+  if (!map) return;
+  stopTour();
+  closeCard();
+  scenicOn = true;
+  $('btn-scenic').textContent = 'Stop flight';
+  $('btn-scenic').classList.add('live');
+  const city = data.city.name.replace(' Valley', '').replace(/ \(.*\)$/, '');
+  const stops = (SCENIC[cityId] || []).map((s) => ({ ...s }));
+  caption('Scenic flight', city, 'Climbing out for the big picture…', 0, stops.length + 2);
+  await flyP({ center: data.city.center, zoom: overview.zoom - 1.3, pitch: 58, bearing: -25, duration: 4200, curve: 1.4 });
+  if (!scenicOn) return;
+  await waitP(1200); // let the wider tiles arrive, then read the river and peaks from them
+  const river = findRiver();
+  if (river) {
+    const b = bearingTo(river.pts[0], river.pts[1]);
+    stops.splice(Math.min(2, stops.length), 0,
+      { c: river.pts[0], z: 13.4, p: 70, b, t: `The ${river.name}`, x: 'Following it downstream, the way the water flows.', hold: 2600 },
+      { c: river.pts[1], z: 13.4, p: 70, b: bearingTo(river.pts[1], river.pts[2]), t: `The ${river.name}`, x: 'Downstream…', hold: 2600 },
+      { c: river.pts[2], z: 13.2, p: 70, b: bearingTo(river.pts[1], river.pts[2]), t: `The ${river.name}`, x: '…to the edge of the map.', hold: 3200 });
+  }
+  if (!SCENIC[cityId]?.some((s) => s.p >= 72)) {
+    const peak = findPeak();
+    if (peak) stops.push({ c: peak.c, z: 12.6, p: 74, t: `▲ ${peak.name}`, x: `${Math.round(peak.ele).toLocaleString()} m: the highest named summit in view.` });
+  }
+  for (let i = 0; i < stops.length && scenicOn; i++) {
+    const st = stops[i];
+    caption(`Scenic flight · ${i + 1} of ${stops.length}`, st.t, st.x, i + 1, stops.length + 1);
+    await flyP({ center: st.c, zoom: st.z || 15.4, pitch: st.p || 62, bearing: st.b ?? (map.getBearing() + 50), duration: st.d || 5600, curve: 1.5 });
+    if (!scenicOn) return;
+    startOrbit(st.b != null ? 0.002 : 0.007);
+    await waitP(st.hold || 5200);
+    stopOrbit();
+  }
+  if (!scenicOn) return;
+  caption('Scenic flight', city, 'Back to the whole city.', stops.length + 1, stops.length + 1);
+  await flyP({ ...overview, duration: 4500 });
+  await waitP(1800);
+  stopScenic();
 }
 
 // ---------- tour ----------

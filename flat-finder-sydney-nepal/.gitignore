@@ -4,3 +4,8 @@ pipeline/cache/
 pipeline/__pycache__/
 .DS_Store
 pipeline/raw/osm/
+pipeline/fetch*.log
+
+# pipeline logs and large intermediates (rebuilt by transit.py)
+pipeline/*.log
+pipeline/out/*_transit.json
