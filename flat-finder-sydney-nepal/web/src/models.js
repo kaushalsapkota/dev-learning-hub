@@ -98,8 +98,10 @@ export function createModelLayer(map, list, { country = 'Australia' } = {}) {
         st.T = T;
         st.camera = new T.Camera();
         st.scene = new T.Scene();
-        st.hemi = new T.HemisphereLight('#fff7ea', '#6b5a4a', 1.25);
-        st.sun = new T.DirectionalLight('#fff1d6', 2.1);
+        // three.js lights are physical (a lambert surface returns intensity / π), so daylight needs intensities near π;
+        // a pale ground colour keeps the shaded walls stone-coloured rather than brown
+        st.hemi = new T.HemisphereLight('#ffffff', '#d6cdbf', 2.2);
+        st.sun = new T.DirectionalLight('#fff6ea', 1.8);
         st.scene.add(st.hemi, st.sun);
         st.renderer = new T.WebGLRenderer({ canvas: m.getCanvas(), context: gl, antialias: true });
         st.renderer.autoClear = false;
@@ -140,9 +142,10 @@ export function createModelLayer(map, list, { country = 'Australia' } = {}) {
       const a = (az * Math.PI) / 180, h = (Math.max(alt, 3) * Math.PI) / 180;
       st.sun.position.set(Math.sin(a) * Math.cos(h), Math.sin(h), -Math.cos(a) * Math.cos(h)).multiplyScalar(1000);
       const day = Math.max(0, Math.min(1, (alt + 4) / 14));
-      st.sun.intensity = 0.4 + 1.9 * day;
-      st.sun.color.set(alt < 12 && alt > -4 ? '#ffd7a8' : day ? '#fff4e2' : '#9fb4ff');
-      st.hemi.intensity = 0.55 + 1.15 * day;
+      st.sun.intensity = 0.5 + 1.7 * day;
+      st.sun.color.set(alt < 12 && alt > -4 ? '#ffd7a8' : day ? '#fff6ea' : '#9fb4ff');
+      st.hemi.intensity = 0.8 + 1.2 * day;
+      st.hemi.groundColor.set(day > 0.5 ? '#d6cdbf' : '#4a4252');
       for (const m of st.mats) m.emissiveIntensity = m.userData.wall ? 0.28 * (1 - day) : 0;
       map.triggerRepaint();
     },

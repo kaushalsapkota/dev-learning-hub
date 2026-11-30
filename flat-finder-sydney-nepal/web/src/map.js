@@ -61,6 +61,10 @@ export function createMap(container, { center, zoom, mobile }) {
   });
   map.__nav = new maplibregl.NavigationControl({ showZoom: false, visualizePitch: true });
   map.addControl(map.__nav, 'bottom-left');
+  // the compass shows only once the map is turned: one tap brings north back up
+  const turned = () => map.getContainer().classList.toggle('turned', Math.abs(map.getBearing()) > 0.5);
+  map.on('rotate', turned);
+  turned();
   setAttribution(map, false);
   return map;
 }
@@ -110,6 +114,9 @@ export function baseStyle() {
         filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary']]],
         paint: { 'line-color': '#ffcf8a', 'line-opacity': 0.22, 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 0.5, 16, 2.5], 'line-blur': 1 } },
       ...EARTH_LAYERS,
+      // seen from space, the drawn maps show the real Earth (satellite imagery), giving way to the map as you come down
+      { id: 'space-earth', type: 'raster', source: 'sat', maxzoom: 6.5, layout: { visibility: 'none' },
+        paint: { 'raster-opacity': ['interpolate', ['linear'], ['zoom'], 3.4, 1, 5.8, 0], 'raster-saturation': 0.15, 'raster-contrast': 0.08, 'raster-fade-duration': 300 } },
       { id: 'city', type: 'fill-extrusion', source: 'omt', 'source-layer': 'building', minzoom: 13.5,
         // flattened (feature-state "hide") where a real-roof landmark model stands instead
         paint: { 'fill-extrusion-color': '#16161a', 'fill-extrusion-height': ['case', ['boolean', ['feature-state', 'hide'], false], 0, ['coalesce', ['get', 'render_height'], 8]],
@@ -189,10 +196,10 @@ const WORLD_LABELS = [
   { id: 'w-park', type: 'symbol', source: 'omt', 'source-layer': 'park', minzoom: 12.5, filter: ['has', 'name'],
     layout: { 'text-field': ['coalesce', ['get', 'name:en'], ['get', 'name']], 'text-font': ['Noto Sans Italic'], 'text-size': 11.5, 'text-max-width': 8 },
     paint: { 'text-color': '#b9f2c2', 'text-halo-color': 'rgba(0,30,0,.75)', 'text-halo-width': 1.3 } },
-  { id: 'w-poi-dot', type: 'circle', source: 'omt', 'source-layer': 'poi', minzoom: 15.3,
-    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 15.3, 2.5, 18, 5], 'circle-color': POI_CLASS_COLOR, 'circle-stroke-color': 'rgba(0,0,0,.6)', 'circle-stroke-width': 1 } },
-  { id: 'w-poi', type: 'symbol', source: 'omt', 'source-layer': 'poi', minzoom: 15.3, filter: ['has', 'name'],
-    layout: { 'text-field': ['coalesce', ['get', 'name:en'], ['get', 'name']], 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 15.3, 10, 18, 12.5],
+  { id: 'w-poi-dot', type: 'circle', source: 'omt', 'source-layer': 'poi', minzoom: 16.6,
+    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 16.6, 2, 18, 4], 'circle-color': POI_CLASS_COLOR, 'circle-stroke-color': 'rgba(0,0,0,.6)', 'circle-stroke-width': 1 } },
+  { id: 'w-poi', type: 'symbol', source: 'omt', 'source-layer': 'poi', minzoom: 16.2, filter: ['has', 'name'],
+    layout: { 'text-field': ['coalesce', ['get', 'name:en'], ['get', 'name']], 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 16.2, 10, 18, 12.5], 'text-padding': 6,
       'text-anchor': 'top', 'text-offset': [0, 0.6], 'text-max-width': 9, 'text-optional': true, 'symbol-sort-key': ['coalesce', ['get', 'rank'], 99] },
     paint: { 'text-color': POI_CLASS_COLOR, 'text-halo-color': 'rgba(0,0,0,.85)', 'text-halo-width': 1.3 } },
   { id: 'w-housenumber', type: 'symbol', source: 'omt', 'source-layer': 'housenumber', minzoom: 17.3,
@@ -265,12 +272,15 @@ export function addLayers(map, { areas, shapes, pts, pois }) {
   map.addLayer({ id: 'area-fill', type: 'fill', source: 'areas',
     paint: { 'fill-color': ['case', ['boolean', ['feature-state', 'sel'], false], c.sel,
       ['match', ['feature-state', 'st'], 2, ['interpolate', ['linear'], ['coalesce', ['feature-state', 'p'], 0.5], 0, '#ffe7c2', 0.5, '#ffc27a', 1, '#ff8a5c'], 1, c.unknown, c.no]],
-    'fill-opacity': ['case', ['boolean', ['feature-state', 'sel'], false], 0.05, ['match', ['feature-state', 'st'], 2, 0.1, 1, 0.06, 0]] } });
+    'fill-opacity': ['interpolate', ['linear'], ['zoom'],
+      9, ['case', ['boolean', ['feature-state', 'sel'], false], 0.05, ['match', ['feature-state', 'st'], 2, 0.045, 1, 0.03, 0]],
+      12.5, ['case', ['boolean', ['feature-state', 'sel'], false], 0.05, ['match', ['feature-state', 'st'], 2, 0.1, 1, 0.06, 0]]] } });
   map.addLayer({ id: 'area-line', type: 'line', source: 'areas',
     paint: { 'line-color': ['case', ['boolean', ['feature-state', 'sel'], false], c.sel, ['match', ['feature-state', 'st'], 2, c.area, 1, c.unknown, c.areaNo]],
       'line-width': ['interpolate', ['linear'], ['zoom'], 9, ['case', ['boolean', ['feature-state', 'sel'], false], 2.4, 0.5], 15, ['case', ['boolean', ['feature-state', 'sel'], false], 3, 1.6]],
       'line-blur': ['case', ['boolean', ['feature-state', 'sel'], false], 0, 1],
-      'line-opacity': ['match', ['feature-state', 'st'], 2, 0.75, 1, 0.5, 0.22] } });
+      'line-opacity': ['interpolate', ['linear'], ['zoom'], 9, ['case', ['boolean', ['feature-state', 'sel'], false], 1, ['match', ['feature-state', 'st'], 2, 0.3, 1, 0.22, 0.12]],
+        12.5, ['case', ['boolean', ['feature-state', 'sel'], false], 1, ['match', ['feature-state', 'st'], 2, 0.75, 1, 0.5, 0.22]]] } });
   map.addLayer({ id: 'site-fill', type: 'fill', source: 'shapes', filter: ['==', ['get', 'role'], 'site'],
     paint: { 'fill-color': byState(c), 'fill-opacity': ['match', ['feature-state', 'st'], 2, 0.22, 1, 0.14, 0.05] } });
   map.addLayer({ id: 'glow', type: 'circle', source: 'pts', maxzoom: 15.5,
@@ -280,8 +290,9 @@ export function addLayers(map, { areas, shapes, pts, pois }) {
   map.addLayer({ id: 'bld', type: 'fill-extrusion', source: 'shapes', minzoom: 11.5, filter: ['==', ['get', 'role'], 'bld'],
     paint: { 'fill-extrusion-color': byState(c), 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': 0.95, 'fill-extrusion-vertical-gradient': true } });
   map.addLayer({ id: 'poi', type: 'circle', source: 'pois', filter: ['in', ['get', 'k'], ['literal', []]],
-    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 2.5, 15, 6], 'circle-color': ['match', ['get', 'k'], ...Object.entries(POI_COLORS).flat(), '#ccc'],
-      'circle-stroke-color': '#000', 'circle-stroke-width': 1, 'circle-opacity': 0.95 } });
+    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 1.6, 12, 3.4, 15, 6], 'circle-color': ['match', ['get', 'k'], ...Object.entries(POI_COLORS).flat(), '#ccc'],
+      'circle-stroke-color': 'rgba(0,0,0,.55)', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9, 0.4, 13, 1],
+      'circle-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.55, 12, 0.95] } });
   for (const l of NAMES) map.addLayer(l);
   map.addLayer({ id: 'poi-labels', type: 'symbol', source: 'pois', minzoom: 12.8, filter: ['in', ['get', 'k'], ['literal', []]],
     layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 10.5, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-optional': true },
@@ -306,6 +317,7 @@ export function setBaseMode(map, mode, { exaggeration = 1.15, hillshade = 0.35 }
   for (const l of STREETS) map.setLayoutProperty(l.id, 'visibility', streets ? 'visible' : 'none');
   map.setLayoutProperty('sat', 'visibility', mode === 'night' ? 'visible' : 'none');
   map.setLayoutProperty('earth', 'visibility', earth ? 'visible' : 'none');
+  map.setLayoutProperty('space-earth', 'visibility', ['light', 'vivid', 'streets'].includes(mode) ? 'visible' : 'none');
   for (const id of ['nsw-img', 'vic-img']) map.setLayoutProperty(id, 'visibility', earth ? 'visible' : 'none');
   map.setLayoutProperty('hillshade', 'visibility', mode === 'night' ? 'none' : 'visible');
   // hill shading sits above the land colours of the street looks but below their roads
@@ -393,7 +405,7 @@ export function startPulse(map) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return;
   setInterval(() => {
-    if (!map.getLayer('glow')) return;
+    if (!map.getLayer('glow') || map.isMoving()) return;
     const k = 1 + 0.32 * Math.sin(performance.now() / 430);
     map.setPaintProperty('glow', 'circle-radius', ['interpolate', ['linear'], ['zoom'], 9, 1.5 * k, 12, 5 * k, 15, 20 * k]);
   }, 80);
@@ -446,7 +458,10 @@ export function setSun(map, sun, mode, wx = null) {
   }
   // sun up: light comes from the sun's real direction; after sunset: soft light from above (sky glow, street light)
   const polar = sun.alt > 4 ? Math.max(12, Math.min(84, 90 - sun.alt)) : 28;
-  try { map.setLight({ anchor: 'map', position: [1.4, sun.az, polar], color: '#' + ph.light, intensity: ph.li }); } catch { /* older GL */ }
+  try {
+    if (mode === 'light') map.setLight({ anchor: 'map', position: [1.3, sun.alt > 15 ? sun.az : 300, 38], color: '#fffaf2', intensity: 0.42 });
+    else map.setLight({ anchor: 'map', position: [1.4, sun.az, polar], color: '#' + ph.light, intensity: ph.li });
+  } catch { /* older GL */ }
   if (!map.getLayer('bg')) return ph.t; // a Maptoolkit style: its own cartography stays as designed
   if (mode === 'vivid' && map.getLayer('st-road')) {
     const dark = ph.t === 'night' || ph.t === 'dusk';
@@ -502,7 +517,7 @@ export function addRayLayers(map) {
   const seq = [[0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1], [2.5, 4, 0.5], [3, 4, 0], [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5], [0, 2, 3, 2], [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5]];
   let i = 0;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setInterval(() => { if (map.getLayer('rays')) map.setPaintProperty('rays', 'line-dasharray', seq[(i = (i + 1) % seq.length)]); }, 70);
+    setInterval(() => { if (map.getLayer('rays') && !map.isMoving()) map.setPaintProperty('rays', 'line-dasharray', seq[(i = (i + 1) % seq.length)]); }, 70);
   }
 }
 
@@ -563,6 +578,7 @@ export function startFlow(map) {
   let i = 0;
   let j = 0;
   setInterval(() => {
+    if (map.isMoving()) return;
     if (map.getLayer('transit-flow') && map.getLayoutProperty('transit-flow', 'visibility') !== 'none' && map.getZoom() >= 10) {
       map.setPaintProperty('transit-flow', 'line-dasharray', tseq[(j = (j + 1) % tseq.length)]);
     }
@@ -664,7 +680,7 @@ export function startTrains(map, lines) {
     if (now - last < 45) return;
     last = now;
     const src = map.getSource('trains');
-    if (!src || !map.getLayer('train-dot') || map.getLayoutProperty('train-dot', 'visibility') === 'none' || map.getZoom() < 9.5) return;
+    if (!src || map.isMoving() || !map.getLayer('train-dot') || map.getLayoutProperty('train-dot', 'visibility') === 'none' || map.getZoom() < 9.5) return;
     const s = (now - t0) / 1000;
     const features = [];
     for (const r of runs) {

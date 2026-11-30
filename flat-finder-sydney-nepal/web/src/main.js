@@ -11,6 +11,7 @@ import '@maptoolkit/maplibre-scene3d-control/style.css';
 import { BASE_MODES, MTK_LANGS, MTK_STYLES, POI_COLORS, addLayers, addRayLayers, addTransit, baseStyle, createMap, highlightLine, isOwnStyle, mtkStyleUrl, restoreBaseLabels, setAttribution, setBaseMode,
   setHighlights, setOverlayPalette, setPoiKinds, setRadar, setRays, setSun, setTransitTheme, setTransitVisible, setWalkCircle, startFlow, startPulse, startTrains, swapStyle } from './map.js';
 import { createModelLayer } from './models.js';
+import { startSpace } from './space.js';
 import { NEEDS, WALK_M, fetchAround, reverse, summarise } from './explore.js';
 import { fetchElevation, fetchWeather, hourAt, windFrom } from './weather.js';
 import { localTimeToday, sunPosition } from './sun.js';
@@ -75,6 +76,7 @@ let elevCtl = null;            // elevation profile of a picked line
 let styleBusy = false;         // a base-map style swap is in flight
 let transit = null;            // the city's train / metro / light-rail / tram lines (GeoJSON)
 let lineKey = null;            // one line picked in the legend
+let inSpace = false; // zoomed out to the globe: the panels turn to dark glass against the stars
 let transitOn = store.get('ff-transit', true);
 let trainsOn = store.get('ff-trains', true);
 const stationLines = new Map(); // "train|Penrith" -> [{ b, c, m }]
@@ -134,11 +136,16 @@ async function boot() {
   buildOnboarding();
   buildMobile();
   feed = createFeed($('feed'), $('log-mode'), { events: data.events || [], name: (sid) => areaById.get(sid)?.name || homeById.get(sid)?.name || '' });
-  if (mobile) document.body.classList.add('nolog');
+  // the research log stays tucked away until asked for: a calmer first screen
+  if (mobile || !store.get('ff-log', false)) document.body.classList.add('nolog');
 
   try {
     map = createMap('map', { center: data.city.center, zoom: data.city.zoom, mobile });
     window.__map = map; // handy in the console
+    startSpace(map, $('space'));
+    const spaceTheme = () => { const s = map.getZoom() < 4.4; if (s !== inSpace) { inSpace = s; syncTheme(); } };
+    map.on('zoom', spaceTheme);
+    spaceTheme();
   } catch {
     $('note').textContent = 'Your browser could not start WebGL, so the map is off. Filters and results still work.';
     apply();
@@ -287,9 +294,12 @@ function rentSourceLine() {
 let hero = null;
 function buildPanel() {
   const c = data.city;
-  hero = createHero($('hero'), { country: c.country, city: cityId });
-  const s0 = sunAt(cityMinutesNow());
-  hero.update({ alt: s0.alt, az: s0.az });
+  // the picture header only runs where it is shown (a calmer map page keeps it hidden)
+  if (getComputedStyle($('hero')).display !== 'none') {
+    hero = createHero($('hero'), { country: c.country, city: cityId });
+    const s0 = sunAt(cityMinutesNow());
+    hero.update({ alt: s0.alt, az: s0.az });
+  }
   const nepal = c.country === 'Nepal';
   const areaWord = nepal ? 'wards' : 'suburbs';
   document.title = `Flat Finder · ${c.name}`;
@@ -776,13 +786,24 @@ function buildSearch() {
 // ---------- controls ----------
 function buildControls() {
   syncTheme();
-  $('btn-theme').onclick = () => setBase(theme === 'dark' ? 'light' : 'earth');
+  // the Map menu: styles, languages, light and places in one place, closed until asked for
+  const lookOpen = (open) => { $('look-pop').hidden = !open; $('look-btn').setAttribute('aria-expanded', String(open)); $('look').classList.toggle('open', open); };
+  $('look-btn').onclick = (e) => { e.stopPropagation(); lookOpen($('look-pop').hidden); };
+  addEventListener('click', (e) => { if (!e.target.closest('#look') && !e.target.closest('.wx-panel')) lookOpen(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') lookOpen(false); });
+  for (const id of ['sd-own', 'pb-in']) $(id).addEventListener('click', (e) => { if (e.target.closest('button')) setTimeout(() => lookOpen(false), 150); });
+  $('wx-btn').addEventListener('click', () => lookOpen(false));
+  // the More menu: guide, intro, research log, hide panels
+  const closeMore = () => { $('more-menu').hidden = true; $('btn-more').setAttribute('aria-expanded', 'false'); };
+  $('btn-more').onclick = (e) => { e.stopPropagation(); const open = $('more-menu').hidden; $('more-menu').hidden = !open; $('btn-more').setAttribute('aria-expanded', String(open)); };
+  addEventListener('click', (e) => { if (!e.target.closest('#more')) closeMore(); });
+  for (const b of $('more-menu').querySelectorAll('button')) b.addEventListener('click', () => setTimeout(closeMore, 0));
   $('btn-replay').onclick = () => { stopTour(); intro(); };
   $('btn-tour').onclick = tour;
   $('btn-scenic').onclick = scenicFlight;
   $('btn-weekly').href = `weekly.html#${cityId}`;
-  $('btn-log').onclick = () => document.body.classList.toggle('nolog');
-  $('log-close').onclick = () => document.body.classList.add('nolog');
+  $('btn-log').onclick = () => { document.body.classList.toggle('nolog'); store.set('ff-log', !document.body.classList.contains('nolog')); };
+  $('log-close').onclick = () => { document.body.classList.add('nolog'); store.set('ff-log', false); };
   $('btn-hide').onclick = () => { document.body.classList.toggle('hidepanels'); $('btn-hide').textContent = document.body.classList.contains('hidepanels') ? 'Show panels' : 'Hide panels'; };
   $('layers-btn').onclick = () => $('layers').classList.toggle('open');
   for (const b of $('layers').querySelectorAll('[data-mode]')) b.onclick = () => setBase(b.dataset.mode);
@@ -817,8 +838,10 @@ function buildControls() {
   $('ctl-in').onclick = () => map?.zoomIn();
   $('ctl-out').onclick = () => map?.zoomOut();
   $('ctl-home').onclick = () => { closeCard(); map?.flyTo({ ...overview, pitch: is3d ? 48 : 0, duration: 2000 }); };
-  $('ctl-tilt').textContent = is3d ? '2D' : '3D';
-  $('ctl-tilt').onclick = () => { is3d = !is3d; $('ctl-tilt').textContent = is3d ? '2D' : '3D'; map?.easeTo({ pitch: is3d ? 50 : 0, bearing: 0, duration: 800 }); };
+  // one button that shows the state: lit when the map is tilted into 3D
+  const tilt = () => { $('ctl-tilt').textContent = '3D'; $('ctl-tilt').classList.toggle('on', is3d); $('ctl-tilt').title = is3d ? 'Back to a flat map' : 'Tilt into 3D'; };
+  tilt();
+  $('ctl-tilt').onclick = () => { is3d = !is3d; tilt(); map?.easeTo({ pitch: is3d ? 58 : 0, bearing: is3d ? map.getBearing() : 0, duration: 900 }); };
   $('ctl-locate').onclick = locateMe;
   $('loc-close').onclick = () => { $('loc-help').hidden = true; };
   $('loc-retry').onclick = () => { $('loc-help').hidden = true; locateMe(); };
@@ -827,7 +850,7 @@ function buildControls() {
 
 // panels follow the map: light glass over the Day map and Vivid, dark glass over Earth, Night and the dark map
 function syncTheme() {
-  theme = ['light', 'vivid'].includes(baseMode) || (baseMode === 'mtk' && mtkStyle !== 'dark') ? 'light' : 'dark';
+  theme = !inSpace && (['light', 'vivid'].includes(baseMode) || (baseMode === 'mtk' && mtkStyle !== 'dark')) ? 'light' : 'dark';
   document.documentElement.dataset.theme = theme;
   if ($('btn-theme')) $('btn-theme').textContent = theme === 'dark' ? 'Day map' : 'Earth';
 }
@@ -873,6 +896,9 @@ function syncMtk() {
   for (const b of document.querySelectorAll('#sd-own button')) b.classList.toggle('on', b.dataset.mode === baseMode);
   if ($('sd-lang')) $('sd-lang').value = mtkLang;
   $('sd-custom').hidden = baseMode !== 'mtk';
+  const own = OWN_LOOKS.find(([m]) => m === baseMode);
+  $('look-name').textContent = baseMode === 'mtk' ? `${mtkStyle[0].toUpperCase() + mtkStyle.slice(1)} · Maptoolkit` : own ? own[1] : 'Dark map';
+  $('look-sw').className = `look-sw sw-${baseMode === 'mtk' ? 'mtk-' + mtkStyle : baseMode}`;
   const lang = $('mtk-styles').querySelector('.mtk-lang');
   if (lang) lang.value = mtkLang;
 }
@@ -1294,7 +1320,9 @@ function applySun() {
   const sun = sunAt(m, day);
   const w = live ? wx?.now : hourAt(wx, m, day);
   const phase = setSun(map, sun, baseMode, w ? { cloud: w.cloud, fx: w.fx } : null);
-  if (map.getLayer('models')) modelLayer?.setSun(sun.az, sun.alt);
+  // the Day map and Maptoolkit maps are daytime looks: their 3D landmarks stay in daylight at any hour
+  const daylook = baseMode === 'light' || baseMode === 'mtk';
+  if (map.getLayer('models')) modelLayer?.setSun(daylook && sun.alt < 20 ? 300 : sun.az, daylook ? Math.max(sun.alt, 42) : sun.alt);
   showWeather(w, live, m, day);
   hero?.update({ alt: sun.alt, az: sun.az, fx: w?.fx || 'clear', cloud: w?.cloud || 0 });
   const hh = String(Math.floor(m / 60)).padStart(2, '0'), mm = String(m % 60).padStart(2, '0');
@@ -1303,6 +1331,7 @@ function applySun() {
   $('sun-label').textContent = `${live ? 'Live · ' : day ? 'Tomorrow · ' : ''}${word} in ${data.city.name.replace(' Valley', '')}` +
     (sun.alt > 0 ? ` · sun ${Math.round(sun.alt)}° high in the ${COMPASS[Math.round(sun.az / 45) % 8]}` : '');
   $('sun-range').value = m;
+  $('look-sub').textContent = `${hh}:${mm} · ${live ? 'live · ' : ''}${word}`;
   $('sunbar').dataset.phase = phase;
   for (const b of $('sunbar').querySelectorAll('[data-m]')) b.classList.remove('on');
 }
@@ -1360,6 +1389,7 @@ function showWeather(w, live, m, day) {
   if (!w) return;
   $('wx-icon').textContent = w.icon;
   $('wx-temp').textContent = `${Math.round(w.temp)}°`;
+  $('look-wx').textContent = `${w.icon} ${Math.round(w.temp)}°`;
   $('wx-btn').title = `${live ? 'Now' : `Forecast ${day ? 'tomorrow ' : ''}${String(Math.floor(m / 60)).padStart(2, '0')}:00`}: ${w.label}, ${Math.round(w.temp)}°C` +
     (w.pop != null ? `, ${w.pop}% chance of rain` : '') + '. Tap for the next 24 hours and rain radar.';
   setEffects(w);
