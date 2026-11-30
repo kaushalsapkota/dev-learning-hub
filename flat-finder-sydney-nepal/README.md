@@ -4,7 +4,7 @@
 
 ![Greater Sydney on the Day map, every train line in its colour](docs/greater-sydney-lines.png)
 
-A living 3D map of the whole world (true-colour imagery, real terrain, every road and street with its name, 3D buildings everywhere), with Flat Finder data on top for every suburb of **Greater Sydney** (Penrith, Liverpool, Campbelltown, Hurstville and the rest: 742 suburbs) and **Melbourne**, and every ward of the **Kathmandu Valley, Pokhara, Chitwan, Gaindakot and Biratnagar**. Pick bedrooms, home type, a rent or buy budget, and how far you are willing to walk to a station, bus stop, park, beach, supermarket, school, hospital or gym, and watch the places that fit light up.
+A living 3D map of the whole world (true-colour imagery, real terrain, every road and street with its name, 3D buildings everywhere), with Flat Finder data on top for every suburb of **Greater Sydney** (Penrith, Liverpool, Campbelltown, Hurstville, the Blue Mountains, the Hawkesbury, the Central Coast: 1,060 suburbs), **Brisbane, Perth, Adelaide, Canberra, Newcastle, Wollongong** and **Melbourne**, and every ward of the **Kathmandu Valley, Pokhara, Chitwan, Gaindakot and Biratnagar**. Pick bedrooms, home type, a rent or buy budget, and how far you are willing to walk to a station, bus stop, park, beach, supermarket, school, hospital or gym, and watch the places that fit light up.
 
 What is in it, at a glance:
 
@@ -109,7 +109,7 @@ It works in Chrome, Safari, Firefox, Edge and Samsung Internet on computers, iPh
 
 | City | Areas | Prices | Buildings and amenities |
 |---|---|---|---|
-| **Sydney**, Australia (Greater Sydney: the city, the west to Penrith and the Blue Mountains' foot, the south-west to Liverpool, Campbelltown and Camden, the south to the Sutherland Shire, the north to Hornsby and the Northern Beaches) | 742 suburbs (OSM), **official postcodes** from NSW Spatial Services' suburb boundaries | **official** NSW Government rents and sale prices by postcode (731 suburbs) | OpenStreetMap; every train, metro and light-rail line |
+| **Sydney**, Australia (all of ABS Greater Sydney: the city, the west to Penrith and the Blue Mountains, the Hawkesbury, the south-west to Liverpool, Campbelltown, Camden and Wollondilly, the Sutherland Shire, the Central Coast, the north to Hornsby and the Northern Beaches) | 1,060 suburbs (OSM), **official postcodes** for 1,042 from NSW Spatial Services' suburb boundaries | **official** NSW Government rents and sale prices by postcode | OpenStreetMap; every train, metro and light-rail line |
 | **Melbourne**, Australia | 297 suburbs (OSM, with postcodes) | **official** Homes Victoria Rental Report by suburb: being added (see below) | OpenStreetMap; every train line and tram route |
 | **Brisbane**, **Perth**, **Adelaide**, **Canberra**, Australia | every suburb (OSM) | official state figures being added (Queensland RTA, WA, SA and ACT sources linked in each city's Weekly) | OpenStreetMap; train, light-rail and tram lines |
 | **Newcastle**, **Wollongong**, Australia | every suburb (OSM), official NSW postcodes | **official** NSW Government rents by postcode | OpenStreetMap; light rail and the intercity lines |

@@ -62,11 +62,35 @@ function melbourneSkyline() {
     <rect x="240" y="52" width="10" height="38"/></g>`;
 }
 
+// the other Australian cities: their towers on the water, each with one landmark it is known by
+function towers(x0, hs) {
+  return hs.map((h, i) => `<rect x="${x0 + i * 12}" y="${90 - h}" width="${9 + (i % 3)}" height="${h}"/>`).join('');
+}
+function citySkyline(city) {
+  if (city === 'melbourne') return melbourneSkyline();
+  if (city === 'brisbane') { // CBD towers and the Story Bridge's cantilever truss
+    return `<g fill="var(--hx-front)">${towers(124, [40, 58, 72, 50, 64, 44, 36])}</g>
+      <g fill="none" stroke="var(--hx-front)" stroke-width="2"><path d="M214 90 L232 66 L252 84 L272 84 L292 66 L310 90"/><path d="M232 66 L232 90 M292 66 L292 90 M214 84 L310 84"/></g>`;
+  }
+  if (city === 'canberra') { // Parliament House under its four-legged flagmast, low among the hills
+    return `<g fill="var(--hx-front)"><path d="M150 90 Q 230 70 320 90 Z" opacity=".55"/><rect x="190" y="80" width="90" height="10"/></g>
+      <g fill="none" stroke="var(--hx-front)" stroke-width="1.6"><path d="M222 80 L235 36 L248 80 M228 80 L235 36 L242 80"/></g>
+      <path d="M235 36 l0 -8 l9 3 l-9 3" fill="var(--hx-sails)"/>`;
+  }
+  if (city === 'newcastle' || city === 'wollongong') { // the lighthouse on the headland
+    return `<g fill="var(--hx-front)"><path d="M90 90 Q 120 70 170 74 L 190 90 Z"/>${towers(220, city === 'newcastle' ? [30, 42, 26, 36] : [26, 34, 22])}
+      <path d="M128 74 L132 50 L138 50 L142 74 Z"/><rect x="129" y="44" width="12" height="6"/></g>
+      <circle cx="135" cy="46" r="3" fill="var(--hx-sun)"/>`;
+  }
+  if (city === 'perth' || city === 'adelaide') return `<g fill="var(--hx-front)">${towers(170, city === 'perth' ? [44, 70, 56, 82, 48, 38] : [34, 46, 52, 40, 30])}</g>`;
+  return sydneySkyline();
+}
+
 function australiaSVG(city) {
   return `
   <g class="clouds">${cloud(60, 26, 0.9)}${cloud(250, 18, 0.7)}</g>
   <g class="gulls"><path d="M80 34 q4 -4 8 0 q4 -4 8 0" /><path d="M104 26 q3 -3 6 0 q3 -3 6 0" /></g>
-  ${city === 'melbourne' ? melbourneSkyline() : sydneySkyline()}
+  ${citySkyline(city)}
   <g class="boat"><path d="M0 96 l18 0 l-3 4 l-12 0 z" fill="var(--hx-front)"/><path d="M9 95 l0 -16 l8 14 z" fill="var(--hx-sails)"/></g>
   <g class="waves">${waves()}</g>`;
 }
