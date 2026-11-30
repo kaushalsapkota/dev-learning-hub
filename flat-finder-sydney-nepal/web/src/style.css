@@ -538,5 +538,10 @@ body.mtk .note { left: calc(var(--panel-w) + var(--gap) * 2 + 150px); bottom: ca
 }
 
 /* the layer menu grew (Maptoolkit styles, lines legend): it scrolls rather than leave the screen */
-.layer-menu { max-height: calc(100vh - var(--gap) * 2 - 130px); overflow-y: auto; overscroll-behavior: contain; }
-@media (max-width: 760px) { .layer-menu { max-height: 52vh; } }
+.layer-menu { max-height: calc(100vh - 340px); overflow-y: auto; overscroll-behavior: contain; }
+.controls:has(.layers.open) { z-index: 8; } /* open, it sits above the time bar */
+@media (max-width: 760px) {
+  /* on phones the control column already reaches the top: the menu opens below the time bar instead */
+  .layer-menu { position: fixed; top: 104px; right: 56px; bottom: auto; max-height: calc(38vh - 112px); }
+  body.collapsed .layer-menu { max-height: calc(100vh - 190px); }
+}
