@@ -53,6 +53,8 @@ export function createMap(container, { center, zoom, mobile }) {
     pitch: mobile ? 40 : 0,
     maxPitch: 85,
     canvasContextAttributes: { antialias: !mobile },
+    // 3x phone screens draw at 2x: a third fewer pixels to fill each frame, and no visible difference
+    pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
     // like Google Earth: drag to pan, right-drag or two fingers to tilt and turn
     dragRotate: true,
     pitchWithRotate: true,

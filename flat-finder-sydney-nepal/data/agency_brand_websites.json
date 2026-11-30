@@ -1,0 +1,11 @@
+{
+ "source": "Wikidata, official website (P856) of each agency brand (brand:wikidata in OpenStreetMap), queried 2026-11-30",
+ "web": {
+  "Q965845": "https://www.remax.com/", "Q1023013": "https://www.cbre.com", "Q1054480": "https://www.century21global.com/",
+  "Q3197998": "https://www.knightfrank.com/", "Q5655056": "https://harcourts.net/", "Q6456509": "https://www.ljhooker.com.au",
+  "Q81077729": "https://www.raywhite.com/", "Q104721339": "https://www.belleproperty.com", "Q105290093": "https://www.stonerealestate.com.au/",
+  "Q105290274": "https://www.dijones.com.au/", "Q105290661": "https://www.mcgrath.com.au/", "Q106236053": "https://www.nelsonalexander.com.au",
+  "Q106236086": "https://www.jelliscraig.com.au", "Q106236116": "https://www.buxton.com.au", "Q106236137": "https://fletchers.net.au/",
+  "Q122888198": "https://www.firstnational.com.au/"
+ }
+}

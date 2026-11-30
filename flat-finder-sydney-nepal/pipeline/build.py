@@ -431,6 +431,8 @@ def build(city):
     (WEB / f"{city}.json").write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
     write_csvs(city, out_areas, homes, rent is not None)
     print("  wrote", WEB / f"{city}.json", round((WEB / f"{city}.json").stat().st_size / 1e6, 1), "MB", flush=True)
+    import pack  # a smaller file for the browser: compact distances, the research log in its own file
+    pack.pack(city)
     return city_meta
 
 
