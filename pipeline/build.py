@@ -204,7 +204,7 @@ def height_m(t):
     except ValueError:
         pass
     lv = levels(t)
-    return lv * 3.2 if lv else None
+    return lv * 3.66 if lv else None  # same rule as OpenMapTiles render_height, so our blocks line up with the world's buildings
 
 
 def geom_ring(el):
@@ -351,6 +351,21 @@ def build(city):
     return city_meta
 
 
+def grow(ring, metres):
+    """Push every vertex of a footprint about `metres` away from its centre (no z-fighting with the basemap's building)."""
+    n = len(ring) - 1 if ring[0] == ring[-1] else len(ring)
+    cx = sum(p[0] for p in ring[:n]) / n
+    cy = sum(p[1] for p in ring[:n]) / n
+    kx, ky = 111320 * math.cos(math.radians(cy)), 110540
+    out = []
+    for x, y in ring:
+        dx, dy = (x - cx) * kx, (y - cy) * ky
+        d = math.hypot(dx, dy) or 1
+        f = (d + metres) / d
+        out.append([round(cx + dx * f / kx, 7), round(cy + dy * f / ky, 7)])
+    return out
+
+
 def write_shapes(city, homes):
     """3D footprints: real OSM outlines where mapped, else a small square marked approximate. Shapes are visual only."""
     feats = []
@@ -365,7 +380,10 @@ def write_shapes(city, homes):
         if ring[0] != ring[-1]:
             ring = ring + [ring[0]]
         ring = geo.simplify([tuple(p) for p in ring], 0.000008) if len(ring) > 12 else [[round(x, 6), round(y, 6)] for x, y in ring]
-        hgt = h.get("height") or (h["levels"] * 3.2 if h.get("levels") else (6 if h["kind"] == "House" else 12))
+        hgt = h.get("height") or (h["levels"] * 3.66 if h.get("levels") else (6 if h["kind"] == "House" else 12))
+        if not landuse:
+            ring = grow(ring, 0.6)  # sit just outside the basemap's copy of the same building
+            hgt += 0.6
         feats.append({"type": "Feature", "properties": {"id": h["id"], "role": "site" if landuse else "bld", "h": round(min(hgt, 320), 1),
                                                          "approx": 1 if approx else 0},
                       "geometry": {"type": "Polygon", "coordinates": [ring]}})
