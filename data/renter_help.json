@@ -1,0 +1,49 @@
+{
+  "checked": "2026-11-30",
+  "note": "Official renting services and free tenant advice lines, copied from each service's own page on the date above. Phone hours are local time.",
+  "states": {
+    "NSW": [
+      {"name": "NSW Fair Trading", "what": "Renting rights, bonds, repairs, complaints", "ph": "13 32 20", "hours": "Mon–Fri 8.30am–5pm",
+       "web": "https://www.nsw.gov.au/housing-and-construction/renting-a-place-to-live", "src": "https://www.nsw.gov.au/departments-and-agencies/fair-trading/contact"},
+      {"name": "Tenants Advice Line (Tenants' Union of NSW)", "what": "Free advice for renters, and your local Tenants Advice and Advocacy Service", "ph": "1800 251 101", "hours": "Mon 10am–1pm, Thu 2–5pm",
+       "web": "https://www.tenants.org.au/all/taas", "src": "https://files.tenants.org.au/resources/tenants-useful-contacts-sheet.pdf"}
+    ],
+    "VIC": [
+      {"name": "Consumer Affairs Victoria", "what": "Renting rights, bonds, repairs, disputes", "ph": "1300 55 81 81", "hours": "Mon–Fri 9am–5pm",
+       "web": "https://www.consumer.vic.gov.au/renting", "src": "https://www.consumer.vic.gov.au/contact-us"},
+      {"name": "Tenants Victoria", "what": "Free confidential advice and advocacy for renters", "ph": "(03) 9416 2577",
+       "web": "https://tenantsvic.org.au", "src": "https://www.vic.gov.au/getting-help-with-renting-problems"},
+      {"name": "VCAT Residential Tenancies", "what": "Rental disputes and orders", "ph": "1300 018 228",
+       "web": "https://www.vcat.vic.gov.au", "src": "https://www.vic.gov.au/getting-help-with-renting-problems"}
+    ],
+    "QLD": [
+      {"name": "Residential Tenancies Authority (RTA)", "what": "Bonds, renting information, free dispute resolution", "ph": "1300 366 311", "hours": "Mon–Fri 8.30am–5pm",
+       "web": "https://www.rta.qld.gov.au", "src": "https://www.rta.qld.gov.au/contact"},
+      {"name": "QSTARS (Tenants Queensland)", "what": "Free independent advice for renters", "ph": "1300 744 263",
+       "web": "https://www.qld.gov.au/housing/renting/help-with-your-current-rental-home/dispute-support-renters", "src": "https://www.qld.gov.au/housing/renting/help-with-your-current-rental-home/dispute-support-renters"}
+    ],
+    "WA": [
+      {"name": "Consumer Protection WA", "what": "Tenancy advice and rental bonds", "ph": "1300 30 40 54", "hours": "Mon–Fri 8.30am–4.30pm (Thu from 9am)",
+       "web": "https://www.consumerprotection.wa.gov.au", "src": "https://www.consumerprotection.wa.gov.au/contact-consumer-protection"}
+    ],
+    "SA": [
+      {"name": "Consumer and Business Services (CBS)", "what": "Rental bonds and residential tenancy advice", "ph": "131 882", "hours": "Mon–Fri 9am–4.30pm",
+       "web": "https://www.cbs.sa.gov.au/sections/renting", "src": "https://www.cbs.sa.gov.au/contact-cbs"},
+      {"name": "RentRight SA", "what": "Free tenant advice and advocacy", "ph": "1800 060 462",
+       "web": "https://www.cbs.sa.gov.au/sections/renting/renting/tenant-advice-and-advocacy-service", "src": "https://cbs.sa.gov.au/sections/renting/renting/tenant-advice-and-advocacy-service"}
+    ],
+    "ACT": [
+      {"name": "Tenancy Advice Service (Legal Aid ACT)", "what": "Free confidential legal advice for ACT renters", "ph": "1300 402 512", "hours": "Mon–Thu 8.30am–7pm, Fri 8.30am–5pm",
+       "em": "tas@legalaidact.org.au", "web": "https://www.legalaidact.org.au/tasact", "src": "https://www.legalaidact.org.au/tasact"},
+      {"name": "ACT Civil and Administrative Tribunal (ACAT)", "what": "Rental disputes", "ph": "(02) 6207 1740", "em": "tribunal@act.gov.au", "src": "https://www.act.gov.au/__data/assets/pdf_file/0006/2608620/Renting-Book-January-2026.pdf"}
+    ]
+  },
+  "cities": {
+    "sydney": [{"name": "Your local Tenants Advice and Advocacy Service", "what": "Eastern 9386 9147 · Inner 9698 5975 · Inner West and Northern 9559 2899 · Southern 9787 4679 · South West 4628 1678 · Western 8833 0933 · Blue Mountains 4704 0201 · Central Coast 4353 5515",
+      "web": "https://www.tenants.org.au/all/taas", "src": "https://files.tenants.org.au/resources/tenants-useful-contacts-sheet.pdf"}],
+    "newcastle": [{"name": "Hunter Tenants Advice and Advocacy Service", "what": "Free advice for renters in the Hunter", "ph": "(02) 4969 7666",
+      "web": "https://www.tenants.org.au/all/taas", "src": "https://files.tenants.org.au/resources/tenants-useful-contacts-sheet.pdf"}],
+    "wollongong": [{"name": "Illawarra and South Coast Tenants Advice and Advocacy Service", "what": "Free advice for renters in the Illawarra", "ph": "(02) 4276 1939",
+      "web": "https://www.tenants.org.au/all/taas", "src": "https://files.tenants.org.au/resources/tenants-useful-contacts-sheet.pdf"}]
+  }
+}

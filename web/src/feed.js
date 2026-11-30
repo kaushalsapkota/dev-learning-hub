@@ -1,9 +1,15 @@
 // Research log: replays real provenance lines from the build (every line has a source link). Never invents a step.
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-export function createFeed(el, modeEl, { events, name }) {
+export function createFeed(el, modeEl, { events = [], name }) {
   let timer = null;
-  const pool = events.filter((e) => e.verified).length > 30 ? events.filter((e) => e.verified) : events;
+  let pool = [];
+  // the log's lines arrive after the map is up (their own file), so they can be set later
+  const setEvents = (list) => {
+    events = list || [];
+    pool = events.filter((e) => e.verified).length > 30 ? events.filter((e) => e.verified) : events;
+  };
+  setEvents(events);
 
   function push(e) {
     const d = document.createElement('div');
@@ -46,5 +52,5 @@ export function createFeed(el, modeEl, { events, name }) {
     }, ms / 16);
   }
 
-  return { ambient, play, sweep, stop };
+  return { ambient, play, sweep, stop, setEvents };
 }

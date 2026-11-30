@@ -1,17 +1,21 @@
 import './style.css';
 import * as maplibregl from 'maplibre-gl';
-import { ElevationControl } from '@maptoolkit/maplibre-elevation-control';
-import '@maptoolkit/maplibre-elevation-control/style.css';
-import { LegendControl } from '@maptoolkit/maplibre-legend-control';
-import '@maptoolkit/maplibre-legend-control/style.css';
-import { LogoControl } from '@maptoolkit/maplibre-logo-control';
-import '@maptoolkit/maplibre-logo-control/style.css';
-import { Scene3dControl } from '@maptoolkit/maplibre-scene3d-control';
-import '@maptoolkit/maplibre-scene3d-control/style.css';
+// Maptoolkit's controls load only when they are needed (their map, or a line's height profile): a lighter first load
+let mtkLib = null;
+const mtkControls = () => (mtkLib ||= Promise.all([
+  import('@maptoolkit/maplibre-logo-control'), import('@maptoolkit/maplibre-logo-control/style.css'),
+  import('@maptoolkit/maplibre-legend-control'), import('@maptoolkit/maplibre-legend-control/style.css'),
+  import('@maptoolkit/maplibre-scene3d-control'), import('@maptoolkit/maplibre-scene3d-control/style.css'),
+]).then(([lo, , lg, , sc]) => ({ LogoControl: lo.LogoControl, LegendControl: lg.LegendControl, Scene3dControl: sc.Scene3dControl })));
+let elevLib = null;
+const elevControl = () => (elevLib ||= Promise.all([import('@maptoolkit/maplibre-elevation-control'), import('@maptoolkit/maplibre-elevation-control/style.css')])
+  .then(([m]) => m.ElevationControl));
 import { BASE_MODES, MTK_LANGS, MTK_STYLES, POI_COLORS, addLayers, addRayLayers, addTransit, baseStyle, createMap, highlightLine, isOwnStyle, mtkStyleUrl, restoreBaseLabels, setAttribution, setBaseMode,
   setHighlights, setOverlayPalette, setPoiKinds, setRadar, setRays, setSun, setTransitTheme, setTransitVisible, setWalkCircle, startFlow, startPulse, startTrains, swapStyle } from './map.js';
 import { createModelLayer } from './models.js';
 import { startSpace } from './space.js';
+import { createHomeMarker } from './marker3d.js';
+import { gapM, groupNamed, nameNearest, unpackData } from './pack.js';
 import { NEEDS, WALK_M, fetchAround, reverse, summarise } from './explore.js';
 import { fetchElevation, fetchWeather, hourAt, windFrom } from './weather.js';
 import { localTimeToday, sunPosition } from './sun.js';
@@ -22,6 +26,11 @@ import { BEDS, DEFAULT_CRITERIA, NEAR, evaluate, listingLinks, metres, money, re
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const params = new URLSearchParams(location.search);
+// repeat visits start from the browser's own copy of the app and its data (public/sw.js); ?nosw switches it off
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  if (params.has('nosw')) navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});
+  else addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 const mobile = matchMedia('(max-width: 760px)').matches;
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -107,12 +116,14 @@ async function boot() {
     return g;
   }));
   $('city-pick').onchange = () => switchCity($('city-pick').value);
-  const [d, areas, shapes] = await Promise.all([
+  // building footprints are only drawn from zoom 11.5: the first view does not wait for them
+  const shapesP = fetch(`data/${cityId}-shapes.geojson`).then((r) => r.json()).catch(() => null);
+  const shapes = { type: 'FeatureCollection', features: [] };
+  const [d, areas] = await Promise.all([
     fetch(`data/${cityId}.json`).then((r) => r.json()),
     fetch(`data/${cityId}-areas.geojson`).then((r) => r.json()),
-    fetch(`data/${cityId}-shapes.geojson`).then((r) => r.json()).catch(() => ({ type: 'FeatureCollection', features: [] })),
   ]);
-  data = d;
+  data = unpackData(d);
   shapesAreas = areas;
   for (const p of data.pois) if (p.lines && p.name) stationLines.set(`${p.k}|${p.name}`, p.lines);
   const linesP = data.transit ? fetch(data.transit.file).then((r) => r.json()).catch(() => null) : Promise.resolve(null);
@@ -136,6 +147,11 @@ async function boot() {
   buildOnboarding();
   buildMobile();
   feed = createFeed($('feed'), $('log-mode'), { events: data.events || [], name: (sid) => areaById.get(sid)?.name || homeById.get(sid)?.name || '' });
+  // the research log's lines come in their own file, once the map is up
+  if (data.events_file) {
+    const later = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
+    later(() => fetch(data.events_file).then((r) => r.json()).then((j) => { data.events = j.events; feed.setEvents(j.events); }).catch(() => {}));
+  }
   // the research log stays tucked away until asked for: a calmer first screen
   if (mobile || !store.get('ff-log', false)) document.body.classList.add('nolog');
 
@@ -156,7 +172,9 @@ async function boot() {
   const pois = { type: 'FeatureCollection', features: data.pois.map((p, i) => ({ type: 'Feature', properties: { k: p.k, name: p.name || '', i }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } })) };
   map.once('style.load', () => {
     addLayers(map, { areas, shapes, pts, pois });
+    shapesP.then((s) => { if (s) map.getSource('shapes')?.setData(s); });
     addRayLayers(map);
+    addMarker();
     setBaseMode(map, baseMode === 'mtk' ? 'light' : baseMode, baseOpts());
     document.body.classList.toggle('vivid', baseMode === 'vivid');
     document.body.classList.toggle('mtk', baseMode === 'mtk');
@@ -551,6 +569,7 @@ function closeCard() {
   stopOrbit();
   if (map) setRays(map, [], []);
   setSel(null);
+  homeMarker?.set(null);
   $('card').hidden = true;
   document.body.classList.remove('carded');
   $('mt-place').disabled = true;
@@ -562,6 +581,7 @@ function closeCard() {
 function renderCard() {
   const a = areaById.get(selected);
   const h = homeById.get(selected);
+  nameNear(h);
   const el = $('card');
   el.hidden = false;
   el.innerHTML = '<button class="iconbtn x" id="card-x" aria-label="Close">×</button>' + (a ? areaCard(a) : homeCard(h));
@@ -571,6 +591,8 @@ function renderCard() {
   $('cam-lines').onclick = () => { raysOn = !raysOn; showRays(areaById.get(selected) || homeById.get(selected)); renderCamState(); };
   renderCamState();
   for (const li of el.querySelectorAll('[data-open]')) li.onclick = () => openPlace(li.dataset.open);
+  homeMarker?.set(markerTarget());
+  fillContacts(a, h);
 }
 
 function nearList(item, keys) {
@@ -676,6 +698,7 @@ function areaCard(a) {
       : `<h4>Weekly rent <small>${esc(RM().period || '')}</small></h4>${rentTable(a)}${salesTable(a)}`}
     <h4>Nearest from the centre</h4>
     ${nearList(a, AREA_NEAR[c.country])}
+    <div id="card-contacts" class="contacts-slot"></div>
     <h4>Live listings &amp; maps</h4>
     <div class="links">${listingLinks(a, c).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}
       <a href="${gm}" target="_blank" rel="noopener">Google Maps ↗</a>
@@ -714,6 +737,7 @@ function homeCard(h) {
     ${nepal ? `<h4>Rent</h4><p class="empty">No open rent data in Nepal. Ask the building, or check the listings below.</p>${verifiedRows((data.verified || []).filter((v) => v.home && h.name && v.home.toLowerCase() === h.name.toLowerCase()))}` : ''}
     <h4>Nearest</h4>
     ${nearList(h, keys)}
+    <div id="card-contacts" class="contacts-slot"></div>
     <h4>Links</h4>
     <div class="links">
       <a href="https://www.google.com/maps/search/?api=1&query=${h.lat},${h.lng}" target="_blank" rel="noopener">Google Maps ↗</a>
@@ -724,6 +748,64 @@ function homeCard(h) {
       ${a ? listingLinks(a, c).slice(0, 2).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('') : ''}
     </div>
     <p class="src">Building facts from OpenStreetMap. The 3D shape is the mapped footprint, or a small square marked approximate where none is mapped; height comes from mapped floors, else a default. Distances are straight lines.</p>`;
+}
+
+// ---------- packed data (pipeline/pack.py, src/pack.js): names of a building's nearest places, found when its card opens ----------
+let poisByKind = null;
+function nameNear(h) {
+  if (!h || h._named || !data.pack) return;
+  h._named = true;
+  poisByKind ||= groupNamed(data.pois);
+  nameNearest(h, poisByKind);
+}
+
+// ---------- contacts: renting help, council, agents and property managers, places with phone and website ----------
+// one small file per city, fetched the first time a card opens (the first screen does not wait for it)
+let contactsP = null;
+const contactsFor = () => (contactsP ||= fetch(`data/${cityId}-contacts.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : null);
+const telOf = (ph) => `tel:${String(ph).replace(/[^\d+]/g, '')}`;
+const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'website'; } };
+function contactRow(name, sub, c, mapsQuery) {
+  const bits = [];
+  if (c.ph) bits.push(`<a class="ct-ph" href="${esc(telOf(c.ph))}">${esc(c.ph)}</a>`);
+  if (safeUrl(c.web)) bits.push(`<a href="${esc(c.web)}" target="_blank" rel="noopener">${esc(hostOf(c.web))} ↗</a>`);
+  if (c.em) bits.push(`<a href="mailto:${esc(c.em)}">${esc(c.em)}</a>`);
+  if (!c.ph && mapsQuery) bits.push(`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}" target="_blank" rel="noopener">Phone and hours on Maps ↗</a>`);
+  const extra = [c.ad, c.hours || c.oh].filter(Boolean).map(esc).join(' · ');
+  return `<li><div class="ct-n">${esc(name)}${sub ? `<small>${esc(sub)}</small>` : ''}</div>${extra ? `<div class="ct-x">${extra}</div>` : ''}<div class="ct-l">${bits.join('')}</div></li>`;
+}
+async function fillContacts(a, h) {
+  const id = selected;
+  const ct = await contactsFor();
+  const slot = $('card-contacts');
+  if (!ct || !slot || selected !== id) return;
+  const area = a || (h && areaById.get(h.area));
+  const at = a || h;
+  const where = data.city.country === 'Nepal' ? 'Nepal' : data.city.state || '';
+  const parts = [];
+  if (ct.help?.length) {
+    parts.push(`<div class="ct-g"><div class="ct-k">Renting help <small>free, official</small></div><ul>${ct.help.map((x) => contactRow(x.name, x.what, x)).join('')}</ul></div>`);
+  }
+  const muni = area?.muni;
+  const ckey = muni && (ct.councils[muni] ? muni : Object.keys(ct.councils).find((k) => k.toLowerCase().startsWith(muni.toLowerCase())));
+  if (ckey) parts.push(`<div class="ct-g"><div class="ct-k">${data.city.country === 'Nepal' ? 'Municipality' : 'Council'}</div><ul>${contactRow(ckey, '', ct.councils[ckey], `${ckey} ${where}`)}</ul></div>`);
+  // agents: those in the suburb first, else the nearest few
+  let ag = area ? ct.agents.filter((x) => x.area === area.id) : [];
+  const near = !ag.length || h;
+  if (near) ag = ct.agents.map((x) => ({ ...x, d: gapM(x, at) })).filter((x) => x.d < 6000).sort((p, q) => p.d - q.d);
+  if (ag.length) {
+    parts.push(`<div class="ct-g"><div class="ct-k">Real estate agents &amp; property managers <small>${near ? 'nearest' : `in ${esc(area.name)}`}</small></div><ul>${ag.slice(0, 6).map((x) =>
+      contactRow(x.n, `${x.k}${x.d != null ? ` · ${metres(Math.round(x.d))}` : ''}`, x, `${x.n} ${x.ad || ''} ${where}`)).join('')}</ul></div>`);
+  }
+  const pl = area ? ct.places[area.id] || [] : [];
+  if (pl.length) {
+    parts.push(`<div class="ct-g"><div class="ct-k">Schools, health, shops and services <small>in ${esc(area.name)}</small></div><ul>${pl.slice(0, 12).map((x) =>
+      contactRow(x.n, data.kinds[x.k] || x.k, x)).join('')}</ul></div>`);
+  }
+  if (!parts.length) return;
+  slot.innerHTML = `<h4>Contacts</h4><div class="contacts">${parts.join('')}</div>
+    <p class="src">Agents, places and councils from OpenStreetMap (council websites from Wikidata); renting help lines checked on ${esc(ct.help_checked)} against each service's own page. Call to confirm before you visit.</p>`;
 }
 
 // ---------- search ----------
@@ -903,10 +985,12 @@ function syncMtk() {
   if (lang) lang.value = mtkLang;
 }
 let rtlSet = false;
-function enterMaptoolkit() {
+async function enterMaptoolkit() {
   if (!rtlSet) { rtlSet = true; try { maplibregl.setRTLTextPlugin('https://cdn.jsdelivr.net/npm/@mapbox/mapbox-gl-rtl-text@0.4.0/dist/mapbox-gl-rtl-text.js', true); } catch { /* set once */ } }
   styleBusy = true;
   dropProfile();
+  // their logo and credits must show whenever their map does: have the controls in hand before the map changes
+  const { LogoControl, LegendControl, Scene3dControl } = await mtkControls();
   // Maptoolkit's 3D scene reads its source every frame: take it off for the swap, put it back on the new style
   if (mtkScene) { try { map.removeControl(mtkScene); } catch { /* gone */ } mtkScene = null; }
   swapStyle(map, mtkStyleUrl(mtkStyle, mtkLang), () => {
@@ -956,6 +1040,7 @@ function afterSwap() {
   if (transit) { setTransitVisible(map, transitOn, trainsOn); setTransitTheme(map, transitTheme(), lineKey); }
   if (lineKey) showProfile(lineKey);
   addModels();
+  addMarker();
   if (radarOn) applyRadar();
   applySun();
 }
@@ -1119,6 +1204,8 @@ async function showProfile(key) {
     const j = await (await fetch(u)).json();
     if (lineKey !== key || !j.elevation?.length || styleBusy) return;
     const coords = pts.map((p, i) => [+p[0].toFixed(5), +p[1].toFixed(5), Math.round(j.elevation[i])]);
+    const ElevationControl = await elevControl();
+    if (lineKey !== key || styleBusy) return;
     dropProfile();
     elevCtl = new ElevationControl({ type: 'Feature', properties: { name: `${l.b} · ${l.n}` }, geometry: { type: 'LineString', coordinates: coords } },
       { open: !mobile, beforeId: map.getLayer('poi') ? 'poi' : undefined });
@@ -1126,6 +1213,21 @@ async function showProfile(key) {
     const hs = j.elevation.filter((v) => v != null);
     toast(`${l.b} · ${l.n}: ${Math.round(total / 1000)} km of track, ${Math.round(Math.min(...hs))} m to ${Math.round(Math.max(...hs))} m above sea level`);
   } catch { /* the profile is a bonus; the line itself is already shown */ }
+}
+
+// ---------- the 3D house-on-a-pin over the open card's place (designed with OpenJSCAD) ----------
+let homeMarker = null;
+function markerTarget() {
+  const a = areaById.get(selected), h = homeById.get(selected);
+  if (a) return { lng: a.lng, lat: a.lat, base: 0 };
+  if (h) return { lng: h.lng, lat: h.lat, base: Math.max(6, (h.levels || 3) * 3.3 + 1) }; // on the roof
+  return null;
+}
+function addMarker() {
+  if (!map || styleBusy || map.getLayer('home-marker')) return;
+  homeMarker = createHomeMarker(map, { reduced: matchMedia('(prefers-reduced-motion: reduce)').matches });
+  map.addLayer(homeMarker);
+  homeMarker.set(markerTarget());
 }
 
 // ---------- real-roof 3D landmarks (Blosm) ----------

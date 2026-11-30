@@ -83,6 +83,20 @@ They are made in the data pipeline with [Blosm](https://github.com/vvoovv/blosm)
 
 ![Sydney's CBD at dusk in Earth view: the landmark models lit like windows](docs/sydney-cbd-earth-dusk.png)
 
+## A 3D marker designed in code (OpenJSCAD)
+
+When a card is open, a little 3D house on a pin floats over that suburb's centre or on that building's roof, bobbing and turning slowly, so the eye finds it from anywhere on the map. It is designed in code with [OpenJSCAD](https://github.com/jscad/OpenJSCAD.org) (`@jscad/modeling`, MIT): `web/scripts/design-markers.mjs` builds the walls, door and window cut-outs, gabled roof, chimney and pin from parameters, writes glTF with glTF-Transform and compresses it with gltfpack (30 kB). Change a number in the script and run `node scripts/design-markers.mjs` to redesign it. `web/src/marker3d.js` draws it with three.js, which loads only the first time a card opens.
+
+## Contacts
+
+Every suburb, ward and building card has a **Contacts** section, loaded only when a card opens (`data/<city>-contacts.json`, made by `pipeline/contacts.py`):
+- **Renting help** (free, official): NSW Fair Trading and the Tenants Advice Line; Consumer Affairs Victoria, Tenants Victoria and VCAT; Queensland's RTA and QSTARS; Consumer Protection WA; CBS and RentRight SA; Legal Aid ACT's Tenancy Advice Service and ACAT; plus the local Tenants Advice and Advocacy Service for Sydney, the Hunter and the Illawarra. Numbers, hours and links were checked on 30 November 2026 against each service's own page (`data/renter_help.json`, with the page each came from).
+- **Council or municipality**: phone, email and website from OpenStreetMap, with official websites from Wikidata where OpenStreetMap has none (`data/council_websites.json`).
+- **Real estate agents and property managers**: those in the suburb, or the nearest few to a building, from OpenStreetMap (about 480 in Sydney, 500 in Melbourne, 195 in Brisbane), with phone, website and email where mapped; agency groups' own sites from Wikidata (`data/agency_brand_websites.json`); otherwise a Maps link that shows their current phone and hours.
+- **Schools, childcare, health, shops and services** in the suburb with their phone, website, email and opening hours from OpenStreetMap.
+
+Only businesses and public services are listed, never private people. Phone numbers are tap-to-call.
+
 ## Explore anywhere on Earth
 
 Zoomed in, tap any spot (or right-click / long-press anywhere): a pin drops with a 10-minute-walk circle and a live report for that exact point.
@@ -145,6 +159,7 @@ Dots are apartment blocks, multi-storey residential buildings and named housing 
 
 - **Suburb / ward**: council or municipality, postcode, size, neighbourhood names inside; counts of stations, parks, schools, shops, cafes, clinics and bus stops; the full rent table by type and bedrooms with spreads and trends; sale prices; nearest of 15 kinds of place with names and walking minutes; links to live listings (Domain, realestate.com.au, Flatmates / Nepal Homes, Hamrobazaar), Google Maps, OpenStreetMap and Wikipedia; every mapped apartment block in it.
 - **Building**: floors, flats, year, operator, the suburb's unit rents by bedroom, nearest of 16 kinds of place, directions.
+- **Contacts** on both: renting help lines, the council, the nearest agents and property managers, and local places with phone, website and hours (see Contacts above).
 
 ## Download the data
 
@@ -177,7 +192,8 @@ python3 fetch_extra.py sydney-outer       # the rest of ABS Greater Sydney: Blue
 python3 fetch_extra.py nsw-postcodes newcastle   # official postcodes for another NSW city
 bash add_cities.sh                        # Brisbane, Perth, Adelaide, Canberra (BBBike extracts), Newcastle, Wollongong (Overpass)
 python3 transit.py sydney melbourne       # -> out/<city>_transit.json: lines, colours, stop positions, train runs
-python3 build.py                          # -> web/public/data/ (python3 build.py --transit <city> refreshes lines only)
+python3 build.py                          # -> web/public/data/ (python3 build.py --transit <city> refreshes lines only); packs each city (pack.py)
+python3 contacts.py                       # -> web/public/data/<city>-contacts.json: agents, councils, renting help, places' phones and websites
 pip install holidays && python3 weekly.py # -> web/public/weekly/: this week's brief for every city, the archive and RSS feeds
 
 # real-roof 3D landmarks (optional): Blender's Python module + the Blosm add-on
@@ -188,7 +204,15 @@ python3 blosm_models.py fetch && ~/blender-venv/bin/python blosm_models.py build
 cd ../web && npm install && npm run dev
 ```
 
-The web app uses MapLibre GL JS 6, three.js (loaded only near a 3D landmark), and Maptoolkit's MapLibre plugins (logo, legend, 3D scene, elevation profile).
+The web app uses MapLibre GL JS 6, three.js (loaded only near a 3D landmark or when a card's 3D marker shows), and Maptoolkit's MapLibre plugins (logo, legend, 3D scene, elevation profile; loaded only with a Maptoolkit map or a line's height profile).
+
+### Speed
+
+- The app's own code is about 55 kB (gzipped); the map engine (MapLibre, about 300 kB) is a separate file that browsers keep between updates.
+- City data is packed (`pipeline/pack.py`): each building's distances are one short list instead of named objects, the names are found in the browser when a card opens, and the research log is its own file fetched after the map is up. Sydney's file went from 16.2 MB to 7.1 MB (1.25 MB over the network).
+- Building footprints, contacts, three.js and Maptoolkit's controls load only when needed; 3x phone screens draw at 2x.
+- A service worker (`web/public/sw.js`) keeps the app and its data in the browser, so repeat visits start from there and refresh in the background. Add `?nosw` to the address to switch it off.
+- Moving trains wait while the base map's tiles load, and decorative motion rests while the map moves.
 
 Tests: `cd web && npx vitest run`.
 
