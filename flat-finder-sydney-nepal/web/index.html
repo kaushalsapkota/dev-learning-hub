@@ -14,6 +14,7 @@
   <div class="vignette" aria-hidden="true"></div>
 
   <div class="topbar">
+    <a id="btn-weekly" class="tb-link" href="weekly.html" title="This week in the city: rents that moved, the week ahead, every line, what is new">Weekly</a>
     <button id="btn-guide" title="How this works">Guide</button>
     <button id="btn-replay" title="Replay the intro">Replay</button>
     <button id="btn-tour" title="Fly through the best matches">Tour</button>
@@ -35,6 +36,19 @@
       <button id="sun-play" title="Play a whole day" aria-label="Play a whole day">▶</button>
     </div>
   </div>
+
+  <!-- map looks, Maptoolkit-style: their seven styles and label language, then this app's own looks -->
+  <div class="styledock" id="styledock" role="toolbar" aria-label="Map style">
+    <div class="sd-in">
+      <div class="sd-group" id="sd-mtk"></div>
+      <select id="sd-lang" class="sd-lang" aria-label="Map label language" title="Label language (Maptoolkit maps)"></select>
+      <a class="sd-custom" id="sd-custom" href="https://mapmaker.maptoolkit.org/" target="_blank" rel="noopener" title="Design your own version of a Maptoolkit style in Maptoolkit's MapMaker">Customize ↗</a>
+      <span class="sd-sep" aria-hidden="true"></span>
+      <div class="sd-group" id="sd-own"></div>
+    </div>
+  </div>
+  <!-- quick flights to the city's places, and out to every city -->
+  <div class="placebar" id="placebar" role="toolbar" aria-label="Places"><div class="pb-in" id="pb-in"></div></div>
 
   <div class="wx-panel" id="wx-panel" hidden></div>
   <canvas id="wx-fx" aria-hidden="true"></canvas>

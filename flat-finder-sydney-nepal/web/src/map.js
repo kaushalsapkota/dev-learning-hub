@@ -684,7 +684,11 @@ export function startTrains(map, lines) {
 // Their style is loaded as it is, from their servers (their licence: tiles, fonts and icons only from Maptoolkit),
 // and this app's own layers are carried across on top. Swapping back restores this app's base style.
 export const MTK_STYLES = ['summer', 'hiking', 'winter', 'street', 'light', 'dark', 'cycling'];
-export const mtkStyleUrl = (name, lang = '') => `https://styles.maptoolkit.org/${MTK_STYLES.includes(name) ? name : 'summer'}${lang ? `-${lang}` : ''}.json`;
+// the official 3D variant (Maptoolkit's terrain built in, e.g. cycling-3d.json); a label language uses the flat style, since
+// Maptoolkit offers no language + 3D combination, and the app adds the same terrain source itself
+export const MTK_LANGS = { ar: 'العربية', cs: 'Čeština', de: 'Deutsch', en: 'English', es: 'Español', fr: 'Français', hi: 'हिन्दी', hu: 'Magyar',
+  it: 'Italiano', ja: '日本語', ko: '한국어', pl: 'Polski', zh: '中文' };
+export const mtkStyleUrl = (name, lang = '') => `https://styles.maptoolkit.org/${MTK_STYLES.includes(name) ? name : 'summer'}${MTK_LANGS[lang] ? `-${lang}` : '-3d'}.json`;
 const OVERLAY_SOURCES = new Set(['areas', 'shapes', 'pts', 'pois', 'walk', 'rays', 'ray-ends', 'transit', 'trains']);
 const isOverlay = (id) => OVERLAY_SOURCES.has(id) || id.startsWith('radar-');
 

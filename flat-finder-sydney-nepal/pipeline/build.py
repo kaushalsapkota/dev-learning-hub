@@ -105,8 +105,10 @@ def en_name(t):
 
 
 # extra Overpass fetches that widen a city beyond its .pbf extract (fetch_extra.py): Greater Sydney's west, south and north
-EXTRA = {"areas": ["x_areas"], "munis": ["x_munis"], "homes": ["x_homes_west", "x_homes_south", "x_homes_north"],
-         "pois": ["x_pois_west", "x_pois_south", "x_pois_north"]}
+OUTER = ["bluemountains", "hawkesbury", "centralcoast", "wollondilly"]
+EXTRA = {"areas": ["x_areas"] + [f"x_areas_{p}" for p in OUTER], "munis": ["x_munis", "x_munis_outer"],
+         "homes": ["x_homes_west", "x_homes_south", "x_homes_north"] + [f"x_homes_{p}" for p in OUTER],
+         "pois": ["x_pois_west", "x_pois_south", "x_pois_north"] + [f"x_pois_{p}" for p in OUTER]}
 
 
 def load(city, name):

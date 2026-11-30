@@ -1,3 +1,4 @@
+import './hero.css';
 // Animated landscape header for the panel. Pure SVG + CSS animation (cheap: transforms and opacity only).
 // Nepal: Himalayan ridges, drifting clouds, a flowing river, prayer flags. Australia: harbour waves, sailboat, gulls, skyline.
 // update() takes the live sun and weather, so the header shows the real time of day and the real sky.

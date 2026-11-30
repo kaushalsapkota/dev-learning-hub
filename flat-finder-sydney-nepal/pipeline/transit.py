@@ -16,15 +16,27 @@ import geo
 ROOT = pathlib.Path(__file__).parent
 
 
+# long-distance and tourist services that only pass through a city
+FAR = re.compile(r"XPT|Indian Pacific|Ghan|Overland|Spirit of|Traveltrain|Journey Beyond|Great Southern|Westlander|Inlander|"
+                 r"Prospector|AvonLink|MerredinLink|Australind|Tilt Train|Kuranda|Heritage|Tourist|Steam|Puffing|Nightlink|Queensland Rail Travel", re.I)
+
+
 def keep(city, t):
     ref, net, route = t.get("ref") or "", t.get("network") or "", t.get("route")
     if city == "sydney":
         return bool(re.fullmatch(r"(T\d|M\d|L\d|BMT|CCN|SCO|SHL|HUN)", ref))
+    if city == "newcastle":
+        return bool(re.fullmatch(r"(CCN|HUN|NLR|L\d)", ref)) or route in ("light_rail", "tram")
+    if city == "wollongong":
+        return bool(re.fullmatch(r"(SCO|SHL|T4)", ref))
     if city == "melbourne":
         if route == "tram":
             return bool(ref) and "Heritage" not in (t.get("name") or "")
         return net.startswith("PTV") or net == "V/Line"
-    return route in ("train", "subway", "light_rail", "tram")
+    text = " ".join(t.get(k) or "" for k in ("name", "network", "operator", "service"))
+    numbered = re.match(r"^(Train|Service|Tilt)\s*\d+", t.get("name") or "")  # long-distance timetable numbers ("Train 31")
+    return (route in ("train", "subway", "light_rail", "tram") and not FAR.search(text) and not numbered
+            and t.get("service") not in ("long_distance", "night", "tourism"))
 
 
 # Melbourne station codes used in the refs of group services ("SUY=>EPH") -> the line they belong to
@@ -39,8 +51,15 @@ def line_keys(city, t):
     route, ref, name = t.get("route"), (t.get("ref") or "").strip(), t.get("name") or ""
     if route == "tram":
         return [(f"tram {ref}", ref, f"Tram {ref}")]
-    if city != "melbourne":
+    if city in ("sydney", "newcastle", "wollongong") and ref:
         return [(f"{route} {ref}", ref, name.split(":")[0].strip() or ref)]
+    if city != "melbourne":
+        # elsewhere: one line per route name, directions and variants together ("Ferny Grove Line: Roma St => Ferny Grove")
+        head = re.sub(r"\s*\(.*\)$", "", name.split(":")[0].strip())
+        head = re.split(r"\s*(?:=>|->|→)\s*", head)[0].strip()
+        label = re.sub(r"\s+(Line|line|Railway|Service)$", "", head) or ref or route
+        badge = ref if ref and len(ref) <= 4 else label
+        return [(f"{route} {label}", badge, label)]
     head = name.split(":")[0].strip()
     if head in ("Metro Tunnel", "Cross City", "Cross City Group"):
         names = sorted({MEL_CODES[c] for c in re.findall(r"[A-Z]{3}", ref) if c in MEL_CODES})
@@ -60,6 +79,16 @@ def line_keys(city, t):
     label = re.split(r"\s*(?:=>|->)\s*", label)[0].strip()
     label = re.sub(r"\s+(Line|Group)$", "", label) or ref
     return [(f"{route} {label}", label, label)]
+
+
+PALETTE = ["#e4572e", "#2e86ab", "#76b041", "#a23b72", "#f18f01", "#3b1f2b", "#17bebb", "#c73e1d", "#6a4c93", "#1982c4"]
+
+
+def fallback_colour(key, route):
+    """Lines OpenStreetMap gives no colour still get a distinct, stable one."""
+    if route == "tram":
+        return "#78be20"
+    return PALETTE[sum(map(ord, key)) % len(PALETTE)]
 
 
 def mode_of(t):
@@ -106,7 +135,7 @@ def build(city):
         t = r.get("tags", {})
         if not keep(city, t):
             continue
-        colour = t.get("colour") or ("#6f818e" if t.get("route") != "tram" else "#78be20")
+        colour = t.get("colour") or fallback_colour(line_keys(city, t)[0][0], t.get("route"))
         ordered = [[(round(p["lon"], 6), round(p["lat"], 6)) for p in m["geometry"]] for m in r.get("members", [])
                    if m["type"] == "way" and m.get("geometry") and not (m.get("role") or "").startswith("platform")]
         run, run_m = stitch(ordered)

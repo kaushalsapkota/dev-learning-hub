@@ -54,10 +54,14 @@ export function hourAt(report, minutes, day = 0) {
   return report.hours.find((x) => x.date === date && x.hour === hh) || null;
 }
 
-export async function fetchWeather(lat, lng) {
-  const r = await fetch(forecastUrl(lat, lng));
-  if (!r.ok) throw new Error(`weather ${r.status}`);
-  return parseForecast(await r.json());
+export async function fetchWeather(lat, lng, tries = 3) {
+  for (let i = 0; ; i++) {
+    const r = await fetch(forecastUrl(lat, lng)).catch(() => null);
+    if (r?.ok) return parseForecast(await r.json());
+    // the free service answers 429 to bursts: wait and ask again before giving up
+    if (i >= tries - 1) throw new Error(`weather ${r ? r.status : 'offline'}`);
+    await new Promise((res) => setTimeout(res, 1500 * (i + 1)));
+  }
 }
 
 /** Height above sea level (Copernicus 90 m DEM via Open-Meteo). */

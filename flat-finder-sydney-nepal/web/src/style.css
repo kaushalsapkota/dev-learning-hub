@@ -222,6 +222,10 @@ td.na { color: var(--muted); }
 .topbar { position: fixed; top: var(--gap); right: var(--gap); display: flex; gap: 6px; z-index: 8; }
 .topbar button { background: var(--glass); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; cursor: pointer; font-size: 12.5px; }
 .topbar button:hover { border-color: var(--accent); }
+.topbar .tb-link { display: inline-flex; align-items: center; background: var(--accent); color: var(--accent-ink); border: 1px solid transparent; border-radius: 999px;
+  padding: 7px 13px; font-size: 12.5px; font-weight: 600; text-decoration: none; backdrop-filter: blur(12px); }
+.topbar .tb-link:hover { filter: brightness(1.06); }
+body.hidepanels .topbar .tb-link { opacity: 0; pointer-events: none; }
 .topbar button.live { background: var(--accent); color: var(--accent-ink); }
 .controls { position: fixed; right: var(--gap); bottom: var(--gap); z-index: 4; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
 body:not(.nolog) .controls, body.carded .controls { right: calc(var(--right-w) + var(--gap) * 2); }
@@ -356,7 +360,7 @@ body.far .city-pin { display: flex; }
 .sun-presets button { border: 1px solid var(--line); background: var(--chip); border-radius: 8px; padding: 3px 7px; font-size: 11px; cursor: pointer; color: var(--muted); }
 .sun-presets button:hover, .sun-presets button.on { color: var(--accent); border-color: var(--accent); }
 #sun-play.live { background: var(--accent); color: var(--accent-ink); }
-@media (max-width: 1360px) { .sunbar { top: calc(var(--gap) + 50px); width: min(470px, calc(100vw - var(--panel-w) - var(--gap) * 3 - (var(--right-w) + var(--gap)))); } }
+@media (max-width: 1500px) { .sunbar { top: calc(var(--gap) + 50px); width: min(470px, calc(100vw - var(--panel-w) - var(--gap) * 3 - (var(--right-w) + var(--gap)))); } }
 @media (max-width: 760px) {
   .sunbar { left: var(--gap); right: var(--gap); width: auto; min-width: 0; top: 54px; padding: 6px 8px; gap: 8px; }
   .sun-ic { width: 32px; height: 32px; }
@@ -432,38 +436,6 @@ body.flash .wx-fog { opacity: 1; background: rgba(255, 255, 255, .35); transitio
 .hero { margin: -18px -18px 12px; height: 124px; border-radius: 18px 18px 0 0; overflow: hidden; position: relative; }
 .hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 36px; background: linear-gradient(transparent, var(--glass)); pointer-events: none; }
 .hero svg { width: 100%; height: 100%; display: block; }
-.hero .sun { transition: transform 1.2s ease; }
-.hero .drift-a { animation: hx-drift 80s ease-in-out infinite alternate; }
-.hero .drift-b { animation: hx-drift 55s ease-in-out infinite alternate-reverse; }
-.hero .drift-c { animation: hx-drift 34s ease-in-out infinite alternate; }
-@keyframes hx-drift { to { transform: translateX(-14px); } }
-.hero .cloud { animation: hx-cloud var(--dur) linear infinite; animation-delay: calc(var(--x) * -0.12); }
-@keyframes hx-cloud { from { transform: translateX(-420px); } to { transform: translateX(420px); } }
-.hero .river.flow { stroke-dasharray: 6 16; animation: hx-flow 2.6s linear infinite; opacity: .85; }
-@keyframes hx-flow { to { stroke-dashoffset: -22; } }
-.hero .flag { animation: hx-flutter 1.4s ease-in-out infinite alternate; }
-@keyframes hx-flutter { from { transform: rotate(-9deg) skewY(-4deg); } to { transform: rotate(11deg) skewY(5deg); } }
-.hero .w1 { animation: hx-w1 7s linear infinite; } .hero .w2 { animation: hx-w2 5s linear infinite; } .hero .w3 { animation: hx-w3 4s linear infinite; }
-@keyframes hx-w1 { to { transform: translateX(-40px); } } @keyframes hx-w2 { to { transform: translateX(-30px); } } @keyframes hx-w3 { to { transform: translateX(-24px); } }
-.hero .boat { animation: hx-sail 60s linear infinite; }
-@keyframes hx-sail { 0% { transform: translate(-30px, 0); } 50% { transform: translate(170px, 1px); } 100% { transform: translate(390px, 0); } }
-.hero .gulls path { fill: none; stroke: var(--hx-front); stroke-width: 1; animation: hx-gulls 26s linear infinite; }
-@keyframes hx-gulls { from { transform: translateX(-120px); } to { transform: translateX(400px); } }
-.hero .stars { opacity: 0; transition: opacity 1.5s; }
-.hero .star { fill: #fff; animation: hx-twinkle 3.2s ease-in-out infinite alternate; }
-@keyframes hx-twinkle { from { opacity: .25; } to { opacity: 1; } }
-.hero svg[data-night='1'] .stars { opacity: 1; }
-.hero .rain, .hero .snowfall { display: none; }
-.hero svg[data-fx='rain'] .rain, .hero svg[data-fx='drizzle'] .rain, .hero svg[data-fx='storm'] .rain { display: block; }
-.hero svg[data-fx='drizzle'] .rain line:nth-child(2n) { display: none; }
-.hero svg[data-fx='snow'] .snowfall { display: block; }
-.hero .rain line { stroke: rgba(210, 228, 255, .7); stroke-width: .8; animation: hx-rain .7s linear infinite; }
-@keyframes hx-rain { to { transform: translate(-10px, 140px); } }
-.hero .snowfall circle { fill: #fff; animation: hx-snow 5s linear infinite; }
-@keyframes hx-snow { to { transform: translate(14px, 140px); } }
-.hero .mist { fill: rgba(220, 226, 232, 0); transition: fill 1.5s; }
-.hero svg[data-fx='fog'] .mist { fill: rgba(220, 226, 232, .5); }
-@media (prefers-reduced-motion: reduce) { .hero * { animation: none !important; } }
 
 /* ---- Vivid: an original, game-like look (bold titles, hot accents, heads-up compass) ---- */
 .sw-vivid { background: linear-gradient(135deg, #23c3ef 0 35%, #f3ead3 36% 55%, #ff4f8b 56% 62%, #ffb547 63%); }
@@ -524,8 +496,8 @@ body.vivid .scenic-cap b { font-family: 'Bebas Neue', Impact, sans-serif; letter
 body.mtk .vignette, body.mtk #wx-fx, body.mtk #wx-fog { display: none !important; }
 body.mtk .maplibregl-ctrl-attrib { background: rgba(255,255,255,.86) !important; border-radius: 6px; padding: 1px 6px; color: #202124; }
 body.mtk .maplibregl-ctrl-attrib a { color: #202124; }
-.mtk-styles button.en { border-style: dashed; }
-.mtk-styles button.en.on { background: var(--ink); color: var(--bg, #fff); border-style: solid; }
+.mtk-styles .mtk-lang { font: 500 11.5px Inter, system-ui, sans-serif; padding: 5px 8px; border-radius: 999px; border: 1px dashed var(--line); background: var(--chip); color: var(--text); }
+.mtk-pop .linkbtn { display: block; margin-top: 6px; padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; cursor: pointer; }
 /* the logo, legend and compass stack in the bottom-left control corner, which already sits clear of the panels */
 body.mtk .maplibregl-ctrl-bottom-left { bottom: var(--gap); }
 body.mtk .note { left: calc(var(--panel-w) + var(--gap) * 2 + 150px); bottom: calc(var(--gap) + 30px); max-width: calc(100vw - var(--panel-w) - var(--right-w) - var(--gap) * 4 - 220px); }
@@ -545,3 +517,33 @@ body.mtk .note { left: calc(var(--panel-w) + var(--gap) * 2 + 150px); bottom: ca
   .layer-menu { position: fixed; top: 104px; right: 56px; bottom: auto; max-height: calc(38vh - 112px); }
   body.collapsed .layer-menu { max-height: calc(100vh - 190px); }
 }
+
+/* ---------- style dock (top) and place bar (bottom): map looks and quick flights, as on Maptoolkit's own map ---------- */
+.styledock, .placebar { position: fixed; z-index: 5; display: flex; justify-content: center; pointer-events: none;
+  left: calc(var(--panel-w) + var(--gap) * 2); right: calc(var(--right-w) + var(--gap) * 2 + 48px); }
+body.nolog .styledock, body.nolog .placebar { right: calc(var(--gap) + 52px); }
+.styledock { top: calc(var(--gap) + 84px); }
+@media (max-width: 1500px) { .styledock { top: calc(var(--gap) + 134px); } }
+.placebar { bottom: calc(var(--gap) + 40px); }
+.sd-in, .pb-in { pointer-events: auto; display: flex; align-items: center; gap: 2px; max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  padding: 4px; border-radius: 14px; background: var(--glass-strong); backdrop-filter: blur(16px) saturate(1.3); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.sd-in::-webkit-scrollbar, .pb-in::-webkit-scrollbar { display: none; }
+.sd-group { display: flex; gap: 2px; }
+.sd-in button, .pb-in button { flex: none; border: 0; background: none; color: var(--text); font: 500 13px/1 var(--body); padding: 8px 11px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+.sd-in button:hover, .pb-in button:hover { background: var(--chip); }
+.sd-in button.on { background: var(--text); color: var(--bg); }
+.sd-sep { flex: none; width: 1px; height: 20px; background: var(--line); margin: 0 6px; }
+.sd-lang { flex: none; font: 500 12.5px var(--body); color: var(--text); background: var(--chip); border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; margin-left: 4px; }
+.sd-custom { flex: none; font: 600 12.5px var(--body); color: var(--accent-ink); background: var(--accent); border-radius: 9px; padding: 7px 10px; margin-left: 4px; text-decoration: none; white-space: nowrap; }
+.pb-in button { font-size: 12.5px; padding: 7px 10px; }
+.pb-in button:first-child { font-weight: 600; }
+.pb-globe { display: inline-flex; align-items: center; gap: 5px; border-left: 1px solid var(--line) !important; border-radius: 0 10px 10px 0 !important; margin-left: 2px; }
+body.hidepanels .styledock, body.hidepanels .placebar { opacity: 0; pointer-events: none; }
+body.hidepanels .styledock *, body.hidepanels .placebar * { pointer-events: none; }
+/* Maptoolkit's logo sits bottom-left of the map area: keep the place bar clear of it */
+body.mtk .placebar { left: calc(var(--panel-w) + var(--gap) * 2 + 120px); bottom: calc(var(--gap) + 66px); }
+@media (max-width: 760px) { .styledock, .placebar { display: none; } }
+
+.sd-in.more-r, .pb-in.more-r { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+.sd-in.more-l.more-r, .pb-in.more-l.more-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 88%, transparent); }
+.sd-in.more-l:not(.more-r), .pb-in.more-l:not(.more-r) { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%); mask-image: linear-gradient(90deg, transparent, #000 12%); }
