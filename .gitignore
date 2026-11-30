@@ -9,3 +9,5 @@ pipeline/fetch*.log
 # pipeline logs and large intermediates (rebuilt by transit.py)
 pipeline/*.log
 pipeline/out/*_transit.json
+
+__pycache__/
