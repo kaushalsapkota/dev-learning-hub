@@ -1,0 +1,81 @@
+chitwan areas
+  chitwan/areas tile 1/4
+  chitwan/areas tile 2/4
+  chitwan/areas tile 3/4
+  chitwan/areas tile 4/4
+  chitwan/munis tile 1/1
+chitwan places
+  chitwan/places tile 1/1
+chitwan homes
+  chitwan/homes tile 1/4
+  chitwan/homes tile 2/4
+  chitwan/homes tile 3/4
+  chitwan/homes tile 4/4
+chitwan pois
+  chitwan/pois tile 1/16
+  chitwan/pois tile 2/16
+  chitwan/pois tile 3/16
+    retry 1: HTTP Error 504: Gateway Time-out
+    retry 2: The read operation timed out
+    retry 3: <urlopen error [Errno 104] Connection reset by peer>
+    retry 4: The read operation timed out
+  chitwan/pois tile 4/16
+  chitwan/pois tile 5/16
+  chitwan/pois tile 6/16
+  chitwan/pois tile 7/16
+  chitwan/pois tile 8/16
+  chitwan/pois tile 9/16
+    retry 1: HTTP Error 504: Gateway Time-out
+    retry 2: The read operation timed out
+    retry 3: <urlopen error [Errno 104] Connection reset by peer>
+    retry 4: The read operation timed out
+  chitwan/pois tile 10/16
+  chitwan/pois tile 11/16
+  chitwan/pois tile 12/16
+  chitwan/pois tile 13/16
+  chitwan/pois tile 14/16
+  chitwan/pois tile 15/16
+  chitwan/pois tile 16/16
+chitwan done
+gaindakot areas
+  gaindakot/areas tile 1/4
+  gaindakot/areas tile 2/4
+  gaindakot/areas tile 3/4
+  gaindakot/areas tile 4/4
+  gaindakot/munis tile 1/1
+gaindakot places
+  gaindakot/places tile 1/1
+gaindakot homes
+  gaindakot/homes tile 1/4
+  gaindakot/homes tile 2/4
+  gaindakot/homes tile 3/4
+  gaindakot/homes tile 4/4
+gaindakot pois
+  gaindakot/pois tile 1/16
+  gaindakot/pois tile 2/16
+  gaindakot/pois tile 3/16
+  gaindakot/pois tile 4/16
+  gaindakot/pois tile 5/16
+  gaindakot/pois tile 6/16
+  gaindakot/pois tile 7/16
+  gaindakot/pois tile 8/16
+  gaindakot/pois tile 9/16
+  gaindakot/pois tile 10/16
+  gaindakot/pois tile 11/16
+  gaindakot/pois tile 12/16
+  gaindakot/pois tile 13/16
+  gaindakot/pois tile 14/16
+  gaindakot/pois tile 15/16
+  gaindakot/pois tile 16/16
+gaindakot done
+biratnagar areas
+biratnagar places
+biratnagar homes
+biratnagar pois
+  biratnagar/pois tile 11/16
+  biratnagar/pois tile 12/16
+  biratnagar/pois tile 13/16
+  biratnagar/pois tile 14/16
+  biratnagar/pois tile 15/16
+  biratnagar/pois tile 16/16
+biratnagar done

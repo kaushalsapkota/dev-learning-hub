@@ -95,7 +95,8 @@ class H(osmium.SimpleHandler):
         base = {"type": typ, "id": oid, "tags": t, "center": {"lat": lat, "lon": lon}}
         if t.get("boundary") == "administrative" and is_rel:
             lvl = t.get("admin_level")
-            if lvl == self.area_level and (self.nepal or t.get("place") == "suburb"):
+            # Australia: suburbs/localities are level-9 boundaries (Victoria tags many without place=suburb)
+            if lvl == self.area_level and (self.nepal or t.get("place") in ("suburb", "locality", None)):
                 self.out["areas"].append({**base, "members": [{"type": "way", "role": "outer", "geometry": r} for r in rings]})
             elif lvl == self.muni_level:
                 self.out["munis"].append({**base, "members": [{"type": "way", "role": "outer", "geometry": r} for r in rings]})

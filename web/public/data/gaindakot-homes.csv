@@ -1,0 +1,2 @@
+id,name,address,kind,levels,lat,lng,area_id,osm_url,nearest_train_m,nearest_bus_stop_m,nearest_park_m,nearest_school_m,nearest_supermarket_m,nearest_hospital_m,nearest_beach_m
+hw1175950285,,,Residential building,,27.699857,84.40283,a16098697,https://www.openstreetmap.org/way/1175950285,,920,1690,10,760,1260,2550

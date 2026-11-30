@@ -16,6 +16,22 @@ A new build in the spirit of [kairothq/flat-finder](https://github.com/kairothq/
 - Glowing pins mark the cities that have Flat Finder data; click one to fly there.
 - Search finds suburbs, wards, toles and buildings in the data, and any place on Earth (OpenStreetMap search via Photon).
 
+## Explore anywhere on Earth
+
+Zoomed in, tap any spot (or right-click / long-press anywhere): a pin drops with a 10-minute-walk circle and a live report for that exact point.
+- **Address**: the official NSW address register (NSW Spatial Services) inside New South Wales; OpenStreetMap (Photon) elsewhere.
+- **Everyday needs within a 10-minute walk** (supermarket, stop, school or childcare, clinic, pharmacy, park, cafe, bank): the nearest of each with walking minutes, and how many of each are inside the walk, live from OpenStreetMap (Overpass). Walking lines are drawn to each.
+- **Height above sea level** and **the weather there now** (Open-Meteo), and where the sun is.
+- Links to Apple Maps (Look Around on iPhone and Mac), Google Maps, OpenStreetMap and local rental sites.
+
+## Live weather
+
+The weather button beside the sun shows the conditions now for the city (Open-Meteo, updated every 10 minutes): temperature, feels-like, wind and gusts, rain, humidity, cloud, UV, sunrise and sunset, and the next 24 hours. Tap an hour and the map shows it: the sun moves to that hour, cloud dims the light, and rain, drizzle, storms (with lightning), snow and fog are drawn over the map when they are forecast. "Live rain radar" loops the last two hours of radar (RainViewer).
+
+## Imagery
+
+Global satellite imagery (Esri) everywhere, down to zoom 18 (deeper tiles in much of the world, Nepal included, are "not available" placeholders, so the map stretches zoom 18 instead). Where governments publish better photos, they are used on top: **NSW Spatial Services aerial imagery** across New South Wales (Sydney) and **Vicmap aerial imagery** across Victoria (Melbourne), both to zoom 20.
+
 ## Your location
 
 The locate button (bottom right) asks the browser for your position, puts a pulsing blue dot with its accuracy circle on the map, opens the suburb or ward you are in, and adds "Closest to me" to the results sort. Your position stays in your browser.
@@ -26,9 +42,13 @@ It works in Chrome, Safari, Firefox, Edge and Samsung Internet on computers, iPh
 
 | City | Areas | Prices | Buildings and amenities |
 |---|---|---|---|
-| **Sydney**, Australia | suburbs (OSM, with postcodes) | **official** NSW Government rents and sale prices by postcode | OpenStreetMap |
+| **Sydney**, Australia | 464 suburbs (OSM, with postcodes) | **official** NSW Government rents and sale prices by postcode | OpenStreetMap |
+| **Melbourne**, Australia | 297 suburbs (OSM, with postcodes) | **official** Homes Victoria Rental Report by suburb: being added (see below) | OpenStreetMap, trams included |
 | **Kathmandu Valley**, Nepal (Kathmandu, Lalitpur, Bhaktapur) | wards (OSM), with tole/neighbourhood names | none published, see below | OpenStreetMap |
 | **Pokhara**, Nepal | wards (OSM) | none published | OpenStreetMap |
+| **Chitwan (Bharatpur)**, Nepal (Bharatpur, Ratnanagar/Sauraha, Khairahani, Kalika) | wards (OSM) | none published | OpenStreetMap |
+| **Gaindakot**, Nepal | wards (OSM) | none published | OpenStreetMap |
+| **Biratnagar**, Nepal | wards (OSM) | none published | OpenStreetMap |
 
 ## What the colours mean
 
@@ -41,6 +61,8 @@ Dots are apartment blocks, multi-storey residential buildings and named housing 
 ## Where the numbers come from
 
 **Sydney rents**: [NSW Government DCJ Rent and Sales Report](https://dcj.nsw.gov.au/about-us/families-and-communities-statistics/housing-rent-and-sales/rent-and-sales-report.html), the median weekly rent of *new bonds lodged* with NSW Fair Trading, by postcode × home type (unit, townhouse, house) × bedrooms (studio to 4+), with the middle half (first to third quartile), lease counts, and quarterly and yearly change. Where the government suppresses a figure (30 or fewer bonds), the app shows "suppressed", never a guess.
+
+**Melbourne rents**: Homes Victoria's [Rental Report](https://www.dffh.vic.gov.au/publications/rental-report) publishes the moving annual median weekly rent of new lettings by suburb group, for 1 to 3 bedroom flats and 2 to 4 bedroom houses. Victoria's sites refuse automated downloads, so the workbook ("Moving Annual Rents by Suburb", latest quarter, from the page above or from [DataVic](https://discover.data.vic.gov.au/dataset/rental-report-quarterly-moving-annual-rents-by-suburb-and-town)) is added by hand: put it in `pipeline/raw/vic/` and run `python3 vic_rent.py raw/vic/<file>.xlsx`, then `python3 build.py melbourne`. Each suburb of a group gets the group's figures.
 
 **Sydney sale prices**: the same report's settled sale prices by postcode, strata (units) and non-strata (houses). NSW does not split sales by bedrooms, so neither do we.
 
@@ -86,7 +108,7 @@ cd ../web && npm install && npm run dev
 
 Tests: `cd web && npx vitest run`.
 
-Cities live in `data/cities.json` (bounding box, currency, rent period). To add one (Melbourne, Biratnagar, ...), add a line there and run `fetch.py <city>` and `build.py <city>`. Australian cities outside NSW need that state's rent data in place of `nsw_rent.py`.
+Cities live in `data/cities.json` (bounding box, currency, rent period, time zone, and for Nepal an `area_filter` that keeps one municipality's wards when neighbours share the box, e.g. Bharatpur and Gaindakot across the Narayani). To add one, add a line there and run `fetch.py <city>` (or `pbf_extract.py <city> <extract.osm.pbf>`) and `build.py <city>`. Australian cities need their state's rent table: `nsw_rent.py` for NSW, `vic_rent.py` for Victoria.
 
 Useful links: `?city=sydney`, `?city=kathmandu`, `?city=pokhara`, `?open=<id>` opens one suburb, ward or building. Press `/` to search suburbs, postcodes, tole names or buildings.
 

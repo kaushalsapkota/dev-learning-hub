@@ -1,0 +1,31 @@
+biratnagar areas
+  biratnagar/areas tile 1/4
+    retry 1: HTTP Error 504: Gateway Time-out
+  biratnagar/areas tile 2/4
+  biratnagar/areas tile 3/4
+  biratnagar/areas tile 4/4
+  biratnagar/munis tile 1/1
+biratnagar places
+  biratnagar/places tile 1/1
+biratnagar homes
+  biratnagar/homes tile 1/4
+  biratnagar/homes tile 2/4
+  biratnagar/homes tile 3/4
+  biratnagar/homes tile 4/4
+biratnagar pois
+  biratnagar/pois tile 1/16
+  biratnagar/pois tile 2/16
+  biratnagar/pois tile 3/16
+  biratnagar/pois tile 4/16
+  biratnagar/pois tile 5/16
+  biratnagar/pois tile 6/16
+  biratnagar/pois tile 7/16
+  biratnagar/pois tile 8/16
+  biratnagar/pois tile 9/16
+  biratnagar/pois tile 10/16
+  biratnagar/pois tile 11/16
+    retry 1: HTTP Error 504: Gateway Timeout
+    retry 2: The read operation timed out
+    retry 3: <urlopen error [Errno 104] Connection reset by peer>
+    retry 4: The read operation timed out
+biratnagar done

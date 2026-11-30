@@ -17,10 +17,11 @@ def _get(query, tries=14):
     body = urllib.parse.urlencode({"data": query}).encode()
     last = None
     for i in range(tries):
-        url = MIRRORS[i % len(MIRRORS)] if i else MIRRORS[0]
+        # the first mirror is usually the healthy one; try it every other attempt and the others in between
+        url = MIRRORS[0] if i % 2 == 0 else MIRRORS[1 + (i // 2) % (len(MIRRORS) - 1)]
         try:
             req = urllib.request.Request(url, data=body, headers={"User-Agent": "flat-finder-sydney-nepal/0.1"})
-            raw = urllib.request.urlopen(req, timeout=180).read()
+            raw = urllib.request.urlopen(req, timeout=150).read()
             data = json.loads(raw)
             if data.get("remark") and "runtime error" in data["remark"]:
                 raise RuntimeError(data["remark"][:160])

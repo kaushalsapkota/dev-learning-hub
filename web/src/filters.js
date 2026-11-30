@@ -54,7 +54,7 @@ export function rentFor(area, beds, type) {
   return (t && t[beds] && t[beds].median != null) ? { ...t[beds], type, beds } : null;
 }
 
-/** Sale record: NSW publishes strata (unit) and non-strata (house), not by bedrooms. */
+/** Sale record: published for strata (unit) and non-strata (house), not by bedrooms. */
 export function saleFor(area, type) {
   const s = area?.sales;
   if (!s) return null;
@@ -177,10 +177,11 @@ export function listingLinks(area, city) {
   if (city.country === 'Australia') {
     const s = slug(area.name);
     const pc = area.postcode || '';
+    const st = (city.state || 'NSW').toLowerCase();
     return [
-      { label: 'Rentals on Domain', url: `https://www.domain.com.au/rent/${s}-nsw-${pc}/` },
-      { label: 'Rentals on realestate.com.au', url: `https://www.realestate.com.au/rent/in-${encodeURIComponent(`${area.name}, nsw ${pc}`).replace(/%20/g, '+')}/list-1` },
-      { label: 'For sale on Domain', url: `https://www.domain.com.au/sale/${s}-nsw-${pc}/` },
+      { label: 'Rentals on Domain', url: `https://www.domain.com.au/rent/${s}-${st}-${pc}/` },
+      { label: 'Rentals on realestate.com.au', url: `https://www.realestate.com.au/rent/in-${encodeURIComponent(`${area.name}, ${st} ${pc}`).replace(/%20/g, '+')}/list-1` },
+      { label: 'For sale on Domain', url: `https://www.domain.com.au/sale/${s}-${st}-${pc}/` },
       { label: 'Flatmates.com.au', url: `https://flatmates.com.au/rooms/${s}-${pc}` },
     ];
   }

@@ -55,8 +55,14 @@ export function createMap(container, { center, zoom, mobile }) {
       glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
       sky: SKY.dark,
       sources: {
-        sat: { type: 'raster', tileSize: 256, maxzoom: 18, attribution: 'Imagery © Esri',
+        // global imagery stops at zoom 18 in much of the world (Nepal included): deeper tiles there are grey "not available" placeholders
+        sat: { type: 'raster', tileSize: 256, maxzoom: 18, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
           tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'] },
+        // government aerial photography: far sharper and newer than global satellite where it exists
+        nsw: { type: 'raster', tileSize: 256, maxzoom: 20, bounds: [140.99, -37.51, 153.65, -28.15], attribution: 'Aerial imagery © NSW Spatial Services (CC BY 4.0)',
+          tiles: ['https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/{z}/{y}/{x}'] },
+        vic: { type: 'raster', tileSize: 256, maxzoom: 20, bounds: [140.96, -39.2, 150.0, -33.98], attribution: 'Aerial imagery © State of Victoria (Vicmap)',
+          tiles: ['https://base.maps.vic.gov.au/wmts/AERIAL_WM_256/EPSG:3857:256/{z}/{x}/{y}.png'] },
         // open elevation data (Mapzen Terrarium tiles on AWS Open Data): real hills and the Himalaya in 3D
         dem: { type: 'raster-dem', encoding: 'terrarium', tileSize: 256, maxzoom: 14, attribution: 'Elevation © Mapzen, AWS Open Data',
           tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'] },
@@ -68,6 +74,8 @@ export function createMap(container, { center, zoom, mobile }) {
         { id: 'bg', type: 'background', paint: { 'background-color': '#050506' } },
         { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-brightness-max': 0.32, 'raster-saturation': -0.75, 'raster-contrast': 0.15, 'raster-hue-rotate': 200 } },
         { id: 'earth', type: 'raster', source: 'sat', layout: { visibility: 'none' }, paint: { 'raster-saturation': 0.12, 'raster-contrast': 0.06, 'raster-fade-duration': 250 } },
+        { id: 'nsw-img', type: 'raster', source: 'nsw', minzoom: 11.5, layout: { visibility: 'none' }, paint: { 'raster-fade-duration': 250 } },
+        { id: 'vic-img', type: 'raster', source: 'vic', minzoom: 11.5, layout: { visibility: 'none' }, paint: { 'raster-fade-duration': 250 } },
         { id: 'hillshade', type: 'hillshade', source: 'demhs', layout: { visibility: 'none' },
           paint: { 'hillshade-exaggeration': 0.35, 'hillshade-shadow-color': 'rgba(0,0,0,.45)', 'hillshade-highlight-color': 'rgba(255,255,255,.12)', 'hillshade-accent-color': 'rgba(0,0,0,.2)' } },
         ...STREETS.map((l) => ({ ...l, layout: { ...(l.layout || {}), visibility: 'none' } })),
@@ -82,7 +90,6 @@ export function createMap(container, { center, zoom, mobile }) {
     },
   });
   map.addControl(new maplibregl.NavigationControl({ showZoom: false, visualizePitch: true }), 'bottom-left');
-  map.addControl(new maplibregl.ScaleControl({ unit: 'metric', maxWidth: 90 }), 'bottom-left');
   return map;
 }
 
@@ -122,6 +129,47 @@ const EARTH_LAYERS = [
     paint: { 'text-color': '#ffffff', 'text-halo-color': 'rgba(0,0,0,.85)', 'text-halo-width': 1.5 } },
 ];
 const EARTH_IDS = EARTH_LAYERS.map((l) => l.id);
+
+// Every named place on Earth, from OpenStreetMap: shops, cafes, schools..., house numbers, peaks with heights,
+// airports and parks. Added above our own layers so 3D buildings never hide them.
+const POI_CLASS_COLOR = ['match', ['get', 'class'],
+  ['restaurant', 'fast_food', 'cafe', 'bar', 'beer', 'ice_cream', 'food_court'], '#ffb067',
+  ['shop', 'grocery', 'clothing_store', 'bakery', 'butcher', 'alcohol_shop', 'convenience', 'mall', 'department_store'], '#6fe3d6',
+  ['school', 'college', 'kindergarten', 'library', 'university'], '#d7a6ff',
+  ['hospital', 'doctors', 'pharmacy', 'dentist', 'veterinary'], '#ff8a80',
+  ['bus', 'railway', 'ferry_terminal', 'parking', 'fuel', 'car', 'bicycle', 'aerialway'], '#8fb4ff',
+  ['lodging', 'hotel'], '#ffd54f',
+  ['place_of_worship', 'religion'], '#e0c9a6',
+  ['park', 'playground', 'garden', 'sports', 'stadium', 'pitch', 'swimming', 'golf', 'campsite', 'zoo'], '#8ee09a',
+  ['bank', 'atm', 'post', 'town_hall', 'police', 'fire_station', 'office'], '#c9d3ff',
+  '#f2f0ec'];
+const WORLD_LABELS = [
+  { id: 'w-park', type: 'symbol', source: 'omt', 'source-layer': 'park', minzoom: 12.5, filter: ['has', 'name'],
+    layout: { 'text-field': ['coalesce', ['get', 'name:en'], ['get', 'name']], 'text-font': ['Noto Sans Italic'], 'text-size': 11.5, 'text-max-width': 8 },
+    paint: { 'text-color': '#b9f2c2', 'text-halo-color': 'rgba(0,30,0,.75)', 'text-halo-width': 1.3 } },
+  { id: 'w-poi-dot', type: 'circle', source: 'omt', 'source-layer': 'poi', minzoom: 15.3,
+    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 15.3, 2.5, 18, 5], 'circle-color': POI_CLASS_COLOR, 'circle-stroke-color': 'rgba(0,0,0,.6)', 'circle-stroke-width': 1 } },
+  { id: 'w-poi', type: 'symbol', source: 'omt', 'source-layer': 'poi', minzoom: 15.3, filter: ['has', 'name'],
+    layout: { 'text-field': ['coalesce', ['get', 'name:en'], ['get', 'name']], 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 15.3, 10, 18, 12.5],
+      'text-anchor': 'top', 'text-offset': [0, 0.6], 'text-max-width': 9, 'text-optional': true, 'symbol-sort-key': ['coalesce', ['get', 'rank'], 99] },
+    paint: { 'text-color': POI_CLASS_COLOR, 'text-halo-color': 'rgba(0,0,0,.85)', 'text-halo-width': 1.3 } },
+  { id: 'w-housenumber', type: 'symbol', source: 'omt', 'source-layer': 'housenumber', minzoom: 17.3,
+    layout: { 'text-field': ['get', 'housenumber'], 'text-font': ['Noto Sans Regular'], 'text-size': 10, 'text-padding': 1 },
+    paint: { 'text-color': 'rgba(255,255,255,.8)', 'text-halo-color': 'rgba(0,0,0,.8)', 'text-halo-width': 1 } },
+  { id: 'w-peak-high', type: 'symbol', source: 'omt', 'source-layer': 'mountain_peak', minzoom: 6, maxzoom: 10.5,
+    filter: ['all', ['has', 'name'], ['>=', ['to-number', ['coalesce', ['get', 'ele'], 0]], 5500]],
+    layout: { 'text-field': ['concat', '▲ ', ['coalesce', ['get', 'name:en'], ['get', 'name']], '\n', ['to-string', ['get', 'ele']], ' m'],
+      'text-font': ['Noto Sans Bold'], 'text-size': 11.5, 'text-anchor': 'bottom', 'symbol-sort-key': ['-', 0, ['to-number', ['coalesce', ['get', 'ele'], 0]]] },
+    paint: { 'text-color': '#ffffff', 'text-halo-color': 'rgba(20,40,70,.85)', 'text-halo-width': 1.5 } },
+  { id: 'w-peak', type: 'symbol', source: 'omt', 'source-layer': 'mountain_peak', minzoom: 10.5, filter: ['has', 'name'],
+    layout: { 'text-field': ['concat', '▲ ', ['coalesce', ['get', 'name:en'], ['get', 'name']], ['case', ['has', 'ele'], ['concat', '\n', ['to-string', ['get', 'ele']], ' m'], '']],
+      'text-font': ['Noto Sans Bold'], 'text-size': 11, 'text-anchor': 'bottom' },
+    paint: { 'text-color': '#ffffff', 'text-halo-color': 'rgba(20,40,70,.85)', 'text-halo-width': 1.5 } },
+  { id: 'w-airport', type: 'symbol', source: 'omt', 'source-layer': 'aerodrome_label', minzoom: 8.5, filter: ['has', 'name'],
+    layout: { 'text-field': ['concat', '✈ ', ['coalesce', ['get', 'name:en'], ['get', 'name']]], 'text-font': ['Noto Sans Bold'], 'text-size': 11.5 },
+    paint: { 'text-color': '#cfe0ff', 'text-halo-color': 'rgba(0,0,0,.85)', 'text-halo-width': 1.4 } },
+];
+const WORLD_IDS = WORLD_LABELS.map((l) => l.id);
 
 const ROAD_W = (major, minor) => ['interpolate', ['exponential', 1.5], ['zoom'], 10,
   ['match', ['get', 'class'], ['motorway', 'trunk'], major * 0.4, ['primary', 'secondary'], minor * 0.5, 0.3],
@@ -195,6 +243,11 @@ export function addLayers(map, { areas, shapes, pts, pois }) {
   map.addLayer({ id: 'labels', type: 'symbol', source: 'pts', minzoom: 14, filter: ['==', ['get', 'nm'], 1],
     layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 11.5, 'text-offset': [0, -2.2], 'text-letter-spacing': 0.04, 'text-optional': true },
     paint: { 'text-color': c.label, 'text-halo-color': c.halo, 'text-halo-width': 1.4, 'text-opacity': ['match', ['feature-state', 'st'], 2, 1, 1, 0.8, 0.3] } });
+  for (const l of WORLD_LABELS) map.addLayer({ ...l, layout: { ...l.layout, visibility: 'none' } });
+  // explore anywhere: the 10-minute walk around a dropped pin
+  map.addSource('walk', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  map.addLayer({ id: 'walk-fill', type: 'fill', source: 'walk', paint: { 'fill-color': '#4c8dff', 'fill-opacity': 0.07 } });
+  map.addLayer({ id: 'walk-line', type: 'line', source: 'walk', paint: { 'line-color': '#8fb4ff', 'line-width': 1.6, 'line-dasharray': [2, 2], 'line-opacity': 0.9 } });
   map.addLayer({ id: 'area-labels', type: 'symbol', source: 'areas', minzoom: 11.2, maxzoom: 15,
     layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Bold'], 'text-size': 10.5, 'text-transform': 'uppercase', 'text-letter-spacing': 0.14, 'text-optional': true },
     paint: { 'text-color': c.label, 'text-halo-color': c.halo, 'text-halo-width': 1.2, 'text-opacity': ['match', ['feature-state', 'st'], 2, 0.85, 1, 0.55, 0.25] } });
@@ -206,9 +259,21 @@ export function setBaseMode(map, mode) {
   for (const l of STREETS) map.setLayoutProperty(l.id, 'visibility', streets ? 'visible' : 'none');
   map.setLayoutProperty('sat', 'visibility', mode === 'night' ? 'visible' : 'none');
   map.setLayoutProperty('earth', 'visibility', earth ? 'visible' : 'none');
+  for (const id of ['nsw-img', 'vic-img']) map.setLayoutProperty(id, 'visibility', earth ? 'visible' : 'none');
   map.setLayoutProperty('hillshade', 'visibility', earth ? 'visible' : 'none');
   map.setLayoutProperty('lbl-place', 'visibility', earth ? 'visible' : 'none');
   for (const id of EARTH_IDS) map.setLayoutProperty(id, 'visibility', earth ? 'visible' : 'none');
+  for (const id of WORLD_IDS) {
+    map.setLayoutProperty(id, 'visibility', mode === 'night' ? 'none' : 'visible');
+    if (map.getLayer(id)?.type === 'symbol') {
+      map.setPaintProperty(id, 'text-halo-color', mode === 'light' ? 'rgba(255,255,255,.95)' : id.startsWith('w-peak') ? 'rgba(20,40,70,.85)' : 'rgba(0,0,0,.85)');
+    }
+  }
+  map.setPaintProperty('w-poi', 'text-color', mode === 'light' ? '#3c4043' : POI_CLASS_COLOR);
+  map.setPaintProperty('w-housenumber', 'text-color', mode === 'light' ? '#5f6368' : 'rgba(255,255,255,.8)');
+  for (const id of ['w-peak-high', 'w-peak']) map.setPaintProperty(id, 'text-color', mode === 'light' ? '#3b2a1a' : '#ffffff');
+  map.setPaintProperty('w-park', 'text-color', mode === 'light' ? '#2e7d32' : '#b9f2c2');
+  map.setPaintProperty('w-airport', 'text-color', mode === 'light' ? '#1a73e8' : '#cfe0ff');
   map.setLayoutProperty('lbl-road', 'visibility', earth ? 'none' : 'visible');
   // real 3D buildings everywhere in the world: pale stone in Earth view, lit from the side
   map.setLayerZoomRange('city', earth ? 14 : 13.5, 24);
@@ -287,16 +352,33 @@ function phaseAt(alt) {
 }
 
 /** Light the scene for a sun position. Building faces are shaded from the sun's direction; Earth view also gets sky and imagery tone. */
-export function setSun(map, sun, mode) {
+export function setSun(map, sun, mode, wx = null) {
   const ph = phaseAt(sun.alt);
+  // weather: cloud dims the light and the ground; rain and fog more so
+  const cloud = wx?.cloud != null ? wx.cloud / 100 : 0;
+  const wet = wx && ['rain', 'drizzle', 'storm', 'snow'].includes(wx.fx) ? 1 : 0;
+  const fog = wx?.fx === 'fog' ? 1 : 0;
+  const dim = 1 - 0.16 * cloud - 0.12 * wet - 0.1 * fog;
+  ph.bright *= dim;
+  ph.li *= 1 - 0.35 * cloud;
+  ph.sat -= 0.15 * cloud + 0.1 * wet;
+  if (cloud > 0.6 || wet || fog) {
+    const grey = fog ? 'c9cfd6' : wet ? '8c96a3' : 'a9b6c6';
+    const g = Math.min(1, cloud * 0.8 + wet * 0.3 + fog * 0.6);
+    ph.sky = mix('#' + ph.sky, '#' + grey, g * 0.75).slice(1);
+    ph.hor = mix('#' + ph.hor, '#' + grey, g * 0.85).slice(1);
+    ph.fog = mix('#' + ph.fog, '#' + grey, g).slice(1);
+  }
   // sun up: light comes from the sun's real direction; after sunset: soft light from above (sky glow, street light)
   const polar = sun.alt > 4 ? Math.max(12, Math.min(84, 90 - sun.alt)) : 28;
   try { map.setLight({ anchor: 'map', position: [1.4, sun.az, polar], color: '#' + ph.light, intensity: ph.li }); } catch { /* older GL */ }
   if (mode !== 'earth' || !map.getLayer('earth')) return ph.t;
-  map.setPaintProperty('earth', 'raster-brightness-max', ph.bright);
-  map.setPaintProperty('earth', 'raster-saturation', ph.sat);
+  for (const id of ['earth', 'nsw-img', 'vic-img']) {
+    map.setPaintProperty(id, 'raster-brightness-max', ph.bright);
+    map.setPaintProperty(id, 'raster-saturation', ph.sat);
+  }
   map.setPaintProperty('city', 'fill-extrusion-color', '#' + ph.city);
-  map.setSky({ ...SKY.earth, 'sky-color': '#' + ph.sky, 'horizon-color': '#' + ph.hor, 'fog-color': '#' + ph.fog });
+  map.setSky({ ...SKY.earth, 'sky-color': '#' + ph.sky, 'horizon-color': '#' + ph.hor, 'fog-color': '#' + ph.fog, 'fog-ground-blend': fog ? 0.75 : 0.35 });
   const night = ph.t === 'night' || ph.t === 'dusk';
   // after dark, matching homes glow like lit windows
   map.setPaintProperty('bld', 'fill-extrusion-color', byState(night ? { ...PAL.earth, yes: '#ffcf6a', no: '#3d3a44', unknown: '#9c7c4c' } : PAL.earth));
@@ -335,4 +417,42 @@ export function setRays(map, lines, ends) {
   if (!map.getSource('rays')) return;
   map.getSource('rays').setData({ type: 'FeatureCollection', features: lines });
   map.getSource('ray-ends').setData({ type: 'FeatureCollection', features: ends });
+}
+
+
+export function setWalkCircle(map, lng, lat, metres) {
+  if (!map.getSource('walk')) return;
+  if (lng == null) { map.getSource('walk').setData({ type: 'FeatureCollection', features: [] }); return; }
+  const pts = [];
+  for (let i = 0; i <= 72; i++) {
+    const t = (i / 72) * 2 * Math.PI;
+    pts.push([lng + (metres / (111320 * Math.cos((lat * Math.PI) / 180))) * Math.cos(t), lat + (metres / 110540) * Math.sin(t)]);
+  }
+  map.getSource('walk').setData({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [pts] } }] });
+}
+
+
+// ---------- live rain radar (RainViewer): the last two hours, looping ----------
+let radarTimer = null;
+let radarIds = [];
+export function setRadar(map, host, frames, onFrame) {
+  clearInterval(radarTimer);
+  for (const id of radarIds) { if (map.getLayer(id)) map.removeLayer(id); if (map.getSource(id)) map.removeSource(id); }
+  radarIds = [];
+  if (!frames?.length) return;
+  const before = map.getLayer('w-park') ? 'w-park' : undefined;
+  frames.forEach((f, i) => {
+    const id = `radar-${i}`;
+    map.addSource(id, { type: 'raster', tileSize: 256, maxzoom: 7, attribution: 'Rain radar © RainViewer',
+      tiles: [`${host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`] });
+    map.addLayer({ id, type: 'raster', source: id, paint: { 'raster-opacity': 0, 'raster-opacity-transition': { duration: 350 }, 'raster-fade-duration': 0 } }, before);
+    radarIds.push(id);
+  });
+  let i = frames.length - 1;
+  const show = () => {
+    radarIds.forEach((id, j) => map.setPaintProperty(id, 'raster-opacity', j === i ? 0.72 : 0));
+    onFrame?.(frames[i], i === frames.length - 1);
+  };
+  show();
+  radarTimer = setInterval(() => { i = (i + 1) % frames.length; show(); }, 900);
 }
