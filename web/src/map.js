@@ -17,7 +17,7 @@ const SKY = {
 
 // colours per base look: matching places glow warm, no-match fades into the ground
 const PAL = {
-  earth: { yes: '#ffcf87', unknown: '#e0a85c', no: '#9a978f', sel: '#4c8dff', city: '#e9e4da', label: '#ffffff', halo: 'rgba(0,0,0,.8)', area: '#ffd9a0', areaNo: 'rgba(255,255,255,.35)' },
+  earth: { yes: '#ffa63a', unknown: '#c9b08a', no: '#8f8d88', sel: '#4c8dff', city: '#ebe7df', label: '#ffffff', halo: 'rgba(0,0,0,.8)', area: '#ffb24d', areaNo: 'rgba(255,255,255,.35)' },
   night: { yes: '#ffd9a0', unknown: '#c99a5c', no: '#1c1c20', sel: '#ffffff', city: '#16161a', label: '#f2f0ec', halo: 'rgba(0,0,0,.85)', area: '#ffd9a0', areaNo: '#3a3934' },
   streets: { yes: '#ffd9a0', unknown: '#c99a5c', no: '#2d2e33', sel: '#ffffff', city: '#2a2b30', label: '#f2f0ec', halo: 'rgba(0,0,0,.85)', area: '#ffd9a0', areaNo: '#4a4b50' },
   light: { yes: '#e8710a', unknown: '#f2a93b', no: '#e4e1db', sel: '#1a73e8', city: '#e8e5df', label: '#202124', halo: 'rgba(255,255,255,.95)', area: '#e8710a', areaNo: '#c9c5bd' },
