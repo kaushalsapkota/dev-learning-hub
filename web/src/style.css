@@ -427,3 +427,73 @@ body.flash .wx-fog { opacity: 1; background: rgba(255, 255, 255, .35); transitio
 .explore-pin { width: 26px; height: 34px; position: relative; pointer-events: none; }
 .explore-pin i { position: absolute; left: 3px; top: 0; width: 20px; height: 20px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #4c8dff; border: 3px solid #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, .45); }
 .explore-pin::after { content: ''; position: absolute; left: 9px; bottom: 0; width: 8px; height: 4px; border-radius: 50%; background: rgba(0, 0, 0, .35); }
+
+/* ---- animated landscape header (Nepal: Himalaya, clouds, river, prayer flags; Australia: harbour) ---- */
+.hero { margin: -18px -18px 12px; height: 124px; border-radius: 18px 18px 0 0; overflow: hidden; position: relative; }
+.hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 36px; background: linear-gradient(transparent, var(--glass)); pointer-events: none; }
+.hero svg { width: 100%; height: 100%; display: block; }
+.hero .sun { transition: transform 1.2s ease; }
+.hero .drift-a { animation: hx-drift 80s ease-in-out infinite alternate; }
+.hero .drift-b { animation: hx-drift 55s ease-in-out infinite alternate-reverse; }
+.hero .drift-c { animation: hx-drift 34s ease-in-out infinite alternate; }
+@keyframes hx-drift { to { transform: translateX(-14px); } }
+.hero .cloud { animation: hx-cloud var(--dur) linear infinite; animation-delay: calc(var(--x) * -0.12); }
+@keyframes hx-cloud { from { transform: translateX(-420px); } to { transform: translateX(420px); } }
+.hero .river.flow { stroke-dasharray: 6 16; animation: hx-flow 2.6s linear infinite; opacity: .85; }
+@keyframes hx-flow { to { stroke-dashoffset: -22; } }
+.hero .flag { animation: hx-flutter 1.4s ease-in-out infinite alternate; }
+@keyframes hx-flutter { from { transform: rotate(-9deg) skewY(-4deg); } to { transform: rotate(11deg) skewY(5deg); } }
+.hero .w1 { animation: hx-w1 7s linear infinite; } .hero .w2 { animation: hx-w2 5s linear infinite; } .hero .w3 { animation: hx-w3 4s linear infinite; }
+@keyframes hx-w1 { to { transform: translateX(-40px); } } @keyframes hx-w2 { to { transform: translateX(-30px); } } @keyframes hx-w3 { to { transform: translateX(-24px); } }
+.hero .boat { animation: hx-sail 60s linear infinite; }
+@keyframes hx-sail { 0% { transform: translate(-30px, 0); } 50% { transform: translate(170px, 1px); } 100% { transform: translate(390px, 0); } }
+.hero .gulls path { fill: none; stroke: var(--hx-front); stroke-width: 1; animation: hx-gulls 26s linear infinite; }
+@keyframes hx-gulls { from { transform: translateX(-120px); } to { transform: translateX(400px); } }
+.hero .stars { opacity: 0; transition: opacity 1.5s; }
+.hero .star { fill: #fff; animation: hx-twinkle 3.2s ease-in-out infinite alternate; }
+@keyframes hx-twinkle { from { opacity: .25; } to { opacity: 1; } }
+.hero svg[data-night='1'] .stars { opacity: 1; }
+.hero .rain, .hero .snowfall { display: none; }
+.hero svg[data-fx='rain'] .rain, .hero svg[data-fx='drizzle'] .rain, .hero svg[data-fx='storm'] .rain { display: block; }
+.hero svg[data-fx='drizzle'] .rain line:nth-child(2n) { display: none; }
+.hero svg[data-fx='snow'] .snowfall { display: block; }
+.hero .rain line { stroke: rgba(210, 228, 255, .7); stroke-width: .8; animation: hx-rain .7s linear infinite; }
+@keyframes hx-rain { to { transform: translate(-10px, 140px); } }
+.hero .snowfall circle { fill: #fff; animation: hx-snow 5s linear infinite; }
+@keyframes hx-snow { to { transform: translate(14px, 140px); } }
+.hero .mist { fill: rgba(220, 226, 232, 0); transition: fill 1.5s; }
+.hero svg[data-fx='fog'] .mist { fill: rgba(220, 226, 232, .5); }
+@media (prefers-reduced-motion: reduce) { .hero * { animation: none !important; } }
+
+/* ---- Vivid: an original, game-like look (bold titles, hot accents, heads-up compass) ---- */
+.sw-vivid { background: linear-gradient(135deg, #23c3ef 0 35%, #f3ead3 36% 55%, #ff4f8b 56% 62%, #ffb547 63%); }
+body.vivid { --accent: #ff3d7f; --accent-ink: #ffffff; --likely: #ffb547; }
+body.vivid .ttl { font: 400 44px/0.95 'Bebas Neue', 'Instrument Serif', Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase;
+  background: linear-gradient(92deg, #ff3d7f 0%, #ffb547 55%, #23c3ef 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+body.vivid .ttl em { color: inherit; font-style: normal; }
+body.vivid .count .n { font-family: 'Bebas Neue', 'Instrument Serif', Impact, sans-serif; letter-spacing: .02em; text-shadow: 0 0 22px rgba(255, 61, 127, .55); }
+body.vivid .card h2 { font: 400 36px/1 'Bebas Neue', 'Instrument Serif', Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase; }
+.hud { display: none; position: fixed; z-index: 4; left: calc(var(--panel-w) + var(--gap) * 2 + 8px); bottom: calc(var(--gap) + 52px); width: 84px; height: 84px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .85); background: radial-gradient(circle, rgba(20, 12, 40, .55), rgba(20, 12, 40, .25) 70%); box-shadow: 0 0 0 4px rgba(255, 61, 127, .35), 0 8px 24px rgba(0, 0, 0, .35); cursor: pointer; padding: 0; }
+body.vivid .hud { display: block; }
+.hud .ring { position: absolute; inset: 0; transition: transform .15s linear; }
+.hud .ring i { position: absolute; font: 400 15px/1 'Bebas Neue', Impact, sans-serif; color: #fff; font-style: normal; text-shadow: 0 1px 3px #000; }
+.hud .ring i:nth-child(1) { top: 5px; left: 50%; transform: translateX(-50%); color: #ff3d7f; font-size: 18px; }
+.hud .ring i:nth-child(2) { right: 7px; top: 50%; transform: translateY(-50%); }
+.hud .ring i:nth-child(3) { bottom: 5px; left: 50%; transform: translateX(-50%); }
+.hud .ring i:nth-child(4) { left: 7px; top: 50%; transform: translateY(-50%); }
+.hud b { position: absolute; inset: 0; display: grid; place-items: center; font: 400 17px/1 'Bebas Neue', Impact, sans-serif; color: #fff; letter-spacing: .04em; }
+@media (max-width: 760px) { .hud { left: 10px; bottom: calc(62vh + 60px); width: 64px; height: 64px; } }
+
+/* ---- scenic flight caption ---- */
+.scenic-cap { position: fixed; z-index: 8; left: 50%; bottom: calc(var(--gap) + 54px); transform: translateX(-50%); max-width: min(560px, calc(100vw - 32px));
+  background: var(--glass-strong); backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 20px 12px; text-align: center; }
+.scenic-cap b { display: block; font: 400 30px/1.05 var(--display); margin: 4px 0 4px; }
+body.vivid .scenic-cap b { font-family: 'Bebas Neue', Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase; }
+.scenic-cap span { color: var(--muted); font-size: 13px; }
+.scenic-cap.in { animation: cap-in .7s cubic-bezier(.2, .8, .2, 1); }
+@keyframes cap-in { from { opacity: 0; transform: translate(-50%, 14px); } }
+.sc-dots { display: flex; gap: 5px; justify-content: center; margin-top: 10px; }
+.sc-dots i { width: 18px; height: 3px; border-radius: 2px; background: var(--chip-line); }
+.sc-dots i.on { background: var(--accent); }
+#btn-scenic.live { background: var(--accent); color: var(--accent-ink); }

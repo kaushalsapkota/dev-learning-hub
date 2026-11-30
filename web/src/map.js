@@ -4,9 +4,11 @@ import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 export { sunPosition } from './sun.js';
 
-export const BASE_MODES = ['earth', 'night', 'streets', 'light'];
+export const BASE_MODES = ['earth', 'light', 'vivid', 'night', 'streets'];
 
 const SKY = {
+  vivid: { 'sky-color': '#5ec8ff', 'horizon-color': '#ffc2e0', 'fog-color': '#ffe3c2', 'sky-horizon-blend': 0.7, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.25,
+    'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 10, 0.3, 12, 0] },
   // Earth: a thin blue atmosphere around the globe, fading into clear sky once you are near the ground
   earth: { 'sky-color': '#5d9ee8', 'horizon-color': '#d7ecff', 'fog-color': '#c9dff5', 'sky-horizon-blend': 0.55, 'horizon-fog-blend': 0.7, 'fog-ground-blend': 0.35,
     'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 9, 0.2, 12, 0] },
@@ -18,6 +20,7 @@ const SKY = {
 
 // colours per base look: matching places glow warm, no-match fades into the ground
 const PAL = {
+  vivid: { yes: '#ff3d7f', unknown: '#ffb547', no: '#d9d2c4', sel: '#00b3ff', city: '#ffd6c2', label: '#2b2340', halo: 'rgba(255,255,255,.95)', area: '#ff3d7f', areaNo: '#c9bfae' },
   earth: { yes: '#ffa63a', unknown: '#c9b08a', no: '#8f8d88', sel: '#4c8dff', city: '#ebe7df', label: '#ffffff', halo: 'rgba(0,0,0,.8)', area: '#ffb24d', areaNo: 'rgba(255,255,255,.35)' },
   night: { yes: '#ffd9a0', unknown: '#c99a5c', no: '#1c1c20', sel: '#ffffff', city: '#16161a', label: '#f2f0ec', halo: 'rgba(0,0,0,.85)', area: '#ffd9a0', areaNo: '#3a3934' },
   streets: { yes: '#ffd9a0', unknown: '#c99a5c', no: '#2d2e33', sel: '#ffffff', city: '#2a2b30', label: '#f2f0ec', halo: 'rgba(0,0,0,.85)', area: '#ffd9a0', areaNo: '#4a4b50' },
@@ -102,7 +105,24 @@ const EW = (k = 1) => ['interpolate', ['exponential', 1.6], ['zoom'],
   14, ['match', ['get', 'class'], ['motorway', 'trunk'], 5 * k, ['primary', 'secondary'], 3.5 * k, ['tertiary', 'minor'], 2.2 * k, ['service', 'track'], 1 * k, 0.6 * k],
   18, ['match', ['get', 'class'], ['motorway', 'trunk'], 22 * k, ['primary', 'secondary'], 16 * k, ['tertiary', 'minor'], 11 * k, ['service', 'track'], 6 * k, 2.5 * k]];
 const ROADS = ALL_ROADS.filter((c) => c !== 'path' && c !== 'track');
+const RIVER_W = (k = 1) => ['interpolate', ['exponential', 1.4], ['zoom'],
+  8, ['match', ['get', 'class'], 'river', 1.2 * k, 'canal', 0.6 * k, 0.15 * k],
+  12, ['match', ['get', 'class'], 'river', 2.6 * k, 'canal', 1.4 * k, 'stream', 0.7 * k, 0.4 * k],
+  16, ['match', ['get', 'class'], 'river', 7 * k, 'canal', 4 * k, 'stream', 2.2 * k, 1.2 * k]];
 const EARTH_LAYERS = [
+  { id: 'e-water-sheen', type: 'fill', source: 'omt', 'source-layer': 'water', layout: { visibility: 'none' },
+    paint: { 'fill-color': '#7cc4ff', 'fill-opacity': 0.06 } },
+  { id: 'e-river', type: 'line', source: 'omt', 'source-layer': 'waterway', filter: ['in', ['get', 'class'], ['literal', ['river', 'canal', 'stream']]],
+    layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' },
+    paint: { 'line-color': '#4fa8ff', 'line-width': RIVER_W(1), 'line-opacity': 0.55, 'line-blur': 0.6 } },
+  // dashes that move downstream (OpenStreetMap draws waterways in the direction they flow)
+  { id: 'e-river-flow', type: 'line', source: 'omt', 'source-layer': 'waterway', minzoom: 9, filter: ['in', ['get', 'class'], ['literal', ['river', 'canal', 'stream']]],
+    layout: { visibility: 'none', 'line-cap': 'round' },
+    paint: { 'line-color': '#e6f6ff', 'line-width': RIVER_W(0.45), 'line-opacity': 0.75, 'line-dasharray': [0, 0, 1.5, 4.5] } },
+  { id: 'e-river-name', type: 'symbol', source: 'omt', 'source-layer': 'waterway', minzoom: 10, filter: ['all', ['has', 'name'], ['in', ['get', 'class'], ['literal', ['river', 'canal']]]],
+    layout: { visibility: 'none', 'symbol-placement': 'line', 'text-field': ['coalesce', ['get', 'name:en'], ['get', 'name']], 'text-font': ['Noto Sans Italic'],
+      'text-size': ['interpolate', ['linear'], ['zoom'], 10, 11, 16, 14], 'text-letter-spacing': 0.12, 'symbol-spacing': 420 },
+    paint: { 'text-color': '#bfe3ff', 'text-halo-color': 'rgba(0,30,60,.85)', 'text-halo-width': 1.4 } },
   { id: 'e-water-name', type: 'symbol', source: 'omt', 'source-layer': 'water_name', layout: { visibility: 'none',
     'text-field': ['coalesce', ['get', 'name:en'], ['get', 'name']], 'text-font': ['Noto Sans Italic'], 'text-size': 12, 'text-letter-spacing': 0.1 },
     paint: { 'text-color': '#bfe0ff', 'text-halo-color': 'rgba(0,30,60,.7)', 'text-halo-width': 1.2 } },
@@ -186,7 +206,11 @@ const STREETS = [
   { id: 'st-rail', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['==', ['get', 'class'], 'rail'],
     paint: { 'line-color': '#5b5b66', 'line-width': 1.2, 'line-dasharray': [3, 2] } },
 ];
+// Vivid: an original, saturated "sunny coast" look; after dark it turns neon (see setSun)
+const VIVID_BUILDINGS = ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 8], 0, '#ffd6c2', 18, '#ffb8d1', 50, '#c7b8ff', 120, '#8fd3ff'];
 const STREET_COLORS = {
+  vivid: { 'st-bg': ['background-color', '#f3ead3'], 'st-green': ['fill-color', '#9be38a'], 'st-park': ['fill-color', '#6fdc8c'], 'st-water': ['fill-color', '#23c3ef'],
+    'st-road': ['line-color', ['match', ['get', 'class'], ['motorway'], '#ff4f8b', ['trunk'], '#ff7a59', ['primary', 'secondary'], '#ffb547', '#ffffff']], 'st-rail': ['line-color', '#7a5cff'] },
   dark: { 'st-bg': ['background-color', '#202124'], 'st-green': ['fill-color', '#1f2a22'], 'st-park': ['fill-color', '#22311f'], 'st-water': ['fill-color', '#15233a'],
     'st-road': ['line-color', ['match', ['get', 'class'], ['motorway', 'trunk'], '#a08a66', ['primary', 'secondary'], '#646a75', ['tertiary'], '#4d5159', '#3d4047']], 'st-rail': ['line-color', '#5b5b66'] },
   light: { 'st-bg': ['background-color', '#f5f3ef'], 'st-green': ['fill-color', '#d8ead2'], 'st-park': ['fill-color', '#c8e6c4'], 'st-water': ['fill-color', '#aadaff'],
@@ -253,37 +277,48 @@ export function addLayers(map, { areas, shapes, pts, pois }) {
     paint: { 'text-color': c.label, 'text-halo-color': c.halo, 'text-halo-width': 1.2, 'text-opacity': ['match', ['feature-state', 'st'], 2, 0.85, 1, 0.55, 0.25] } });
 }
 
-export function setBaseMode(map, mode) {
+export function setBaseMode(map, mode, { exaggeration = 1.15, hillshade = 0.35 } = {}) {
   const earth = mode === 'earth';
-  const streets = mode === 'streets' || mode === 'light';
+  const streets = mode === 'streets' || mode === 'light' || mode === 'vivid';
+  const bright = mode === 'light' || mode === 'vivid';
   for (const l of STREETS) map.setLayoutProperty(l.id, 'visibility', streets ? 'visible' : 'none');
   map.setLayoutProperty('sat', 'visibility', mode === 'night' ? 'visible' : 'none');
   map.setLayoutProperty('earth', 'visibility', earth ? 'visible' : 'none');
   for (const id of ['nsw-img', 'vic-img']) map.setLayoutProperty(id, 'visibility', earth ? 'visible' : 'none');
-  map.setLayoutProperty('hillshade', 'visibility', earth ? 'visible' : 'none');
+  map.setLayoutProperty('hillshade', 'visibility', mode === 'night' ? 'none' : 'visible');
+  // hill shading sits above the land colours of the street looks but below their roads
+  if (map.getLayer('st-road')) map.moveLayer('hillshade', 'st-road');
   map.setLayoutProperty('lbl-place', 'visibility', earth ? 'visible' : 'none');
-  for (const id of EARTH_IDS) map.setLayoutProperty(id, 'visibility', earth ? 'visible' : 'none');
+  const WATER_IDS = ['e-water-sheen', 'e-river', 'e-river-flow', 'e-river-name'];
+  for (const id of EARTH_IDS) map.setLayoutProperty(id, 'visibility', earth || (bright && WATER_IDS.includes(id)) ? 'visible' : 'none');
+  map.setPaintProperty('e-river', 'line-color', mode === 'vivid' ? '#00a8e8' : mode === 'light' ? '#6fb8f2' : '#4fa8ff');
+  map.setPaintProperty('e-river-name', 'text-color', bright ? '#1f5f99' : '#bfe3ff');
+  map.setPaintProperty('e-river-name', 'text-halo-color', bright ? 'rgba(255,255,255,.9)' : 'rgba(0,30,60,.85)');
   for (const id of WORLD_IDS) {
     map.setLayoutProperty(id, 'visibility', mode === 'night' ? 'none' : 'visible');
     if (map.getLayer(id)?.type === 'symbol') {
-      map.setPaintProperty(id, 'text-halo-color', mode === 'light' ? 'rgba(255,255,255,.95)' : id.startsWith('w-peak') ? 'rgba(20,40,70,.85)' : 'rgba(0,0,0,.85)');
+      map.setPaintProperty(id, 'text-halo-color', bright ? 'rgba(255,255,255,.95)' : id.startsWith('w-peak') ? 'rgba(20,40,70,.85)' : 'rgba(0,0,0,.85)');
     }
   }
-  map.setPaintProperty('w-poi', 'text-color', mode === 'light' ? '#3c4043' : POI_CLASS_COLOR);
-  map.setPaintProperty('w-housenumber', 'text-color', mode === 'light' ? '#5f6368' : 'rgba(255,255,255,.8)');
-  for (const id of ['w-peak-high', 'w-peak']) map.setPaintProperty(id, 'text-color', mode === 'light' ? '#3b2a1a' : '#ffffff');
-  map.setPaintProperty('w-park', 'text-color', mode === 'light' ? '#2e7d32' : '#b9f2c2');
-  map.setPaintProperty('w-airport', 'text-color', mode === 'light' ? '#1a73e8' : '#cfe0ff');
+  map.setPaintProperty('w-poi', 'text-color', bright ? (mode === 'vivid' ? '#2b2340' : '#3c4043') : POI_CLASS_COLOR);
+  map.setPaintProperty('w-housenumber', 'text-color', bright ? '#5f6368' : 'rgba(255,255,255,.8)');
+  for (const id of ['w-peak-high', 'w-peak']) map.setPaintProperty(id, 'text-color', bright ? '#3b2a1a' : '#ffffff');
+  map.setPaintProperty('w-park', 'text-color', bright ? '#2e7d32' : '#b9f2c2');
+  map.setPaintProperty('w-airport', 'text-color', bright ? '#1a73e8' : '#cfe0ff');
   map.setLayoutProperty('lbl-road', 'visibility', earth ? 'none' : 'visible');
   // real 3D buildings everywhere in the world: pale stone in Earth view, lit from the side
   map.setLayerZoomRange('city', earth ? 14 : 13.5, 24);
   map.setPaintProperty('city', 'fill-extrusion-opacity', earth ? 0.92 : 0.85);
   map.setPaintProperty('city', 'fill-extrusion-vertical-gradient', true);
   map.setLayoutProperty('roads', 'visibility', mode === 'night' ? 'visible' : 'none');
-  try { map.setTerrain(earth ? { source: 'dem', exaggeration: 1.15 } : null); } catch { /* terrain unsupported */ }
-  for (const [id, [k, v]] of Object.entries(STREET_COLORS[mode === 'light' ? 'light' : 'dark'])) map.setPaintProperty(id, k, v);
+  try { map.setTerrain(mode === 'night' ? null : { source: 'dem', exaggeration }); } catch { /* terrain unsupported */ }
+  map.setPaintProperty('hillshade', 'hillshade-exaggeration', bright ? hillshade + 0.15 : hillshade);
+  map.setPaintProperty('hillshade', 'hillshade-shadow-color', bright ? 'rgba(60,40,20,.35)' : 'rgba(0,0,0,.45)');
+  map.setPaintProperty('hillshade', 'hillshade-highlight-color', bright ? 'rgba(255,255,255,.35)' : 'rgba(255,255,255,.12)');
+  for (const [id, [k, v]] of Object.entries(STREET_COLORS[mode === 'light' ? 'light' : mode === 'vivid' ? 'vivid' : 'dark'])) map.setPaintProperty(id, k, v);
+  map.setPaintProperty('st-road', 'line-blur', 0);
   const c = PAL[mode];
-  map.setPaintProperty('city', 'fill-extrusion-color', c.city);
+  map.setPaintProperty('city', 'fill-extrusion-color', mode === 'vivid' ? VIVID_BUILDINGS : c.city);
   map.setPaintProperty('bld', 'fill-extrusion-color', byState(c));
   map.setPaintProperty('site-fill', 'fill-color', byState(c));
   map.setPaintProperty('glow', 'circle-color', byState(c));
@@ -292,13 +327,13 @@ export function setBaseMode(map, mode) {
   map.setPaintProperty('area-fill', 'fill-color', ['case', ['boolean', ['feature-state', 'sel'], false], c.sel,
     ['match', ['feature-state', 'st'], 2, mode === 'light' ? ['interpolate', ['linear'], ['coalesce', ['feature-state', 'p'], 0.5], 0, '#f6c896', 1, '#c2410c'] :
       ['interpolate', ['linear'], ['coalesce', ['feature-state', 'p'], 0.5], 0, '#ffe7c2', 0.5, '#ffc27a', 1, '#ff8a5c'], 1, c.unknown, c.no]]);
-  map.setPaintProperty('area-fill', 'fill-opacity', ['case', ['boolean', ['feature-state', 'sel'], false], 0.05, ['match', ['feature-state', 'st'], 2, mode === 'light' ? 0.2 : 0.1, 1, 0.07, 0]]);
+  map.setPaintProperty('area-fill', 'fill-opacity', ['case', ['boolean', ['feature-state', 'sel'], false], 0.05, ['match', ['feature-state', 'st'], 2, bright ? 0.07 : 0.1, 1, 0.05, 0]]);
   for (const id of ['labels', 'area-labels']) { map.setPaintProperty(id, 'text-color', c.label); map.setPaintProperty(id, 'text-halo-color', c.halo); }
-  map.setPaintProperty('lbl-road', 'text-color', mode === 'light' ? '#4d5156' : '#e4dfd5');
-  map.setPaintProperty('lbl-road', 'text-halo-color', mode === 'light' ? '#ffffff' : 'rgba(0,0,0,.9)');
-  map.setPaintProperty('poi-labels', 'text-halo-color', mode === 'light' ? '#ffffff' : 'rgba(0,0,0,.85)');
-  map.setPaintProperty('bg', 'background-color', mode === 'light' ? '#f5f3ef' : earth ? '#0b1a2e' : '#050506');
-  map.setSky(mode === 'light' ? SKY.light : earth ? SKY.earth : SKY.dark);
+  map.setPaintProperty('lbl-road', 'text-color', bright ? '#4d5156' : '#e4dfd5');
+  map.setPaintProperty('lbl-road', 'text-halo-color', bright ? '#ffffff' : 'rgba(0,0,0,.9)');
+  map.setPaintProperty('poi-labels', 'text-halo-color', bright ? '#ffffff' : 'rgba(0,0,0,.85)');
+  map.setPaintProperty('bg', 'background-color', mode === 'light' ? '#f5f3ef' : mode === 'vivid' ? '#f3ead3' : earth ? '#0b1a2e' : '#050506');
+  map.setSky(mode === 'light' ? SKY.light : mode === 'vivid' ? SKY.vivid : earth ? SKY.earth : SKY.dark);
 }
 
 export function setHighlights(map, { glow = true, bounds = true, labels = true }) {
@@ -372,6 +407,23 @@ export function setSun(map, sun, mode, wx = null) {
   // sun up: light comes from the sun's real direction; after sunset: soft light from above (sky glow, street light)
   const polar = sun.alt > 4 ? Math.max(12, Math.min(84, 90 - sun.alt)) : 28;
   try { map.setLight({ anchor: 'map', position: [1.4, sun.az, polar], color: '#' + ph.light, intensity: ph.li }); } catch { /* older GL */ }
+  if (mode === 'vivid' && map.getLayer('st-road')) {
+    const dark = ph.t === 'night' || ph.t === 'dusk';
+    map.setPaintProperty('st-road', 'line-color', dark
+      ? ['match', ['get', 'class'], ['motorway'], '#ff3df2', ['trunk'], '#ff7a59', ['primary', 'secondary'], '#00e5ff', '#7c5cff']
+      : STREET_COLORS.vivid['st-road'][1]);
+    map.setPaintProperty('st-road', 'line-blur', dark ? 1.2 : 0);
+    map.setPaintProperty('st-bg', 'background-color', dark ? '#120c24' : '#f3ead3');
+    map.setPaintProperty('st-water', 'fill-color', dark ? '#1b1446' : '#23c3ef');
+    map.setPaintProperty('st-park', 'fill-color', dark ? '#14302a' : '#6fdc8c');
+    map.setPaintProperty('st-green', 'fill-color', dark ? '#162a22' : '#9be38a');
+    map.setPaintProperty('city', 'fill-extrusion-color', dark ? '#2a1f45' : VIVID_BUILDINGS);
+    map.setPaintProperty('bg', 'background-color', dark ? '#120c24' : '#f3ead3');
+    map.setSky(dark ? { ...SKY.dark, 'sky-color': '#1a0f3a', 'horizon-color': '#ff3d7f', 'fog-color': '#2a1450' }
+      : ph.t === 'golden' ? { ...SKY.vivid, 'sky-color': '#ff9a76', 'horizon-color': '#ffd36e', 'fog-color': '#ffc2a8' } : SKY.vivid);
+    map.setPaintProperty('bld', 'fill-extrusion-color', byState(dark ? { ...PAL.vivid, yes: '#ff3df2', no: '#3a2d5c', unknown: '#ffb547' } : PAL.vivid));
+    return ph.t;
+  }
   if (mode !== 'earth' || !map.getLayer('earth')) return ph.t;
   for (const id of ['earth', 'nsw-img', 'vic-img']) {
     map.setPaintProperty(id, 'raster-brightness-max', ph.bright);
@@ -455,4 +507,19 @@ export function setRadar(map, host, frames, onFrame) {
   };
   show();
   radarTimer = setInterval(() => { i = (i + 1) % frames.length; show(); }, 900);
+}
+
+
+// Rivers flow and water shimmers: two paint properties, a few times a second.
+export function startFlow(map) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // a dash travelling along the line: [gap-before, dash, gap-after] shifted step by step
+  const seq = [];
+  for (let k = 0; k < 10; k++) { const a = k * 0.45; seq.push([0, a, 1.5, 4.5 - a]); } // a 1.5-long dash sliding along a 6-long period
+  let i = 0;
+  setInterval(() => {
+    if (!map.getLayer('e-river-flow') || map.getLayoutProperty('e-river-flow', 'visibility') !== 'visible') return;
+    map.setPaintProperty('e-river-flow', 'line-dasharray', seq[(i = (i + 1) % seq.length)]);
+    map.setPaintProperty('e-water-sheen', 'fill-opacity', 0.05 + 0.04 * Math.sin(performance.now() / 1400));
+  }, 110);
 }
