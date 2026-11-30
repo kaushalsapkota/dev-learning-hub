@@ -79,8 +79,9 @@ kbd { border: 1px solid var(--chip-line); border-radius: 5px; padding: 0 5px; fo
 .panel.left { left: var(--gap); width: var(--panel-w); padding: 18px 18px 22px; }
 .panel.right { right: var(--gap); width: var(--right-w); padding: 16px 18px; top: calc(var(--gap) + 52px); }
 body.nolog .panel.right { transform: translateX(calc(100% + 40px)); opacity: 0; pointer-events: none; }
-body.hidepanels .panel, body.hidepanels .topbar button:not(#btn-hide), body.hidepanels .card, body.hidepanels .note { opacity: 0; pointer-events: none; }
-.brandline { display: flex; align-items: center; gap: 6px; }
+body.hidepanels .panel, body.hidepanels .topbar > button, body.hidepanels .card, body.hidepanels .note { opacity: 0; pointer-events: none; }
+.brandline { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+#map:not(.turned) .maplibregl-ctrl-group:has(> .maplibregl-ctrl-compass:only-child) { display: none; }
 .mark { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); margin-right: 2px; }
 #city-pick { background: transparent; border: 0; color: var(--text); letter-spacing: .14em; text-transform: uppercase; font-size: 10.5px; cursor: pointer; padding: 0; }
 #city-pick option, #city-pick optgroup { background: var(--glass-strong); color: var(--text); }
@@ -341,8 +342,7 @@ body.far .city-pin { display: flex; }
 .city-pin.below span { order: 2; }
 
 /* ---- sun & time of day ---- */
-.sunbar { position: fixed; top: var(--gap); left: calc(var(--panel-w) + var(--gap) * 2); z-index: 6; display: flex; align-items: center; gap: 10px;
-  background: var(--glass); backdrop-filter: blur(16px); border: 1px solid var(--line); border-radius: 18px; padding: 8px 12px 8px 8px; box-shadow: var(--shadow); width: min(470px, calc(100vw - var(--panel-w) - 560px)); min-width: 330px; }
+.sunbar { display: flex; align-items: center; gap: 10px; }
 .sun-ic { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 120%, #ffb347, #ff7a45 45%, #3a2a5a); cursor: pointer; display: grid; place-items: center; flex: none; }
 .sun-ic i { width: 14px; height: 14px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 14px 4px rgba(255, 214, 120, .85); }
 .sunbar[data-phase='night'] .sun-ic { background: radial-gradient(circle at 50% 120%, #1a2140, #05070f); }
@@ -360,15 +360,14 @@ body.far .city-pin { display: flex; }
 .sun-presets button { border: 1px solid var(--line); background: var(--chip); border-radius: 8px; padding: 3px 7px; font-size: 11px; cursor: pointer; color: var(--muted); }
 .sun-presets button:hover, .sun-presets button.on { color: var(--accent); border-color: var(--accent); }
 #sun-play.live { background: var(--accent); color: var(--accent-ink); }
-@media (max-width: 1500px) { .sunbar { top: calc(var(--gap) + 50px); width: min(470px, calc(100vw - var(--panel-w) - var(--gap) * 3 - (var(--right-w) + var(--gap)))); } }
 @media (max-width: 760px) {
-  .sunbar { left: var(--gap); right: var(--gap); width: auto; min-width: 0; top: 54px; padding: 6px 8px; gap: 8px; }
+  .sunbar { gap: 8px; }
   .sun-ic { width: 32px; height: 32px; }
   .sun-presets { grid-template-columns: repeat(5, auto); }
   .sun-presets button { padding: 2px 5px; }
   .sun-top span { display: none; }
 }
-body.hidepanels .sunbar { opacity: 0; pointer-events: none; }
+body.hidepanels .look { opacity: 0; pointer-events: none; }
 
 /* ---- camera buttons on cards ---- */
 .cam { display: flex; gap: 6px; margin: 12px 0 2px; flex-wrap: wrap; }
@@ -382,9 +381,8 @@ body.hidepanels .sunbar { opacity: 0; pointer-events: none; }
 .wx span { font-size: 18px; line-height: 1; }
 .wx b { font: 400 18px/1 var(--display); font-variant-numeric: tabular-nums; }
 .wx:hover, .wx.on { border-color: var(--accent); }
-.wx-panel { position: fixed; z-index: 7; top: calc(var(--gap) + 74px); left: calc(var(--panel-w) + var(--gap) * 2); width: min(470px, calc(100vw - 32px));
+.wx-panel { position: fixed; z-index: 7; top: calc(var(--gap) + 58px); left: calc(var(--panel-w) + var(--gap) * 2); width: min(470px, calc(100vw - 32px));
   background: var(--glass-strong); backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 16px 16px; }
-@media (max-width: 1360px) { .wx-panel { top: calc(var(--gap) + 124px); } }
 @media (max-width: 760px) { .wx-panel { left: 10px; right: 10px; width: auto; top: 120px; max-height: 60vh; overflow-y: auto; } }
 .wx-now { display: flex; align-items: center; gap: 14px; }
 .wx-now .ic { font-size: 44px; line-height: 1; }
@@ -518,32 +516,90 @@ body.mtk .note { left: calc(var(--panel-w) + var(--gap) * 2 + 150px); bottom: ca
   body.collapsed .layer-menu { max-height: calc(100vh - 190px); }
 }
 
-/* ---------- style dock (top) and place bar (bottom): map looks and quick flights, as on Maptoolkit's own map ---------- */
-.styledock, .placebar { position: fixed; z-index: 5; display: flex; justify-content: center; pointer-events: none;
-  left: calc(var(--panel-w) + var(--gap) * 2); right: calc(var(--right-w) + var(--gap) * 2 + 48px); }
-body.nolog .styledock, body.nolog .placebar { right: calc(var(--gap) + 52px); }
-.styledock { top: calc(var(--gap) + 84px); }
-@media (max-width: 1500px) { .styledock { top: calc(var(--gap) + 134px); } }
-.placebar { bottom: calc(var(--gap) + 40px); }
-.sd-in, .pb-in { pointer-events: auto; display: flex; align-items: center; gap: 2px; max-width: 100%; overflow-x: auto; scrollbar-width: none;
-  padding: 4px; border-radius: 14px; background: var(--glass-strong); backdrop-filter: blur(16px) saturate(1.3); border: 1px solid var(--line); box-shadow: var(--shadow); }
-.sd-in::-webkit-scrollbar, .pb-in::-webkit-scrollbar { display: none; }
-.sd-group { display: flex; gap: 2px; }
-.sd-in button, .pb-in button { flex: none; border: 0; background: none; color: var(--text); font: 500 13px/1 var(--body); padding: 8px 11px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
-.sd-in button:hover, .pb-in button:hover { background: var(--chip); }
-.sd-in button.on { background: var(--text); color: var(--bg); }
-.sd-sep { flex: none; width: 1px; height: 20px; background: var(--line); margin: 0 6px; }
-.sd-lang { flex: none; font: 500 12.5px var(--body); color: var(--text); background: var(--chip); border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; margin-left: 4px; }
-.sd-custom { flex: none; font: 600 12.5px var(--body); color: var(--accent-ink); background: var(--accent); border-radius: 9px; padding: 7px 10px; margin-left: 4px; text-decoration: none; white-space: nowrap; }
-.pb-in button { font-size: 12.5px; padding: 7px 10px; }
-.pb-in button:first-child { font-weight: 600; }
-.pb-globe { display: inline-flex; align-items: center; gap: 5px; border-left: 1px solid var(--line) !important; border-radius: 0 10px 10px 0 !important; margin-left: 2px; }
-body.hidepanels .styledock, body.hidepanels .placebar { opacity: 0; pointer-events: none; }
-body.hidepanels .styledock *, body.hidepanels .placebar * { pointer-events: none; }
-/* Maptoolkit's logo sits bottom-left of the map area: keep the place bar clear of it */
-body.mtk .placebar { left: calc(var(--panel-w) + var(--gap) * 2 + 120px); bottom: calc(var(--gap) + 66px); }
-@media (max-width: 760px) { .styledock, .placebar { display: none; } }
 
-.sd-in.more-r, .pb-in.more-r { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
-.sd-in.more-l.more-r, .pb-in.more-l.more-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 88%, transparent); }
-.sd-in.more-l:not(.more-r), .pb-in.more-l:not(.more-r) { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%); mask-image: linear-gradient(90deg, transparent, #000 12%); }
+/* ---------- tidier chrome ---------- */
+.space { z-index: 0; display: block; width: 100vw; height: 100vh; transition: opacity .4s; }
+#map { z-index: 1; }
+.more { position: relative; }
+.more > button { background: var(--glass); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; cursor: pointer; font-size: 12.5px; color: var(--text); }
+.more-menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 190px; padding: 6px; border-radius: 14px; background: var(--glass-strong);
+  backdrop-filter: blur(16px); border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 2px; z-index: 9; }
+.more-menu button { text-align: left; border: 0; background: none; backdrop-filter: none; color: var(--text); font: 500 13px var(--body); padding: 9px 10px; border-radius: 9px; cursor: pointer; }
+.more-menu button:hover { background: var(--chip); }
+#ctl-tilt.on { background: var(--text); color: var(--bg); border-color: transparent; }
+
+/* ---------- the Map menu: one button, everything about the map's look inside ---------- */
+.look { position: fixed; top: var(--gap); left: calc(var(--panel-w) + var(--gap) * 2); z-index: 7; }
+.look-btn { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: 14px; border: 1px solid var(--line); cursor: pointer;
+  background: var(--glass); backdrop-filter: blur(14px); box-shadow: var(--shadow); color: var(--text); font: 500 13px var(--body); text-align: left; }
+.look-btn:hover, .look.open .look-btn { border-color: var(--accent); }
+.look-sw { width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--line); flex: none; }
+.look-txt { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.look-txt b { font-weight: 600; font-size: 13px; white-space: nowrap; }
+.look-txt small { color: var(--muted); font-size: 11.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.look-wx { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.look-wx:empty { display: none; }
+.look-caret { color: var(--muted); transition: transform .2s; }
+.look.open .look-caret { transform: rotate(180deg); }
+.look-pop { position: absolute; top: calc(100% + 8px); left: 0; width: 400px; max-height: calc(100vh - 110px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 6px 16px 14px; border-radius: 18px; background: var(--glass-strong); backdrop-filter: blur(18px); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.lp-sec { padding: 12px 0 4px; }
+.lp-sec + .lp-sec { border-top: 1px solid var(--line); }
+.lp-sec > .k { margin-bottom: 9px; }
+.tiles-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.tiles-g button { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 6px 2px 7px; border: 1px solid transparent; border-radius: 11px;
+  background: none; color: var(--text); font: 500 12px/1.1 var(--body); cursor: pointer; }
+.tiles-g button::before { content: ''; width: 100%; height: 40px; border-radius: 8px; border: 1px solid var(--line); background: var(--sw, var(--chip)); }
+.tiles-g button:hover { background: var(--chip); }
+.tiles-g button.on { border-color: var(--accent); color: var(--accent); }
+.styledock .sd-in { display: block; }
+.lp-lang { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+.lp-lang select, .sd-lang { flex: 1; font: 500 12.5px var(--body); color: var(--text); background: var(--chip); border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; }
+.sd-custom { font: 600 11.5px var(--body); color: var(--accent); text-decoration: none; letter-spacing: 0; text-transform: none; }
+.pb-in { display: flex; flex-wrap: wrap; gap: 6px; }
+.pb-in button { border: 1px solid var(--line); background: var(--chip); color: var(--text); font: 500 12.5px var(--body); padding: 6px 10px; border-radius: 999px; cursor: pointer; }
+.pb-in button:hover { border-color: var(--accent); color: var(--accent); }
+.pb-in button:first-child { font-weight: 600; }
+.pb-globe { display: inline-flex; align-items: center; gap: 5px; }
+.look .sunbar .sun-presets { grid-template-columns: repeat(5, auto); }
+/* swatches: what each map looks like */
+#sd-mtk [data-s='summer'] { --sw: linear-gradient(135deg, #dfeccf 0 40%, #9fd0f2 40% 54%, #f6f1e6 54% 76%, #f0c58f 76%); }
+#sd-mtk [data-s='hiking'] { --sw: repeating-linear-gradient(160deg, #e9e3cf 0 6px, #d9cfb0 6px 7px), #e9e3cf; }
+#sd-mtk [data-s='winter'] { --sw: linear-gradient(135deg, #ffffff 0 45%, #dbe8f5 45% 60%, #b9d3ee 60%); }
+#sd-mtk [data-s='street'] { --sw: linear-gradient(135deg, #f2efe9 0 42%, #ffd27a 42% 48%, #f2efe9 48% 70%, #ffffff 70% 74%, #e6e2da 74%); }
+#sd-mtk [data-s='light'] { --sw: linear-gradient(135deg, #f7f7f7 0 45%, #e2e2e2 45% 50%, #f7f7f7 50%); }
+#sd-mtk [data-s='dark'] { --sw: linear-gradient(135deg, #24272c 0 45%, #4a4f58 45% 50%, #24272c 50%); }
+#sd-mtk [data-s='cycling'] { --sw: linear-gradient(135deg, #eef2e6 0 40%, #2f9e5a 40% 45%, #eef2e6 45% 70%, #e05a8a 70% 74%, #eef2e6 74%); }
+#sd-own [data-mode='light'], .look-sw.sw-light { --sw: linear-gradient(135deg, #f5f3ef 40%, #fbd277 41% 46%, #c8e6c4 47%); }
+#sd-own [data-mode='earth'], .look-sw.sw-earth { --sw: radial-gradient(circle at 40% 40%, #3f7bc4 0 30%, #2f6e3a 31% 45%, #1d4f8f 46%); }
+#sd-own [data-mode='vivid'], .look-sw.sw-vivid { --sw: linear-gradient(135deg, #9be38a 0 35%, #23c3ef 35% 55%, #ffb547 55% 62%, #f3ead3 62%); }
+#sd-own [data-mode='night'], .look-sw.sw-night { --sw: radial-gradient(circle at 60% 40%, #ffd9a0 0 3px, transparent 4px), linear-gradient(135deg, #0b0d10, #1b1a17); }
+.look-sw.sw-streets { --sw: linear-gradient(135deg, #202124 40%, #646a75 41% 45%, #202124 46%); }
+.look-sw { background: var(--sw, var(--chip)); }
+.look-sw.sw-mtk-summer { --sw: linear-gradient(135deg, #dfeccf 0 40%, #9fd0f2 40% 54%, #f6f1e6 54% 76%, #f0c58f 76%); }
+.look-sw.sw-mtk-hiking { --sw: repeating-linear-gradient(160deg, #e9e3cf 0 6px, #d9cfb0 6px 7px); }
+.look-sw.sw-mtk-winter { --sw: linear-gradient(135deg, #ffffff 0 45%, #dbe8f5 45% 60%, #b9d3ee 60%); }
+.look-sw.sw-mtk-street { --sw: linear-gradient(135deg, #f2efe9 0 42%, #ffd27a 42% 48%, #f2efe9 48%); }
+.look-sw.sw-mtk-light { --sw: linear-gradient(135deg, #f7f7f7 0 45%, #e2e2e2 45% 50%, #f7f7f7 50%); }
+.look-sw.sw-mtk-dark { --sw: linear-gradient(135deg, #24272c 0 45%, #4a4f58 45% 50%, #24272c 50%); }
+.look-sw.sw-mtk-cycling { --sw: linear-gradient(135deg, #eef2e6 0 40%, #2f9e5a 40% 45%, #eef2e6 45% 70%, #e05a8a 70% 74%, #eef2e6 74%); }
+/* the layers button keeps to layers: the looks live in the Map menu */
+.layer-menu > button[data-mode], .layer-menu > #mtk-styles { display: none; }
+.layer-menu > .hl:first-of-type { border-top: 0; margin-top: 0; }
+/* a calmer panel: the title leads, no picture above it */
+#filters > .hero { display: none; }
+@media (max-width: 760px) {
+  .look { top: 54px; left: var(--gap); max-width: calc(100vw - var(--gap) * 2 - 60px); }
+  .look.open { z-index: 40; }
+  .look-btn { max-width: 100%; }
+  .look-pop { position: fixed; left: var(--gap); right: var(--gap); top: 108px; width: auto; max-height: calc(100dvh - 130px); }
+}
+/* the light and weather row inside the Map menu: time and slider on top, presets below */
+.look .sunbar { flex-wrap: wrap; gap: 8px 10px; }
+.look .sun-main { flex: 1 1 200px; }
+.look .sun-presets { flex: 1 0 100%; display: flex; gap: 4px; }
+.look .sun-presets button { flex: 1; padding: 5px 0; font-size: 11.5px; }
+.look .sun-presets #sun-play { flex: 0 0 34px; }
+.look .sun-top span { white-space: normal; display: block; font-size: 11px; line-height: 1.3; }
+.look .sun-top { flex-direction: column; align-items: flex-start; gap: 3px; white-space: normal; }
+@media (max-width: 760px) { .controls .zoom { display: none; } }
