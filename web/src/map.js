@@ -267,8 +267,8 @@ const mix = (a, b, t) => {
 };
 // looks at four sun heights; anything between is blended
 const PHASES = [
-  { alt: -12, sky: '05070f', hor: '1a2140', fog: '0b0e1a', city: '2a2833', light: '9fb4ff', li: 0.18, bright: 0.2, sat: -0.35 },
-  { alt: -2, sky: '2b2f5e', hor: 'ff7a45', fog: '5a4a6a', city: '8d7f8f', light: 'ff9a6a', li: 0.3, bright: 0.5, sat: -0.1 },
+  { alt: -12, sky: '05070f', hor: '1a2140', fog: '0b0e1a', city: '24232c', light: 'fff1d6', li: 0.12, bright: 0.24, sat: -0.35 },
+  { alt: -2, sky: '2b2f5e', hor: 'ff7a45', fog: '5a4a6a', city: '6f6474', light: 'ffd2a8', li: 0.22, bright: 0.5, sat: -0.1 },
   { alt: 8, sky: '7a7fb8', hor: 'ffb070', fog: 'f0c49a', city: 'f3d6b0', light: 'ffc78a', li: 0.42, bright: 0.86, sat: 0.2 },
   { alt: 30, sky: '5d9ee8', hor: 'd7ecff', fog: 'c9dff5', city: 'ebe7df', light: 'ffffff', li: 0.5, bright: 1, sat: 0.12 },
 ];
@@ -289,7 +289,8 @@ function phaseAt(alt) {
 /** Light the scene for a sun position. Building faces are shaded from the sun's direction; Earth view also gets sky and imagery tone. */
 export function setSun(map, sun, mode) {
   const ph = phaseAt(sun.alt);
-  const polar = Math.max(12, Math.min(84, 90 - Math.max(sun.alt, 4)));
+  // sun up: light comes from the sun's real direction; after sunset: soft light from above (sky glow, street light)
+  const polar = sun.alt > 4 ? Math.max(12, Math.min(84, 90 - sun.alt)) : 28;
   try { map.setLight({ anchor: 'map', position: [1.4, sun.az, polar], color: '#' + ph.light, intensity: ph.li }); } catch { /* older GL */ }
   if (mode !== 'earth' || !map.getLayer('earth')) return ph.t;
   map.setPaintProperty('earth', 'raster-brightness-max', ph.bright);
