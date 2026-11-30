@@ -272,12 +272,15 @@ const STEPS = {
 
 // What the city's official rent source is, in words (NSW bond data by postcode; Victoria's Rental Report by suburb).
 const RM = () => data.rent_meta || {};
-const rentsPending = () => !!RM().pending;
+// an Australian city whose state's official rents are not in the map yet (Victoria's file, Queensland, WA, SA, ACT)
+const rentsPending = () => data.city.country === 'Australia' && (!data.rent_meta || !!RM().pending);
+const stateWord = () => STATE_NAME[data.city.state] || data.city.state || '';
 const hasRents = () => !!data.rent_meta && !RM().pending;
 const STATE_NAME = { NSW: 'NSW', VIC: 'Victorian', QLD: 'Queensland', WA: 'Western Australian', SA: 'South Australian', ACT: 'ACT' };
 function rentSourceLine() {
   const r = RM();
-  if (r.pending) return `Official Victorian rents (${r.publisher} ${r.name}) are being added.`;
+  if (r.pending) return `Official ${stateWord()} rents (${r.publisher} ${r.name}) are being added.`;
+  if (!data.rent_meta) return `Official ${stateWord()} rents are being added.`;
   return `${r.publisher} ${r.name}`;
 }
 
@@ -296,7 +299,7 @@ function buildPanel() {
   $('count-k').textContent = `Matching ${areaWord}`;
   $('note').innerHTML = nepal
     ? `${data.counts.areas} wards · ${data.counts.homes.toLocaleString()} buildings from OpenStreetMap · Nepal publishes no official rent data`
-    : rentsPending() ? `${data.counts.areas} suburbs · ${data.counts.homes.toLocaleString()} buildings · official Victorian rents being added`
+    : rentsPending() ? `${data.counts.areas} suburbs · ${data.counts.homes.toLocaleString()} buildings · official ${stateWord()} rents being added`
       : `${data.counts.areas} suburbs · official ${STATE_NAME[c.state] || ''} rents for ${data.counts.areas_with_rent} · ${esc(RM().period)}<span class="legend-dot" style="background:var(--accent)"></span>match<span class="legend-dot" style="background:var(--likely)"></span>no price`;
   $('about').innerHTML = (nepal
     ? 'Nepal publishes no open rent or sale figures by area, so none are shown or estimated. Each ward links to live listings. '
@@ -367,7 +370,7 @@ function syncPanel() {
   bub.style.left = `${pos / 10}%`;
   $('budget-hint').textContent = nepal
     ? 'Nepal publishes no rents by area. A budget only marks places amber until verified listings are added.'
-    : rentsPending() ? 'Official Victorian rents are being added. Until then a budget marks suburbs amber.'
+    : rentsPending() ? `Official ${stateWord()} rents are being added. Until then a budget marks suburbs amber.`
       : crit.mode === 'rent' ? `Official ${RM().measure} in the ${RM().basis}, for the type and bedrooms you picked.` : 'Median settled sale price. Sales are published for units and houses, not by bedrooms.';
 }
 
