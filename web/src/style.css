@@ -497,3 +497,46 @@ body.vivid .scenic-cap b { font-family: 'Bebas Neue', Impact, sans-serif; letter
 .sc-dots i { width: 18px; height: 3px; border-radius: 2px; background: var(--chip-line); }
 .sc-dots i.on { background: var(--accent); }
 #btn-scenic.live { background: var(--accent); color: var(--accent-ink); }
+
+/* ---------- train, metro, light rail and tram badges: each line in its network's colour ---------- */
+.lb { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 17px; padding: 0 5px; border-radius: 4px;
+  font: 700 10.5px/1 Inter, system-ui, sans-serif; font-style: normal; letter-spacing: .02em; white-space: nowrap;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.18); }
+.lb-metro, .lb-light_rail, .lb-tram { border-radius: 9px; }
+.lbs { display: inline-flex; flex-wrap: wrap; gap: 3px; margin-left: 6px; vertical-align: middle; }
+.maplibregl-popup .lbs { display: flex; margin: 0 0 5px; }
+.maplibregl-popup .muted { opacity: .7; font-size: 11px; }
+.legend { margin: 4px 2px 6px; border-top: 1px solid var(--line); padding-top: 8px; max-height: 230px; overflow: auto; }
+.legend .lg { display: grid; grid-template-columns: 62px 1fr; gap: 6px; align-items: start; margin-bottom: 7px; }
+.legend .lg .k { margin: 3px 0 0; }
+.legend .lg > div { display: flex; flex-wrap: wrap; gap: 4px; }
+.legend button { border: 0; padding: 2px; border-radius: 7px; background: none; cursor: pointer; transition: transform .15s; }
+.legend button:hover { transform: translateY(-1px); }
+.legend button.on { box-shadow: 0 0 0 2px var(--accent); }
+.legend .fine { margin: 2px 0 0; }
+/* ---------- Maptoolkit base maps ---------- */
+.layer-menu > button > span small { display: block; font-size: 10.5px; opacity: .65; margin-top: 2px; }
+.layer-menu i.sw-mtk { background: linear-gradient(135deg, #d8ebc9 0 38%, #93c9ee 38% 52%, #f4efe4 52% 74%, #e3b98f 74%); }
+.mtk-styles { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px 4px 8px 43px; }
+.mtk-styles button { font: 500 11px/1 Inter, system-ui, sans-serif; padding: 5px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); cursor: pointer; }
+.mtk-styles button.on { background: var(--accent); color: #fff; border-color: transparent; }
+/* their licence: the logo and the "© Maptoolkit © Openstreetmap" line stay visible and uncovered at every size */
+body.mtk .vignette, body.mtk #wx-fx, body.mtk #wx-fog { display: none !important; }
+body.mtk .maplibregl-ctrl-attrib { background: rgba(255,255,255,.86) !important; border-radius: 6px; padding: 1px 6px; color: #202124; }
+body.mtk .maplibregl-ctrl-attrib a { color: #202124; }
+.mtk-styles button.en { border-style: dashed; }
+.mtk-styles button.en.on { background: var(--ink); color: var(--bg, #fff); border-style: solid; }
+/* the logo, legend and compass stack in the bottom-left control corner, which already sits clear of the panels */
+body.mtk .maplibregl-ctrl-bottom-left { bottom: var(--gap); }
+body.mtk .note { left: calc(var(--panel-w) + var(--gap) * 2 + 150px); bottom: calc(var(--gap) + 30px); max-width: calc(100vw - var(--panel-w) - var(--right-w) - var(--gap) * 4 - 220px); }
+@media (max-width: 760px) {
+  /* above the tab bar that sits on top of the bottom sheet, and left of the zoom buttons */
+  body.mtk .maplibregl-ctrl-bottom-left { bottom: calc(62vh + 42px); left: 8px; }
+  body.mtk.collapsed .maplibregl-ctrl-bottom-left { bottom: 92px; }
+  body.mtk .maplibregl-ctrl-bottom-right { bottom: calc(62vh + 42px); right: 56px !important; }
+  body.mtk.collapsed .maplibregl-ctrl-bottom-right { bottom: 92px; }
+}
+
+/* the layer menu grew (Maptoolkit styles, lines legend): it scrolls rather than leave the screen */
+.layer-menu { max-height: calc(100vh - var(--gap) * 2 - 130px); overflow-y: auto; overscroll-behavior: contain; }
+@media (max-width: 760px) { .layer-menu { max-height: 52vh; } }

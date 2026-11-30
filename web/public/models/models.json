@@ -1,0 +1,288 @@
+{
+ "kathmandu-durbar": {
+  "city": "kathmandu",
+  "name": "Kathmandu Durbar Square (Basantapur)",
+  "file": "models/kathmandu-durbar.glb",
+  "origin": [
+   85.30664999999999,
+   27.704250000000002
+  ],
+  "bbox": [
+   27.7025,
+   85.3043,
+   27.706,
+   85.309
+  ],
+  "height": 35.0,
+  "triangles": 22109,
+  "materials": [
+   "165e54",
+   "7c7572",
+   "7f6454",
+   "9a5a32",
+   "b28765",
+   "brown",
+   "e1977a",
+   "fc8c64",
+   "gold",
+   "grey",
+   "red",
+   "roof",
+   "wall",
+   "white"
+  ]
+ },
+ "sydney-harbour": {
+  "city": "sydney",
+  "name": "Circular Quay, the Opera House and The Rocks",
+  "file": "models/sydney-harbour.glb",
+  "origin": [
+   151.21025,
+   -33.85925
+  ],
+  "bbox": [
+   -33.864,
+   151.204,
+   -33.8545,
+   151.2165
+  ],
+  "height": 263.0,
+  "triangles": 17311,
+  "materials": [
+   "404244",
+   "5d5552",
+   "79767f",
+   "8f8e88",
+   "919191",
+   "9eac93",
+   "9fa082",
+   "a3927f",
+   "a8aba0",
+   "aea388",
+   "be947a",
+   "cbbb9a",
+   "d4d6d1",
+   "darkgrey",
+   "darkslategray",
+   "dbdcd6",
+   "ddcbb6",
+   "e5efe6",
+   "efd5ad",
+   "ffe4a8",
+   "lightgray",
+   "roof",
+   "wall",
+   "white"
+  ]
+ },
+ "sydney-cbd": {
+  "city": "sydney",
+  "name": "Sydney CBD towers",
+  "file": "models/sydney-cbd.glb",
+  "origin": [
+   151.20825000000002,
+   -33.86875
+  ],
+  "bbox": [
+   -33.8735,
+   151.203,
+   -33.864,
+   151.2135
+  ],
+  "height": 309.0,
+  "triangles": 29768,
+  "materials": [
+   "5f555a",
+   "776859",
+   "919191",
+   "9fa082",
+   "a39c8b",
+   "a5a8a1",
+   "b87464",
+   "bbddff",
+   "beige",
+   "c18967",
+   "d0d2c4",
+   "ddcbb6",
+   "ded8ce",
+   "eeaa88",
+   "eeddcc",
+   "eeeeff",
+   "ffeecc",
+   "gold",
+   "lightskyblue",
+   "mediumaquamarine",
+   "peru",
+   "roof",
+   "saddlebrown",
+   "wall",
+   "white"
+  ]
+ },
+ "melbourne-cbd": {
+  "city": "melbourne",
+  "name": "Melbourne CBD and Federation Square",
+  "file": "models/melbourne-cbd.glb",
+  "origin": [
+   144.96550000000002,
+   -37.81425
+  ],
+  "bbox": [
+   -37.8195,
+   144.9575,
+   -37.809,
+   144.9735
+  ],
+  "height": 270.5,
+  "triangles": 20822,
+  "materials": [
+   "85552e",
+   "beige",
+   "black",
+   "blue",
+   "brown",
+   "d2b48c",
+   "darkgray",
+   "darkolivegreen",
+   "eecfaf",
+   "gray",
+   "grey",
+   "roof",
+   "seagreen",
+   "tan",
+   "teal",
+   "wall",
+   "white"
+  ]
+ },
+ "patan-durbar": {
+  "city": "kathmandu",
+  "name": "Patan Durbar Square",
+  "file": "models/patan-durbar.glb",
+  "origin": [
+   85.32515000000001,
+   27.67315
+  ],
+  "bbox": [
+   27.6718,
+   85.3235,
+   27.6745,
+   85.3268
+  ],
+  "height": 34.0,
+  "triangles": 27303,
+  "materials": [
+   "101425",
+   "6a4e39",
+   "827763",
+   "b1a798",
+   "b28166",
+   "b89357",
+   "bba487",
+   "brown",
+   "cc0000",
+   "cfb590",
+   "d3beab",
+   "d8d8d8",
+   "dbac9a",
+   "dccbb7",
+   "de9e70",
+   "eb945f",
+   "eca191",
+   "f2ecde",
+   "feb5af",
+   "ffe6a9",
+   "ffffc2",
+   "ffffff",
+   "gold",
+   "grey",
+   "red",
+   "roof",
+   "wall",
+   "white",
+   "yellow"
+  ]
+ },
+ "bhaktapur-durbar": {
+  "city": "kathmandu",
+  "name": "Bhaktapur Durbar Square and Taumadhi",
+  "file": "models/bhaktapur-durbar.glb",
+  "origin": [
+   85.428,
+   27.672
+  ],
+  "bbox": [
+   27.6705,
+   85.426,
+   27.6735,
+   85.43
+  ],
+  "height": 28.7,
+  "triangles": 14268,
+  "materials": [
+   "800000",
+   "brown",
+   "roof",
+   "wall"
+  ]
+ },
+ "boudhanath": {
+  "city": "kathmandu",
+  "name": "Boudhanath Stupa",
+  "file": "models/boudhanath.glb",
+  "origin": [
+   85.36170000000001,
+   27.7216
+  ],
+  "bbox": [
+   27.7202,
+   85.3598,
+   27.723,
+   85.3636
+  ],
+  "height": 51.0,
+  "triangles": 6331,
+  "materials": [
+   "brown",
+   "eccca0",
+   "fcf8a9",
+   "gold",
+   "orange",
+   "red",
+   "roof",
+   "wall",
+   "white"
+  ]
+ },
+ "swayambhu": {
+  "city": "kathmandu",
+  "name": "Swayambhunath",
+  "file": "models/swayambhu.glb",
+  "origin": [
+   85.29025,
+   27.714750000000002
+  ],
+  "bbox": [
+   27.7135,
+   85.2885,
+   27.716,
+   85.292
+  ],
+  "height": 33.0,
+  "triangles": 1378,
+  "materials": [
+   "3e1e15",
+   "9c2a30",
+   "d66749",
+   "daa520",
+   "f0e68c",
+   "fcecc0",
+   "gold",
+   "orange",
+   "red",
+   "roof",
+   "wall",
+   "yellow"
+  ]
+ }
+}

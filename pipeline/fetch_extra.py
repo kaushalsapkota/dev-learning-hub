@@ -1,7 +1,8 @@
 """Widen a city beyond its OSM extract, and fetch its public-transport lines.
 
 usage:
-  python fetch_extra.py sydney-ring   # Greater Sydney suburbs + councils, and homes/places in the west, south-west and north ring
+  python fetch_extra.py sydney-ring   # Greater Sydney suburbs + councils, homes/places in the west, south-west and north ring,
+                                      # and every suburb's official postcode (NSW Spatial Services)
   python fetch_extra.py routes <city> # train / metro / light-rail / tram route relations (with stops) for a city
 
 Everything goes through the same cached, tiled Overpass client as fetch.py.
@@ -9,6 +10,8 @@ Everything goes through the same cached, tiled Overpass client as fetch.py.
 import json
 import pathlib
 import sys
+import urllib.parse
+import urllib.request
 
 from fetch import CITIES
 from overpass import overpass
@@ -38,6 +41,7 @@ POIS = '''[out:json][timeout:170];(
   node["leisure"~"^(fitness_centre|sports_centre|swimming_pool|playground)$"]{bb};way["leisure"~"^(sports_centre|playground)$"]{bb};
   way["natural"="beach"]{bb};relation["natural"="beach"]{bb};
 );out tags center;'''
+NSW_SUBURBS = "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Administrative_Boundaries_Theme/FeatureServer/2/query"
 ROUTES = '''[out:json][timeout:170];relation["route"~"^(train|subway|light_rail|tram|monorail)$"]{bb};out geom;'''
 
 
@@ -50,6 +54,14 @@ def sydney_ring():
         print("ring", part, flush=True)
         overpass("sydney", f"x_homes_{part}", HOMES, box, 2)
         overpass("sydney", f"x_pois_{part}", POIS, box, 3)
+    print("official suburb postcodes", flush=True)
+    s, w, n, e = GREATER_SYDNEY
+    q = urllib.parse.urlencode({"where": "1=1", "geometry": f"{w},{s},{e},{n}", "geometryType": "esriGeometryEnvelope",
+                                "inSR": 4326, "outSR": 4326, "spatialRel": "esriSpatialRelIntersects",
+                                "outFields": "suburbname,postcode", "returnGeometry": "false", "returnCentroid": "true", "f": "json"})
+    data = urllib.request.urlopen(f"{NSW_SUBURBS}?{q}", timeout=120).read()
+    (ROOT / "cache" / "sydney" / "nsw_suburbs.json").write_bytes(data)
+    print("  ", len(json.loads(data).get("features", [])), "suburbs", flush=True)
     print("sydney-ring done", flush=True)
 
 

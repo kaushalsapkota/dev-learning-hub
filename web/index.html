@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Flat Finder Sydney &amp; Nepal</title>
-  <meta name="description" content="Every suburb of Sydney and every ward of the Kathmandu Valley and Pokhara on one night map. Set bedrooms, budget and how far you will walk to a station, park or beach, and watch the places that fit light up.">
+  <meta name="description" content="Every suburb of Greater Sydney, Melbourne and the cities of Nepal on one living 3D map, with every train line. Set bedrooms, budget and how far you will walk to a station, park or beach, and watch the places that fit light up.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Bebas+Neue&display=swap" rel="stylesheet">
 </head>
@@ -120,11 +120,18 @@
         <button data-mode="vivid"><i class="sw-vivid"></i>Vivid</button>
         <button data-mode="night"><i class="sw-night"></i>Night</button>
         <button data-mode="streets"><i class="sw-streets"></i>Dark map</button>
+        <button data-mode="mtk"><i class="sw-mtk"></i><span>Maptoolkit<small>free OpenStreetMap vector map</small></span></button>
+        <div class="mtk-styles" id="mtk-styles" aria-label="Maptoolkit styles"></div>
         <div class="hl">
           <label class="sw"><input type="checkbox" id="hl-glow"> Glow</label>
           <label class="sw"><input type="checkbox" id="hl-bounds"> Boundaries</label>
           <label class="sw"><input type="checkbox" id="hl-labels"> Names</label>
         </div>
+        <div class="hl" id="transit-ctl" hidden>
+          <label class="sw"><input type="checkbox" id="hl-transit"> Train &amp; tram lines</label>
+          <label class="sw"><input type="checkbox" id="hl-trains"> Moving trains</label>
+        </div>
+        <div class="legend" id="line-legend" hidden></div>
         <div class="hl" id="poi-toggles"></div>
       </div>
       <button id="layers-btn" class="layers-btn" title="Map style and places" aria-label="Map style"><svg viewBox="0 0 24 24" width="16" height="16"><path d="m12 3 9 5-9 5-9-5z M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
