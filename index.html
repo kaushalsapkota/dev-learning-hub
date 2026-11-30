@@ -7,8 +7,8 @@
   <meta name="description" content="Every suburb of Sydney and every ward of the Kathmandu Valley and Pokhara on one night map. Set bedrooms, budget and how far you will walk to a station, park or beach, and watch the places that fit light up.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-DNz0BeOa.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Cm2CvDg6.css">
+  <script type="module" crossorigin src="./assets/index-AmtcrURX.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-uxMbUGkN.css">
 </head>
 <body>
   <div class="space" aria-hidden="true"></div>
@@ -30,11 +30,16 @@
       <div class="sun-top"><b id="sun-time">12:00</b><span id="sun-label">Daylight</span></div>
       <input type="range" id="sun-range" min="0" max="1435" step="5" value="720" aria-label="Time of day">
     </div>
+    <button class="wx" id="wx-btn" title="Live weather, the next 24 hours and rain radar" aria-label="Weather"><span id="wx-icon">·</span><b id="wx-temp">–°</b></button>
     <div class="sun-presets">
       <button data-m="390">Dawn</button><button data-m="720">Noon</button><button data-m="golden">Golden</button><button data-m="1290">Night</button>
       <button id="sun-play" title="Play a whole day" aria-label="Play a whole day">▶</button>
     </div>
   </div>
+
+  <div class="wx-panel" id="wx-panel" hidden></div>
+  <canvas id="wx-fx" aria-hidden="true"></canvas>
+  <div class="wx-fog" id="wx-fog" aria-hidden="true"></div>
 
   <div class="mtabs" id="mtabs">
     <button data-t="search" class="on">Search</button>

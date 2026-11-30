@@ -1,0 +1,11 @@
+id,name,address,kind,levels,lat,lng,area_id,osm_url,nearest_train_m,nearest_bus_stop_m,nearest_park_m,nearest_school_m,nearest_supermarket_m,nearest_hospital_m,nearest_beach_m
+hw519313584,,,Apartment building,,27.569127,84.520024,a16130626,https://www.openstreetmap.org/way/519313584,,1410,2240,540,2990,2290,
+hw648175644,,Khairahani -03- Chitwan,Housing area / colony,,27.634593,84.574911,a16130637,https://www.openstreetmap.org/way/648175644,,2540,7530,1130,2400,2510,
+hw1015388550,,,Housing area / colony,,27.618591,84.510597,a16131097,https://www.openstreetmap.org/way/1015388550,,1530,3920,260,530,580,
+hw1444689907,,,Housing area / colony,,27.607892,84.51023,a16131098,https://www.openstreetmap.org/way/1444689907,,1880,3430,380,1620,1740,
+hw1223175962,,,Housing area / colony,,27.666229,84.409243,a16131410,https://www.openstreetmap.org/way/1223175962,,350,2530,710,1840,740,4520
+hw327920806,,Chitwan,Residential building,3.0,27.690289,84.434402,a16131409,https://www.openstreetmap.org/way/327920806,,160,360,130,660,280,1550
+hw331180139,,Sangkar path,Apartment building,2.0,27.677326,84.432761,a16131409,https://www.openstreetmap.org/way/331180139,,1100,380,200,220,150,2910
+hw1148264141,,,Residential building,,27.691964,84.436331,a16131409,https://www.openstreetmap.org/way/1148264141,,180,590,200,760,550,1470
+hw1180205933,,,Residential building,,27.691934,84.43629,a16131409,https://www.openstreetmap.org/way/1180205933,,180,580,200,760,550,1470
+hw1366746039,,,Residential building,3.0,27.679812,84.444511,a16131407,https://www.openstreetmap.org/way/1366746039,,870,800,90,330,750,3040
