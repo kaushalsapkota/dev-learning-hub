@@ -12065,9 +12065,9 @@ hw1585430936,,"82 Bent Street, Neutral Bay",Apartment building,,-33.830864,151.2
 hw1585430937,,"82 Bent Street, Neutral Bay",Apartment building,,-33.830873,151.216067,a5650675,https://www.openstreetmap.org/way/1585430937,1400,200,50,380,270,690,1070
 hw1585430938,,"82 Bent Street, Neutral Bay",Apartment building,,-33.831026,151.216031,a5650675,https://www.openstreetmap.org/way/1585430938,1380,210,30,380,290,690,1050
 hw67591593,Carrington Centennial Care,90 Werombi Road,Housing area / colony,,-34.053144,150.674608,a5975116,https://www.openstreetmap.org/way/67591593,,480,1080,1720,1760,2040,
-hw303453382,Queen Victoria Park,615 Thirlmere Way,Housing area / colony,,-34.188625,150.587513,a6076732,https://www.openstreetmap.org/way/303453382,2540,310,1400,2020,3160,,
+hw303453382,Queen Victoria Park,615 Thirlmere Way,Housing area / colony,,-34.188625,150.587513,a6076732,https://www.openstreetmap.org/way/303453382,2280,310,1400,2020,2210,,
 hw303456589,Stonequarry,,Housing area / colony,,-34.181944,150.587685,a6076698,https://www.openstreetmap.org/way/303456589,2320,460,1450,2090,2680,,
-hw303460330,Nangarin Vineyard Estate,,Housing area / colony,,-34.170129,150.567481,a6076698,https://www.openstreetmap.org/way/303460330,4270,350,3300,3910,4110,,
+hw303460330,Nangarin Vineyard Estate,,Housing area / colony,,-34.170129,150.567481,a6076698,https://www.openstreetmap.org/way/303460330,3850,350,3300,3820,3670,,
 hw648663438,Valley View,"150 Abbotsford Road, Picton",Housing area / colony,,-34.14805,150.583939,a6076698,https://www.openstreetmap.org/way/648663438,4340,2860,2730,3900,3470,,
 hw975453295,Nangarin Vineyard Estate,,Housing area / colony,,-34.165076,150.571111,a6076698,https://www.openstreetmap.org/way/975453295,4120,700,3050,3720,3790,,
 hw1370145721,,,Apartment building,,-34.179096,150.613367,a6076698,https://www.openstreetmap.org/way/1370145721,70,50,260,500,1110,,
@@ -13341,3 +13341,1178 @@ hw1574009370,,,Apartment building,,-33.654304,151.319071,a5614602,https://www.op
 hw1574060959,,,Apartment building,,-33.654879,151.318429,a5614602,https://www.openstreetmap.org/way/1574060959,,140,220,830,290,3540,570
 hw466011026,Windsor Riverside Van Park,482 Wilberforce Road,Housing area / colony,,-33.568836,150.838302,a5500004,https://www.openstreetmap.org/way/466011026,5590,140,1500,1130,2760,4920,4420
 hw883021296,,,Apartment building,2.0,-33.611428,151.137024,a5620157,https://www.openstreetmap.org/way/883021296,2010,20,260,530,180,,
+hw591531925,James' Buildings,72 Bathurst Road,Apartment building,2.0,-33.712614,150.311677,a5496187,https://www.openstreetmap.org/way/591531925,90,50,560,390,180,1240,5440
+hw592016328,,226 Katoomba Street,Apartment building,2.0,-33.718014,150.311213,a5496187,https://www.openstreetmap.org/way/592016328,680,110,100,220,70,1720,5640
+hw592016331,,214 Katoomba Street,Apartment building,3.0,-33.717385,150.311153,a5496187,https://www.openstreetmap.org/way/592016331,610,70,100,160,40,1670,5620
+hw592016338,,188 Katoomba Street,Apartment building,2.0,-33.716705,150.311288,a5496187,https://www.openstreetmap.org/way/592016338,540,10,130,90,100,1600,5590
+hw592016339,,186 Katoomba Street,Apartment building,2.0,-33.716667,150.311296,a5496187,https://www.openstreetmap.org/way/592016339,540,10,130,90,110,1600,5590
+hw592016340,,184 Katoomba Street,Apartment building,2.0,-33.716625,150.311319,a5496187,https://www.openstreetmap.org/way/592016340,530,20,140,80,110,1590,5580
+hw592016341,,182 Katoomba Street,Apartment building,2.0,-33.716585,150.311327,a5496187,https://www.openstreetmap.org/way/592016341,530,20,140,80,120,1590,5580
+hw592016343,,176 Katoomba Street,Apartment building,2.0,-33.716454,150.311379,a5496187,https://www.openstreetmap.org/way/592016343,510,30,150,70,130,1570,5570
+hw592016344,,174 Katoomba Street,Apartment building,2.0,-33.716412,150.311388,a5496187,https://www.openstreetmap.org/way/592016344,510,40,150,60,140,1570,5570
+hw592016345,,172 Katoomba Street,Apartment building,2.0,-33.716375,150.311446,a5496187,https://www.openstreetmap.org/way/592016345,500,40,150,60,140,1560,5570
+hw592047372,,113 Katoomba Street,Apartment building,2.0,-33.715092,150.31111,a5496187,https://www.openstreetmap.org/way/592047372,360,130,300,140,100,1470,5560
+hw592047373,,115 Katoomba Street,Apartment building,,-33.715147,150.311187,a5496187,https://www.openstreetmap.org/way/592047373,370,140,290,140,100,1470,5550
+hw592047374,,117 Katoomba Street,Apartment building,,-33.715193,150.31114,a5496187,https://www.openstreetmap.org/way/592047374,370,130,290,130,100,1480,5560
+hw592047376,,125;125A;127;129A Katoomba Street,Apartment building,3.0,-33.715357,150.311163,a5496187,https://www.openstreetmap.org/way/592047376,390,140,270,120,100,1490,5560
+hw592232201,,71 Waratah Street,Apartment building,2.0,-33.717528,150.311901,a5496187,https://www.openstreetmap.org/way/592232201,630,60,30,150,110,1640,5560
+hw592232202,,69 Waratah Street,Apartment building,2.0,-33.717522,150.311852,a5496187,https://www.openstreetmap.org/way/592232202,630,70,30,150,100,1640,5570
+hw592232203,Petalura,66 Waratah Street,Apartment building,2.0,-33.717209,150.31255,a5496187,https://www.openstreetmap.org/way/592232203,610,30,60,130,170,1580,5490
+hw592239258,,67 Lurline Street,Apartment building,3.0,-33.718531,150.311817,a5496187,https://www.openstreetmap.org/way/592239258,740,30,110,170,150,1740,5600
+hw592239261,,67 Lurline Street,Apartment building,3.0,-33.718693,150.311779,a5496187,https://www.openstreetmap.org/way/592239261,760,30,130,180,160,1760,5610
+hw683127428,,9 Apex Street,Apartment building,,-33.713274,150.315172,a5496187,https://www.openstreetmap.org/way/683127428,400,310,560,430,410,1080,5140
+hw683127429,,11 Apex Street,Apartment building,3.0,-33.71327,150.315337,a5496187,https://www.openstreetmap.org/way/683127429,410,320,560,440,420,1070,5130
+hw683127430,Bandemeer Flats,11 Apex Street,Apartment building,3.0,-33.713318,150.315399,a5496187,https://www.openstreetmap.org/way/683127430,420,330,560,440,420,1070,5130
+hw741188077,,234 Katoomba Street,Apartment building,2.0,-33.718709,150.310934,a5496187,https://www.openstreetmap.org/way/741188077,760,110,170,260,130,1800,5690
+hw741188094,The Cecil,"108 Katoomba Street, Katoomba",Apartment building,3.0,-33.714658,150.312391,a5496187,https://www.openstreetmap.org/way/741188094,330,170,330,170,140,1360,5430
+hw741204923,,21 Lurline Street,Apartment building,2.0,-33.71422,150.31254,a5496187,https://www.openstreetmap.org/way/741204923,290,130,380,220,150,1310,5410
+hw741317172,,169 Lurline Street,Apartment building,1.0,-33.725026,150.310596,a5496187,https://www.openstreetmap.org/way/741317172,960,30,380,440,840,2430,5980
+hw741317198,,4 Echo Point Road,Apartment building,4.0,-33.728133,150.310905,a5496187,https://www.openstreetmap.org/way/741317198,890,30,270,330,1180,2740,6100
+hw741317199,,6 Echo Point Road,Apartment building,3.0,-33.728355,150.31092,a5496187,https://www.openstreetmap.org/way/741317199,880,40,250,340,1210,2760,6110
+hw741317200,,10 Echo Point Road,Apartment building,4.0,-33.728318,150.311021,a5496187,https://www.openstreetmap.org/way/741317200,890,40,250,330,1200,2750,6100
+hw862403304,,6a Vale Street,Apartment building,3.0,-33.713561,150.313448,a5496187,https://www.openstreetmap.org/way/862403304,280,160,470,320,240,1200,5310
+hw862403318,,"2 Lurline Street, Katoomba",Apartment building,,-33.713707,150.313179,a5496187,https://www.openstreetmap.org/way/862403318,270,140,440,290,220,1230,5340
+hw862403319,,,Apartment building,3.0,-33.713338,150.3131,a5496187,https://www.openstreetmap.org/way/862403319,240,120,480,330,220,1200,5330
+hw863740375,,58 Lurline Street,Apartment building,3.0,-33.716578,150.312676,a5496187,https://www.openstreetmap.org/way/863740375,540,50,120,80,210,1510,5460
+hw864085342,,,Apartment building,2.0,-33.719953,150.313065,a5496187,https://www.openstreetmap.org/way/864085342,920,110,210,160,350,1820,5550
+hw864085343,Merriwa Court,"7-11 Merriwa Street, Katoomba",Housing area / colony,,-33.719944,150.312915,a5496187,https://www.openstreetmap.org/way/864085343,910,100,200,160,340,1830,5560
+hw864085344,,2 Merriwa Street,Apartment building,,-33.720155,150.312935,a5496187,https://www.openstreetmap.org/way/864085344,940,110,190,180,360,1850,5570
+hw864085345,,,Apartment building,2.0,-33.719828,150.312781,a5496187,https://www.openstreetmap.org/way/864085345,900,80,200,160,320,1820,5570
+hw864112207,,37 Ada Street,Apartment building,2.0,-33.721801,150.313774,a5496187,https://www.openstreetmap.org/way/864112207,1130,30,280,350,550,1980,5560
+hw864112208,,,Apartment building,,-33.721706,150.313669,a5496187,https://www.openstreetmap.org/way/864112208,1120,40,260,340,540,1980,5570
+hw864112209,,,Apartment building,,-33.721858,150.31364,a5496187,https://www.openstreetmap.org/way/864112209,1130,40,270,360,550,1990,5580
+hw864294563,,,Apartment building,,-33.717855,150.311786,a5496187,https://www.openstreetmap.org/way/864294563,670,60,40,190,110,1680,5580
+hw864294564,,,Apartment building,,-33.717893,150.312097,a5496187,https://www.openstreetmap.org/way/864294564,680,40,30,170,130,1670,5560
+hw864529309,,,Apartment building,3.0,-33.723047,150.312378,a5496187,https://www.openstreetmap.org/way/864529309,1210,110,270,500,630,2160,5730
+hw864529310,,,Apartment building,3.0,-33.722902,150.312244,a5496187,https://www.openstreetmap.org/way/864529310,1210,100,250,490,620,2150,5740
+hw864529311,,,Apartment building,3.0,-33.722726,150.312178,a5496187,https://www.openstreetmap.org/way/864529311,1210,100,230,470,600,2140,5740
+hw864529312,,,Apartment building,3.0,-33.722588,150.312314,a5496187,https://www.openstreetmap.org/way/864529312,1200,120,230,460,580,2120,5720
+hw864529313,,,Apartment building,3.0,-33.722501,150.312502,a5496187,https://www.openstreetmap.org/way/864529313,1190,140,230,440,580,2100,5700
+hw864976984,,15 Birdwood Avenue,Apartment building,,-33.728032,150.309124,a5496187,https://www.openstreetmap.org/way/864976984,720,70,320,490,1180,2790,6240
+hw866137131,,251 Katoomba Street,Apartment building,,-33.722371,150.30966,a5496187,https://www.openstreetmap.org/way/866137131,1060,120,210,560,550,2210,5940
+hw866137133,,251 Katoomba Street,Apartment building,,-33.7222,150.309628,a5496187,https://www.openstreetmap.org/way/866137133,1070,100,200,550,530,2190,5930
+hw866150555,,62 Waratah Avenue,Apartment building,,-33.721542,150.31104,a5496187,https://www.openstreetmap.org/way/866150555,1080,50,80,400,450,2060,5790
+hw866913128,Sirocco Apartments,225 Katoomba Street,Apartment building,2.0,-33.720482,150.310099,a5496187,https://www.openstreetmap.org/way/866913128,960,70,90,390,340,2010,5830
+hw866913129,Vides Court,233 Katoomba Street,Apartment building,4.0,-33.720763,150.309949,a5496187,https://www.openstreetmap.org/way/866913129,1000,40,100,420,370,2040,5850
+hw866913130,Kinnoul,227 Katoomba Street,Apartment building,2.0,-33.720056,150.310199,a5496187,https://www.openstreetmap.org/way/866913130,920,120,120,360,290,1960,5800
+hw866913147,,73 Parke Street,Apartment building,3.0,-33.716348,150.309134,a5496187,https://www.openstreetmap.org/way/866913147,540,30,310,270,70,1700,5770
+hw1416245884,Gracehill Lodge,108-120 Narrow Neck Road,Housing area / colony,,-33.717819,150.295697,a5496187,https://www.openstreetmap.org/way/1416245884,1350,120,590,1520,1310,2780,7010
+hw687905997,Blaxland,100-116 Leura Mall,Apartment building,3.0,-33.711651,150.331697,a5496188,https://www.openstreetmap.org/way/687905997,110,40,290,460,200,1170,3620
+hw687905998,Wentworth,100-116 Leura Mall,Apartment building,3.0,-33.711428,150.331739,a5496188,https://www.openstreetmap.org/way/687905998,130,50,300,450,220,1150,3610
+hw687905999,Lawson,100-116 Leura Mall,Apartment building,3.0,-33.711203,150.331784,a5496188,https://www.openstreetmap.org/way/687905999,140,60,320,450,250,1140,3600
+hw687906000,Patterson,100-116 Leura Mall,Apartment building,3.0,-33.711284,150.332391,a5496188,https://www.openstreetmap.org/way/687906000,190,110,270,390,250,1190,3550
+hw687906001,Bass,100-116 Leura Mall,Apartment building,3.0,-33.711509,150.33235,a5496188,https://www.openstreetmap.org/way/687906001,180,100,250,400,220,1210,3560
+hw687906002,Barrillier,100-116 Leura Mall,Apartment building,3.0,-33.711734,150.332308,a5496188,https://www.openstreetmap.org/way/687906002,170,90,240,400,200,1220,3570
+hw689392409,,,Apartment building,1.0,-33.719921,150.432698,a5496209,https://www.openstreetmap.org/way/689392409,270,220,80,180,1870,,6040
+hw689392410,,"22 Honour Avenue, Lawson",Apartment building,2.0,-33.71988,150.432529,a5496209,https://www.openstreetmap.org/way/689392410,260,220,70,170,1880,,6030
+hw841537344,Marina,,Apartment building,3.0,-33.716316,150.329229,a5496188,https://www.openstreetmap.org/way/841537344,500,20,50,900,400,1410,4010
+hw841537345,,,Apartment building,,-33.716412,150.328994,a5496188,https://www.openstreetmap.org/way/841537345,520,50,60,920,420,1410,4030
+hw841537346,,,Apartment building,,-33.71624,150.328979,a5496188,https://www.openstreetmap.org/way/841537346,500,50,40,910,400,1400,4030
+hw843109879,Leura Springs,,Gated community,,-33.71695,150.344657,a5496188,https://www.openstreetmap.org/way/843109879,1420,100,680,990,1260,2490,2780
+hw844108425,Parkview,,Housing area / colony,,-33.713293,150.333659,a5496188,https://www.openstreetmap.org/way/844108425,330,160,50,370,180,1420,3500
+hw844446433,Birch Grove,,Housing area / colony,,-33.715406,150.332158,a5496188,https://www.openstreetmap.org/way/844446433,420,80,300,630,220,1490,3720
+hw844446456,Greenwood,"42 Grose Street, Leura",Housing area / colony,,-33.715929,150.333019,a5496188,https://www.openstreetmap.org/way/844446456,500,60,320,630,300,1580,3670
+hw846890252,Leura Fairways Retirement Village,,Housing area / colony,,-33.721821,150.341861,a5496188,https://www.openstreetmap.org/way/846890252,1520,100,900,1290,1320,2620,3320
+hw846890253,,,Apartment building,,-33.721705,150.34232,a5496188,https://www.openstreetmap.org/way/846890253,1540,110,940,1290,1350,2640,3280
+hw846890254,,,Apartment building,,-33.721797,150.341786,a5496188,https://www.openstreetmap.org/way/846890254,1520,90,890,1280,1320,2610,3320
+hw846890261,,,Apartment building,,-33.721956,150.341814,a5496188,https://www.openstreetmap.org/way/846890261,1530,110,900,1300,1330,2630,3330
+hw846890262,,,Apartment building,,-33.721906,150.342258,a5496188,https://www.openstreetmap.org/way/846890262,1560,120,940,1310,1360,2650,3300
+hw847021381,,"114 Railway Parade, Leura",Apartment building,,-33.713441,150.338411,a5496188,https://www.openstreetmap.org/way/847021381,750,70,330,310,620,1790,3100
+hw847021382,,"114 Railway Parade, Leura",Apartment building,,-33.713201,150.338439,a5496188,https://www.openstreetmap.org/way/847021382,750,40,310,290,620,1780,3090
+hw847021383,,"114 Railway Parade, Leura",Apartment building,,-33.712994,150.33847,a5496188,https://www.openstreetmap.org/way/847021383,750,20,300,270,630,1770,3080
+hw848251412,,"19 Gladstone Road, Leura",Apartment building,,-33.712353,150.342301,a5496188,https://www.openstreetmap.org/way/848251412,1090,20,130,540,990,2060,2720
+hw848251413,,"19 Gladstone Road, Leura",Apartment building,,-33.712324,150.342114,a5496188,https://www.openstreetmap.org/way/848251413,1080,20,120,530,970,2040,2740
+hw849394817,,,Apartment building,,-33.712933,150.343971,a5496188,https://www.openstreetmap.org/way/849394817,1250,60,300,710,1140,2230,2610
+hw849394819,,"25 Scott Avenue, Leura",Apartment building,,-33.712413,150.344095,a5496188,https://www.openstreetmap.org/way/849394819,1260,30,280,710,1150,2220,2570
+hw852626265,,"19 Great Western Highway, Leura",Apartment building,1.0,-33.711001,150.334159,a5496188,https://www.openstreetmap.org/way/852626265,350,20,250,230,350,1320,3380
+hw862978313,,"14 Kalinda Road, Bullaburra",Apartment building,,-33.724921,150.415858,a5496208,https://www.openstreetmap.org/way/862978313,190,190,440,1210,3430,,4860
+hw922431096,,227-229 Great Western Highway,Apartment building,,-33.718851,150.446087,a5496209,https://www.openstreetmap.org/way/922431096,960,190,260,600,700,,7190
+hw922431097,,227-229 Great Western Highway,Apartment building,,-33.719052,150.446141,a5496209,https://www.openstreetmap.org/way/922431097,950,200,270,590,680,,7200
+hw922431098,,227-229 Great Western Highway,Apartment building,,-33.718962,150.445971,a5496209,https://www.openstreetmap.org/way/922431098,960,180,280,580,700,,7190
+hw922431099,,227-229 Great Western Highway,Apartment building,,-33.719121,150.446353,a5496209,https://www.openstreetmap.org/way/922431099,930,220,250,610,660,,7220
+hw1017789353,Verna Court,11 Cale Lane,Housing area / colony,,-33.710138,150.371176,a5492655,https://www.openstreetmap.org/way/1017789353,480,80,390,250,420,4610,860
+hw1056133039,,"22 Honour Avenue, Lawson",Apartment building,2.0,-33.719749,150.432554,a5496209,https://www.openstreetmap.org/way/1056133039,250,200,70,160,1880,,6020
+hw1056133040,,"22 Honour Avenue, Lawson",Apartment building,2.0,-33.719609,150.432579,a5496209,https://www.openstreetmap.org/way/1056133040,250,190,80,160,1880,,6020
+hw1417494927,Hazelview,17 Glendarrah Street,Housing area / colony,,-33.720196,150.455401,a5492653,https://www.openstreetmap.org/way/1417494927,430,300,230,800,300,,
+hw288180386,Kirkley Gardens Retirement Village,,Housing area / colony,,-33.502785,150.120723,a6044579,https://www.openstreetmap.org/way/288180386,4220,90,170,1430,3390,780,
+hw473015080,Treeview Estates,,Housing area / colony,,-33.501427,150.125276,a6044579,https://www.openstreetmap.org/way/473015080,3790,160,260,980,2950,360,
+hw597663683,,,Apartment building,2.0,-33.635288,150.285012,a6086230,https://www.openstreetmap.org/way/597663683,240,60,260,860,50,,2790
+hw597696459,Yarralumla Flats,235 Great Western Highway,Apartment building,3.0,-33.635375,150.285042,a6086230,https://www.openstreetmap.org/way/597696459,250,50,270,870,40,,2790
+hw781704665,,,Residential building,3.0,-33.481679,150.137788,a6044394,https://www.openstreetmap.org/way/781704665,1830,10,320,480,1540,2070,
+hw781704666,,,Residential building,3.0,-33.481853,150.13787,a6044394,https://www.openstreetmap.org/way/781704666,1830,30,320,460,1530,2060,
+hw781704667,,,Residential building,3.0,-33.481797,150.138081,a6044394,https://www.openstreetmap.org/way/781704667,1810,30,340,450,1510,2070,
+hw965938572,,,Apartment building,,-33.477437,150.160423,a6044394,https://www.openstreetmap.org/way/965938572,440,100,270,520,680,3800,
+hw965938580,,56 Clarice Street,Apartment building,,-33.476569,150.160423,a6044394,https://www.openstreetmap.org/way/965938580,510,100,370,610,760,3860,
+hw1027278770,,66 Tank Street,Apartment building,,-33.476195,150.160904,a6044394,https://www.openstreetmap.org/way/1027278770,570,40,400,660,820,3920,
+hw1027278771,,60-64 Tank Street,Apartment building,,-33.476343,150.160912,a6044394,https://www.openstreetmap.org/way/1027278771,560,40,390,640,800,3910,
+hw1027278772,,,Apartment building,,-33.476008,150.162102,a6044394,https://www.openstreetmap.org/way/1027278772,660,70,430,700,900,4020,
+hw1027278773,,,Apartment building,,-33.476124,150.161926,a6044394,https://www.openstreetmap.org/way/1027278773,640,50,410,680,880,4000,
+hw1027278774,,,Apartment building,,-33.476237,150.1621,a6044394,https://www.openstreetmap.org/way/1027278774,640,60,410,670,880,4000,
+hw1027311954,,,Apartment building,,-33.477652,150.160431,a6044394,https://www.openstreetmap.org/way/1027311954,420,90,250,490,660,3780,
+hw1027311957,,50 Clarice Street,Apartment building,,-33.476173,150.16027,a6044394,https://www.openstreetmap.org/way/1027311957,550,100,410,660,790,3870,
+hw1027311965,,,Apartment building,,-33.475832,150.159066,a6044394,https://www.openstreetmap.org/way/1027311965,540,220,320,710,770,3810,
+hw1027351550,,4 Beynon Street,Apartment building,,-33.475852,150.157442,a6044394,https://www.openstreetmap.org/way/1027351550,520,310,180,740,700,3700,
+hw1028182464,,8-10 Sandford Avenue,Apartment building,2.0,-33.479596,150.153363,a6044394,https://www.openstreetmap.org/way/1028182464,400,300,460,490,260,3140,
+hw1028272690,,,Apartment building,2.0,-33.479419,150.145337,a6044393,https://www.openstreetmap.org/way/1028272690,1130,70,320,600,900,2650,
+hw1028272691,,,Apartment building,2.0,-33.479347,150.145461,a6044393,https://www.openstreetmap.org/way/1028272691,1120,50,320,610,900,2660,
+hw1028272692,,,Apartment building,2.0,-33.479266,150.145297,a6044393,https://www.openstreetmap.org/way/1028272692,1140,70,340,610,910,2660,
+hw1028857516,,,Apartment building,,-33.482345,150.134917,a6044559,https://www.openstreetmap.org/way/1028857516,2100,200,90,690,1770,1900,
+hw1028857518,,,Apartment building,,-33.482381,150.134693,a6044559,https://www.openstreetmap.org/way/1028857518,2130,200,90,710,1790,1890,
+hw1032719764,,8 Pau Street,Apartment building,2.0,-33.484973,150.161482,a6044394,https://www.openstreetmap.org/way/1032719764,620,280,100,340,590,3430,
+hw1033105121,,,Apartment building,1.0,-33.480016,150.172606,a6044411,https://www.openstreetmap.org/way/1033105121,1400,140,380,980,1560,4600,
+hw1033105122,,,Apartment building,1.0,-33.480277,150.172872,a6044411,https://www.openstreetmap.org/way/1033105122,1430,180,350,970,1580,4610,
+hw1033105125,,,Apartment building,,-33.480135,150.172995,a6044411,https://www.openstreetmap.org/way/1033105125,1440,180,350,990,1590,4630,
+hw1033109078,,30 King Street,Apartment building,1.0,-33.477206,150.170414,a6044411,https://www.openstreetmap.org/way/1033109078,1250,260,230,1090,1450,4570,
+hw1033113341,,18 Spring Lane,Apartment building,1.0,-33.478029,150.169511,a6044394,https://www.openstreetmap.org/way/1033113341,1150,200,330,970,1340,4450,
+hw1033113351,,11 High Street,Apartment building,,-33.47804,150.170184,a6044394,https://www.openstreetmap.org/way/1033113351,1210,180,320,1030,1400,4510,
+hw135097248,Carthago Court,,Housing area / colony,,-33.420961,151.3464,a6039385,https://www.openstreetmap.org/way/135097248,510,190,490,580,570,410,1370
+hw135097249,,,Apartment building,,-33.420691,151.346583,a6039385,https://www.openstreetmap.org/way/135097249,540,210,480,550,610,380,1400
+hw135097250,,,Apartment building,,-33.420952,151.346248,a6039385,https://www.openstreetmap.org/way/135097250,500,180,480,590,570,420,1360
+hw135097251,,,Apartment building,,-33.42109,151.346536,a6039385,https://www.openstreetmap.org/way/135097251,510,200,490,580,570,410,1360
+hw135097252,,,Apartment building,,-33.42088,151.346578,a6039385,https://www.openstreetmap.org/way/135097252,530,210,490,560,590,390,1380
+hw135097253,,,Apartment building,,-33.420657,151.346331,a6039385,https://www.openstreetmap.org/way/135097253,520,190,490,560,600,390,1390
+hw135097254,,,Apartment building,,-33.421277,151.346468,a6039385,https://www.openstreetmap.org/way/135097254,500,200,470,600,540,430,1340
+hw135097255,,,Apartment building,,-33.420818,151.346324,a6039385,https://www.openstreetmap.org/way/135097255,510,190,500,570,590,400,1380
+hw139818947,,163 Gertrude Street,Apartment building,,-33.421244,151.345799,a6039385,https://www.openstreetmap.org/way/139818947,450,140,430,620,530,470,1310
+hw139818948,,165 Gertrude Street,Apartment building,,-33.421083,151.345841,a6039385,https://www.openstreetmap.org/way/139818948,460,140,440,600,540,460,1330
+hw139818950,,169 Gertrude Street,Apartment building,,-33.420808,151.345923,a6039385,https://www.openstreetmap.org/way/139818950,480,150,470,590,580,430,1360
+hw139818951,,,Apartment building,,-33.420678,151.34597,a6039385,https://www.openstreetmap.org/way/139818951,500,160,480,580,590,420,1380
+hw139818952,,,Apartment building,,-33.420541,151.345987,a6039385,https://www.openstreetmap.org/way/139818952,510,160,490,570,610,410,1390
+hw140483631,,17 Hills Street,Apartment building,,-33.420202,151.344816,a6039385,https://www.openstreetmap.org/way/140483631,460,100,460,470,620,480,1390
+hw140483632,,170 Gertrude Street,Apartment building,,-33.420319,151.345262,a6039385,https://www.openstreetmap.org/way/140483632,470,120,470,510,610,450,1390
+hw140483633,,174 Gertrude Street,Apartment building,,-33.420108,151.345302,a6039385,https://www.openstreetmap.org/way/140483633,490,140,490,490,640,440,1410
+hw140483634,,176 Gertrude Street,Apartment building,,-33.419903,151.345347,a6039385,https://www.openstreetmap.org/way/140483634,510,120,490,480,660,430,1440
+hw140483637,,23-27 Hills Street,Apartment building,,-33.419677,151.344891,a6039385,https://www.openstreetmap.org/way/140483637,510,90,510,430,680,460,1450
+hw140483638,,5 Hills Street,Apartment building,,-33.42071,151.344702,a6039385,https://www.openstreetmap.org/way/140483638,410,50,400,500,560,520,1330
+hw140483648,,,Apartment building,,-33.420218,151.346727,a6039385,https://www.openstreetmap.org/way/140483648,580,210,430,500,660,330,1450
+hw140483649,,,Apartment building,,-33.42018,151.346475,a6039385,https://www.openstreetmap.org/way/140483649,570,210,440,520,660,350,1450
+hw140483650,,175 Gertrude Street,Apartment building,,-33.420344,151.346059,a6039385,https://www.openstreetmap.org/way/140483650,530,180,480,560,630,390,1420
+hw140483651,,177 Gertrude Street,Apartment building,,-33.420167,151.346109,a6039385,https://www.openstreetmap.org/way/140483651,540,190,460,540,650,380,1440
+hw140483653,,185 Gertrude Street,Apartment building,,-33.419584,151.346155,a6039385,https://www.openstreetmap.org/way/140483653,590,150,410,500,710,340,1500
+hw140483655,,,Apartment building,,-33.420437,151.346546,a6039385,https://www.openstreetmap.org/way/140483655,550,220,460,530,630,360,1420
+hw140483659,,,Apartment building,,-33.420547,151.345208,a6039385,https://www.openstreetmap.org/way/140483659,450,100,450,520,590,470,1370
+hw140483673,,,Apartment building,,-33.420797,151.345162,a6039385,https://www.openstreetmap.org/way/140483673,430,80,420,540,560,490,1340
+hw141301085,,53-55 Beane Street,Apartment building,,-33.421574,151.344667,a6039385,https://www.openstreetmap.org/way/141301085,340,70,330,580,470,540,1240
+hw141301086,,49-51 Beane Street,Apartment building,,-33.421541,151.34443,a6039385,https://www.openstreetmap.org/way/141301086,320,60,310,570,470,510,1240
+hw141301094,,,Apartment building,,-33.421829,151.345675,a6039385,https://www.openstreetmap.org/way/141301094,400,150,380,660,460,520,1250
+hw141301095,,,Apartment building,,-33.421562,151.345563,a6039385,https://www.openstreetmap.org/way/141301095,410,130,390,630,490,510,1270
+hw141301096,,,Apartment building,,-33.421706,151.345383,a6039385,https://www.openstreetmap.org/way/141301096,390,120,360,630,470,530,1250
+hw141301097,,,Apartment building,,-33.421641,151.345874,a6039385,https://www.openstreetmap.org/way/141301097,430,160,410,650,490,500,1280
+hw147392014,,,Apartment building,,-33.421906,151.344299,a6039385,https://www.openstreetmap.org/way/147392014,290,100,280,600,430,510,1200
+hw147392017,,,Apartment building,,-33.422523,151.344928,a6039385,https://www.openstreetmap.org/way/147392017,310,170,280,660,370,590,1150
+hw147392018,,,Apartment building,,-33.421418,151.343974,a6039385,https://www.openstreetmap.org/way/147392018,300,50,300,530,480,470,1240
+hw147392019,,,Apartment building,,-33.422962,151.344619,a6039385,https://www.openstreetmap.org/way/147392019,270,170,230,630,310,590,1100
+hw147392022,,,Apartment building,,-33.422954,151.344433,a6039385,https://www.openstreetmap.org/way/147392022,250,150,220,640,310,570,1090
+hw147392024,,,Apartment building,,-33.422026,151.345093,a6039385,https://www.openstreetmap.org/way/147392024,350,130,320,640,420,580,1210
+hw147392025,,,Apartment building,,-33.421812,151.34385,a6039385,https://www.openstreetmap.org/way/147392025,260,100,260,570,440,470,1190
+hw147392028,,,Apartment building,,-33.422211,151.34369,a6039385,https://www.openstreetmap.org/way/147392028,220,100,210,600,400,470,1150
+hw147392032,,,Apartment building,,-33.423016,151.344848,a6039385,https://www.openstreetmap.org/way/147392032,290,190,250,610,310,610,1100
+hw147393399,,,Apartment building,,-33.423553,151.344604,a6039385,https://www.openstreetmap.org/way/147393399,270,190,220,570,250,620,1030
+hw147393407,,,Apartment building,,-33.423819,151.344608,a6039385,https://www.openstreetmap.org/way/147393407,270,190,220,540,220,640,1010
+hw147456046,,,Apartment building,,-33.420152,151.344089,a6039385,https://www.openstreetmap.org/way/147456046,420,100,430,420,620,470,1380
+hw190136643,Ingenia Lifestyle Ettalong Beach,,Housing area / colony,,-33.509854,151.33511,a6038973,https://www.openstreetmap.org/way/190136643,2890,240,450,1450,460,,1010
+hw306818758,The Mantra Suites,,Apartment building,,-33.514704,151.334672,a6038973,https://www.openstreetmap.org/way/306818758,3380,120,300,1740,170,,500
+hw496576367,,,Apartment building,,-33.427627,151.341091,a6039385,https://www.openstreetmap.org/way/496576367,470,60,240,590,350,830,500
+hw497058054,,,Apartment building,,-33.427886,151.328529,a6039401,https://www.openstreetmap.org/way/497058054,1320,150,570,930,1170,710,1170
+hw497058055,,,Apartment building,,-33.427909,151.32885,a6039401,https://www.openstreetmap.org/way/497058055,1300,130,580,920,1200,740,1150
+hw497058056,,,Apartment building,,-33.427947,151.32916,a6039401,https://www.openstreetmap.org/way/497058056,1270,100,590,910,1230,770,1120
+hw497792686,,,Apartment building,,-33.437812,151.353011,a6039382,https://www.openstreetmap.org/way/497792686,1910,90,270,380,70,2180,490
+hw497792687,,,Apartment building,,-33.438069,151.352684,a6039382,https://www.openstreetmap.org/way/497792687,1920,70,230,350,110,2200,450
+hw497792693,,,Apartment building,,-33.439523,151.355695,a6039382,https://www.openstreetmap.org/way/497792693,2210,60,270,660,300,2410,490
+hw497984005,,,Apartment building,,-33.435142,151.342933,a6039397,https://www.openstreetmap.org/way/497984005,1310,110,150,520,1020,1680,190
+hw504465423,,,Apartment building,7.0,-33.514712,151.335627,a6038973,https://www.openstreetmap.org/way/504465423,3410,140,330,1810,110,,470
+hw529911901,,,Apartment building,,-33.431612,151.341277,a6039385,https://www.openstreetmap.org/way/529911901,910,240,50,700,700,1260,120
+hw529911902,,,Apartment building,,-33.431675,151.341823,a6039385,https://www.openstreetmap.org/way/529911902,920,190,100,660,690,1280,160
+hw529911908,,,Apartment building,,-33.431408,151.342942,a6039385,https://www.openstreetmap.org/way/529911908,900,100,210,560,640,1280,270
+hw529961954,,,Apartment building,,-33.430589,151.342153,a6039385,https://www.openstreetmap.org/way/529961954,800,150,160,570,570,1170,250
+hw529961966,,,Apartment building,,-33.432159,151.342869,a6039385,https://www.openstreetmap.org/way/529961966,980,90,150,620,720,1350,250
+hw529961970,,,Apartment building,,-33.432998,151.343469,a6039385,https://www.openstreetmap.org/way/529961970,1080,110,120,660,810,1460,330
+hw529961974,,,Apartment building,,-33.43224,151.343503,a6039385,https://www.openstreetmap.org/way/529961974,990,40,170,590,720,1380,310
+hw530445444,,10 Range Road,Apartment building,,-33.416671,151.347214,a6039394,https://www.openstreetmap.org/way/530445444,910,140,200,320,630,290,1830
+hw530445446,,,Apartment building,,-33.416394,151.347281,a6039394,https://www.openstreetmap.org/way/530445446,930,110,160,320,600,310,1870
+hw557624120,Georgiana Quay,"107 Henry Parry Drive, Gosford",Apartment building,,-33.42963,151.342988,a6039385,https://www.openstreetmap.org/way/557624120,700,40,280,450,440,1090,380
+hw563975288,,,Apartment building,,-33.431654,151.346962,a6039385,https://www.openstreetmap.org/way/563975288,1040,250,270,400,710,1450,630
+hw563975289,,,Apartment building,,-33.431192,151.347031,a6039385,https://www.openstreetmap.org/way/563975289,990,290,320,350,660,1410,650
+hw563975292,,,Apartment building,,-33.430679,151.346988,a6039385,https://www.openstreetmap.org/way/563975292,940,310,380,290,610,1360,650
+hw563975293,,,Apartment building,,-33.430288,151.347259,a6039385,https://www.openstreetmap.org/way/563975293,920,350,430,250,580,1340,690
+hw563975294,Aqua Vista,"84 John Whiteway Drive, Gosford",Apartment building,,-33.432245,151.345239,a6039385,https://www.openstreetmap.org/way/563975294,1030,130,230,510,730,1440,470
+hw564047853,,,Apartment building,,-33.429206,151.345219,a6039385,https://www.openstreetmap.org/way/564047853,720,210,320,240,400,1130,570
+hw564047854,,,Apartment building,,-33.429217,151.345606,a6039385,https://www.openstreetmap.org/way/564047854,740,220,340,210,410,1150,600
+hw564047855,Rumbalara Apartments,"117 John Whiteway Drive, Gosford",Apartment building,3.0,-33.429693,151.345637,a6039385,https://www.openstreetmap.org/way/564047855,790,270,390,250,460,1200,570
+hw564047858,,"104 John Whiteway Drive, Gosford",Apartment building,,-33.429547,151.343419,a6039385,https://www.openstreetmap.org/way/564047858,700,70,310,410,430,1090,410
+hw564047859,,"102 John Whiteway Drive, Gosford",Apartment building,,-33.429727,151.343438,a6039385,https://www.openstreetmap.org/way/564047859,720,80,310,420,450,1110,400
+hw564047860,,"100 John Whiteway Drive, Gosford",Apartment building,,-33.429922,151.343341,a6039385,https://www.openstreetmap.org/way/564047860,740,90,290,430,470,1130,380
+hw564047868,,"97-99 John Whiteway Drive, Gosford",Apartment building,,-33.430603,151.344263,a6039385,https://www.openstreetmap.org/way/564047868,830,130,340,410,540,1230,420
+hw564047869,Panorama Towers,"91-95 John Whiteway Drive, Gosford",Apartment building,,-33.431355,151.344896,a6039385,https://www.openstreetmap.org/way/564047869,930,100,330,440,630,1330,450
+hw564047873,,"92 John Whiteway Drive, Gosford",Apartment building,,-33.430938,151.343894,a6039385,https://www.openstreetmap.org/way/564047873,860,90,300,460,580,1260,370
+hw564047874,,"92 John Whiteway Drive, Gosford",Apartment building,,-33.431298,151.344256,a6039385,https://www.openstreetmap.org/way/564047874,910,60,300,470,620,1300,390
+hw567294329,Harbour View,"2 Wilhelmina Street, Gosford",Apartment building,7.0,-33.426611,151.33499,a6039385,https://www.openstreetmap.org/way/567294329,720,180,360,640,850,790,770
+hw571195433,,"8 Moore Street, West Gosford",Apartment building,8.0,-33.426509,151.331904,a6039401,https://www.openstreetmap.org/way/571195433,980,160,570,670,1130,950,980
+hw571195451,,"29 Donnison Street West, West Gosford",Apartment building,2.0,-33.425775,151.331661,a6039401,https://www.openstreetmap.org/way/571195451,970,130,630,590,1150,910,1050
+hw571195452,,"27 Donnison Street West, West Gosford",Apartment building,2.0,-33.425758,151.331441,a6039401,https://www.openstreetmap.org/way/571195452,990,110,650,600,1170,930,1070
+hw571904255,,,Apartment building,,-33.435778,151.34284,a6039397,https://www.openstreetmap.org/way/571904255,1380,140,110,500,1020,1750,130
+hw571904268,,,Apartment building,,-33.436481,151.344203,a6039397,https://www.openstreetmap.org/way/571904268,1470,90,210,350,880,1850,230
+hw571904274,,,Apartment building,,-33.437071,151.343978,a6039397,https://www.openstreetmap.org/way/571904274,1530,150,200,350,890,1910,220
+hw571904287,,,Apartment building,,-33.437443,151.342879,a6039397,https://www.openstreetmap.org/way/571904287,1560,220,130,440,1000,1930,150
+hw571904292,,,Apartment building,,-33.436682,151.34299,a6039397,https://www.openstreetmap.org/way/571904292,1480,170,100,450,990,1850,120
+hw571904293,,,Apartment building,,-33.436491,151.342987,a6039397,https://www.openstreetmap.org/way/571904293,1460,150,100,450,990,1830,120
+hw572215126,,,Apartment building,,-33.43786,151.342185,a6039397,https://www.openstreetmap.org/way/572215126,1580,280,70,500,1060,1960,130
+hw572498436,,,Apartment building,,-33.436712,151.344902,a6039397,https://www.openstreetmap.org/way/572498436,1510,90,280,280,810,1890,290
+hw574666318,,,Apartment building,,-33.442708,151.355334,a6039382,https://www.openstreetmap.org/way/574666318,2490,310,100,800,610,2670,390
+hw574666321,,,Apartment building,,-33.442587,151.35621,a6039382,https://www.openstreetmap.org/way/574666321,2520,300,80,860,620,2580,470
+hw632678197,Marina Apartments,"7-9 Lynn Avenue, Point Frederick",Apartment building,,-33.436898,151.342975,a6039397,https://www.openstreetmap.org/way/632678197,1500,180,100,440,990,1870,120
+hw643243958,,,Apartment building,,-33.436019,151.344291,a6039397,https://www.openstreetmap.org/way/643243958,1420,40,230,370,880,1800,240
+hw652175688,Bonython Tower,159 Mann Street,Apartment building,3.0,-33.425534,151.342575,a6039385,https://www.openstreetmap.org/way/652175688,250,40,150,530,140,660,760
+hw654884678,,70 Hills Street,Apartment building,,-33.416082,151.344989,a6039394,https://www.openstreetmap.org/way/654884678,870,20,310,360,600,500,1830
+hw654986384,icon.,"8 Kendall Street, Gosford",Apartment building,,-33.425803,151.338326,a6039385,https://www.openstreetmap.org/way/654986384,410,140,410,640,530,610,720
+hw692499461,,55 Brick Wharf Road,Apartment building,,-33.484389,151.326194,a6039404,https://www.openstreetmap.org/way/692499461,330,50,60,950,210,6440,180
+hw692499464,,57 Brick Wharf Road,Apartment building,,-33.484483,151.326378,a6039404,https://www.openstreetmap.org/way/692499464,340,70,70,950,210,6460,170
+hw692499466,,59 Brick Wharf Road,Apartment building,,-33.484485,151.326577,a6039404,https://www.openstreetmap.org/way/692499466,350,80,70,950,210,6460,150
+hw692499467,,63 Brick Wharf Road,Apartment building,,-33.484564,151.326763,a6039404,https://www.openstreetmap.org/way/692499467,370,100,70,950,210,6470,130
+hw692499470,,67 Brick Wharf Road,Apartment building,,-33.484658,151.327033,a6039404,https://www.openstreetmap.org/way/692499470,390,120,70,950,220,6480,110
+hw692499471,,69 Brick Wharf Road,Apartment building,,-33.484695,151.327184,a6039404,https://www.openstreetmap.org/way/692499471,400,140,70,950,220,6490,100
+hw692499472,,71 Brick Wharf Road,Apartment building,,-33.484747,151.327341,a6039404,https://www.openstreetmap.org/way/692499472,410,150,80,950,230,6490,90
+hw929120006,Aqua,"8 St George Street, Gosford",Apartment building,8.0,-33.42714,151.3355,a6039385,https://www.openstreetmap.org/way/929120006,710,120,280,700,810,820,700
+hw929120041,Scenic,"72 Donnison Street West, Gosford",Apartment building,9.0,-33.425899,151.336388,a6039385,https://www.openstreetmap.org/way/929120041,570,60,380,580,710,660,770
+hw929120447,,,Apartment building,,-33.429967,151.342152,a6039385,https://www.openstreetmap.org/way/929120447,730,80,200,540,500,1100,300
+hw953898736,The Sanctuary at Rumbalara,"80 John Whiteway Drive, Gosford",Housing area / colony,,-33.43124,151.34665,a6039385,https://www.openstreetmap.org/way/953898736,980,260,310,360,650,1400,610
+hw954060607,Eden Apartments,"14-16 Margin Street, Gosford",Housing area / colony,,-33.429166,151.34558,a6039385,https://www.openstreetmap.org/way/954060607,730,210,340,210,400,1150,600
+hw954060610,Quay North Apartments,,Housing area / colony,,-33.431044,151.344029,a6039385,https://www.openstreetmap.org/way/954060610,870,80,310,460,590,1270,380
+hw954080773,,,Apartment building,,-33.432699,151.343412,a6039385,https://www.openstreetmap.org/way/954080773,1040,80,130,640,770,1430,310
+hw954093119,,,Apartment building,,-33.42344,151.340915,a6039385,https://www.openstreetmap.org/way/954093119,80,100,130,630,390,380,960
+hw954093120,,"96 Hargraves Street, Gosford",Apartment building,,-33.423632,151.33928,a6039385,https://www.openstreetmap.org/way/954093120,230,250,280,520,500,360,940
+hw954093121,,"Faunce Street West, Gosford",Apartment building,,-33.422774,151.338831,a6039385,https://www.openstreetmap.org/way/954093121,280,300,340,430,590,270,1040
+hw954093122,,"Faunce Street West, Gosford",Apartment building,,-33.422673,151.33849,a6039385,https://www.openstreetmap.org/way/954093122,310,330,370,400,620,260,1060
+hw954093123,,"Faunce Street West, Gosford",Apartment building,,-33.422608,151.33815,a6039385,https://www.openstreetmap.org/way/954093123,350,330,400,370,650,260,1070
+hw954093124,,"Faunce Street West, Gosford",Apartment building,,-33.422532,151.337702,a6039385,https://www.openstreetmap.org/way/954093124,390,300,440,330,690,270,1090
+hw954093125,,"Faunce Street West, Gosford",Apartment building,,-33.422607,151.337438,a6039385,https://www.openstreetmap.org/way/954093125,410,300,470,310,710,290,1080
+hw954093126,,"Faunce Street West, Gosford",Apartment building,,-33.42244,151.337444,a6039385,https://www.openstreetmap.org/way/954093126,410,280,470,300,720,270,1100
+hw954093127,,"Faunce Street West, Gosford",Apartment building,,-33.42246,151.337121,a6039385,https://www.openstreetmap.org/way/954093127,440,280,500,280,740,290,1110
+hw954093128,,"Faunce Street West, Gosford",Apartment building,,-33.422376,151.336727,a6039385,https://www.openstreetmap.org/way/954093128,480,260,540,250,780,310,1120
+hw954093132,,,Apartment building,,-33.425047,151.339058,a6039385,https://www.openstreetmap.org/way/954093132,310,200,330,610,470,520,790
+hw954248964,,,Apartment building,,-33.434973,151.346166,a6039397,https://www.openstreetmap.org/way/954248964,1350,50,100,340,740,1750,440
+hw961450950,,21 Jarrett Street,Apartment building,,-33.41852,151.351118,a6039394,https://www.openstreetmap.org/way/961450950,1030,30,210,160,910,140,1820
+hw961450951,,,Apartment building,,-33.418545,151.351373,a6039394,https://www.openstreetmap.org/way/961450951,1040,50,230,170,920,170,1830
+hw964797323,,113-117 Brick Wharf Road,Apartment building,,-33.485311,151.330159,a6039404,https://www.openstreetmap.org/way/964797323,650,120,100,1020,430,6580,210
+hw964797324,,113-117 Brick Wharf Road,Apartment building,,-33.485645,151.330083,a6039404,https://www.openstreetmap.org/way/964797324,640,140,130,990,410,6620,230
+hw965448990,,211 Booker Bay Road,Apartment building,,-33.513893,151.339264,a6038973,https://www.openstreetmap.org/way/965448990,3460,40,200,1730,280,,590
+hw965448991,,213 Booker Bay Road,Apartment building,,-33.513838,151.339109,a6038973,https://www.openstreetmap.org/way/965448991,3440,50,210,1740,270,,590
+hw965448992,,221 Booker Bay Road,Apartment building,,-33.51384,151.338934,a6038973,https://www.openstreetmap.org/way/965448992,3440,50,210,1750,250,,580
+hw965448995,,225 Booker Bay Road,Apartment building,,-33.513827,151.3386,a6038973,https://www.openstreetmap.org/way/965448995,3420,80,220,1770,220,,570
+hw965448996,,225 Booker Bay Road,Apartment building,,-33.513547,151.338657,a6038973,https://www.openstreetmap.org/way/965448996,3400,100,250,1790,230,,600
+hw965449004,,11 Whiting Road,Apartment building,,-33.513544,151.339369,a6038973,https://www.openstreetmap.org/way/965449004,3420,80,240,1760,300,,620
+hw965449005,,7 Whiting Road,Apartment building,,-33.513407,151.339399,a6038973,https://www.openstreetmap.org/way/965449005,3410,100,250,1770,300,,640
+hw965449006,,5 Whiting Road,Apartment building,,-33.513272,151.339426,a6038973,https://www.openstreetmap.org/way/965449006,3400,110,270,1780,310,,660
+hw965449012,,16 Bream Road,Apartment building,,-33.513193,151.339042,a6038973,https://www.openstreetmap.org/way/965449012,3380,120,280,1810,270,,650
+hw965449013,,18 Bream Road,Apartment building,,-33.513177,151.338878,a6038973,https://www.openstreetmap.org/way/965449013,3370,130,290,1820,260,,650
+hw965449021,,28 Bream Road,Apartment building,,-33.513077,151.338061,a6038973,https://www.openstreetmap.org/way/965449021,3330,100,320,1870,190,,640
+hw965449027,,44 Picnic Parade,Apartment building,,-33.513181,151.337575,a6038973,https://www.openstreetmap.org/way/965449027,3320,60,330,1840,150,,630
+hw965497977,,39-41 Schnapper Road,Apartment building,,-33.513457,151.341015,a6038973,https://www.openstreetmap.org/way/965497977,3490,50,290,1680,450,,700
+hw965497978,,39-41 Schnapper Road,Apartment building,,-33.513595,151.340983,a6038973,https://www.openstreetmap.org/way/965497978,3500,60,270,1670,440,,690
+hw965497980,,6 Whiting Road,Apartment building,,-33.513414,151.340509,a6038973,https://www.openstreetmap.org/way/965497980,3460,90,270,1710,400,,680
+hw965497981,,8 Whiting Road,Apartment building,,-33.513518,151.340329,a6038973,https://www.openstreetmap.org/way/965497981,3460,110,260,1710,390,,660
+hw965497985,,12 Whiting Road,Apartment building,,-33.513791,151.340291,a6038973,https://www.openstreetmap.org/way/965497985,3490,100,230,1680,380,,640
+hw965497986,,14 Whiting Road,Apartment building,,-33.513922,151.340251,a6038973,https://www.openstreetmap.org/way/965497986,3500,80,210,1670,380,,620
+hw966090377,,378 Booker Bay Road,Apartment building,,-33.514202,151.337556,a6038973,https://www.openstreetmap.org/way/966090377,3420,20,240,1800,130,,510
+hw966090378,,378 Booker Bay Road,Apartment building,,-33.514367,151.337527,a6038973,https://www.openstreetmap.org/way/966090378,3440,40,230,1790,130,,500
+hw966090379,,378 Booker Bay Road,Apartment building,,-33.514547,151.3375,a6038973,https://www.openstreetmap.org/way/966090379,3450,60,220,1780,140,,480
+hw966090396,,362 Booker Bay Road,Apartment building,,-33.514571,151.338462,a6038973,https://www.openstreetmap.org/way/966090396,3490,80,160,1720,220,,490
+hw966090397,,360 Booker Bay Road,Apartment building,,-33.514542,151.338622,a6038973,https://www.openstreetmap.org/way/966090397,3500,60,150,1710,240,,500
+hw966090402,,354 Booker Bay Road,Apartment building,,-33.514509,151.339139,a6038973,https://www.openstreetmap.org/way/966090402,3510,30,140,1680,280,,520
+hw966090403,,354 Booker Bay Road,Apartment building,,-33.514744,151.339099,a6038973,https://www.openstreetmap.org/way/966090403,3530,50,110,1660,290,,490
+hw966090407,,346 Booker Bay Road,Apartment building,,-33.514814,151.339693,a6038973,https://www.openstreetmap.org/way/966090407,3560,30,100,1620,340,,510
+hw966090410,,340 Booker Bay Road,Apartment building,,-33.515185,151.339933,a6038973,https://www.openstreetmap.org/way/966090410,3610,60,70,1580,380,,490
+hw966090411,,340 Booker Bay Road,Apartment building,,-33.514897,151.339993,a6038973,https://www.openstreetmap.org/way/966090411,3590,30,100,1600,370,,520
+hw966090412,,336 Booker Bay Road,Apartment building,,-33.515251,151.340168,a6038973,https://www.openstreetmap.org/way/966090412,3630,70,80,1560,400,,490
+hw966090413,,343 Booker Bay Road,Apartment building,,-33.515296,151.340334,a6038973,https://www.openstreetmap.org/way/966090413,3640,80,90,1550,410,,500
+hw966090414,,332 Booker Bay Road,Apartment building,,-33.515042,151.34049,a6038973,https://www.openstreetmap.org/way/966090414,3620,60,120,1560,420,,530
+hw966480582,,37 Bream Road,Apartment building,,-33.512276,151.338207,a6038973,https://www.openstreetmap.org/way/966480582,3250,70,370,1830,260,,730
+hw966480583,,35 Bream Road,Apartment building,,-33.512306,151.338349,a6038973,https://www.openstreetmap.org/way/966480583,3260,90,370,1850,270,,730
+hw966480584,,33 Bream Road,Apartment building,,-33.512444,151.338484,a6038973,https://www.openstreetmap.org/way/966480584,3280,100,370,1860,270,,720
+hw966480585,,,Apartment building,,-33.51214,151.338543,a6038973,https://www.openstreetmap.org/way/966480585,3250,100,350,1850,290,,750
+hw966480586,,,Apartment building,,-33.512257,151.338522,a6038973,https://www.openstreetmap.org/way/966480586,3260,100,360,1860,280,,740
+hw966480587,,31-33 Bream Road,Apartment building,,-33.512277,151.338675,a6038973,https://www.openstreetmap.org/way/966480587,3270,120,360,1870,290,,740
+hw966480588,,31-33 Bream Road,Apartment building,,-33.51254,151.338697,a6038973,https://www.openstreetmap.org/way/966480588,3300,120,360,1880,280,,710
+hw966480589,,31-33 Bream Road,Apartment building,,-33.512525,151.338572,a6038973,https://www.openstreetmap.org/way/966480589,3290,110,360,1880,270,,710
+hw966480590,,29 Bream Road,Apartment building,,-33.512358,151.338862,a6038973,https://www.openstreetmap.org/way/966480590,3290,130,360,1890,300,,740
+hw966480591,,27 Bream Road,Apartment building,,-33.512286,151.339018,a6038973,https://www.openstreetmap.org/way/966480591,3280,150,350,1890,320,,750
+hw966480592,,25 Bream Road,Apartment building,,-33.512394,151.339178,a6038973,https://www.openstreetmap.org/way/966480592,3300,160,360,1870,320,,740
+hw966598546,,,Apartment building,,-33.512296,151.339689,a6038973,https://www.openstreetmap.org/way/966598546,3310,200,340,1850,370,,770
+hw966598547,,19 Bream Road,Apartment building,,-33.512539,151.339646,a6038973,https://www.openstreetmap.org/way/966598547,3340,190,350,1830,350,,740
+hw966598552,,13 Bream Road,Apartment building,,-33.512524,151.340151,a6038973,https://www.openstreetmap.org/way/966598552,3360,150,360,1810,400,,760
+hw966598553,,11 Bream Road,Apartment building,,-33.512531,151.340314,a6038973,https://www.openstreetmap.org/way/966598553,3360,140,360,1800,410,,760
+hw966598555,,7 Bream Road,Apartment building,,-33.512572,151.340644,a6038973,https://www.openstreetmap.org/way/966598555,3380,110,360,1780,440,,770
+hw966598556,,5 Bream Road,Apartment building,,-33.512433,151.340827,a6038973,https://www.openstreetmap.org/way/966598556,3380,110,370,1790,460,,790
+hw966598557,,5 Bream Road,Apartment building,,-33.512675,151.340786,a6038973,https://www.openstreetmap.org/way/966598557,3400,90,360,1770,450,,770
+hw966598558,,3 Bream Road,Apartment building,,-33.512623,151.340961,a6038973,https://www.openstreetmap.org/way/966598558,3400,90,370,1760,460,,780
+hw966598559,,1 Bream Road,Apartment building,,-33.512626,151.341133,a6038973,https://www.openstreetmap.org/way/966598559,3410,80,380,1750,480,,790
+hw966955633,,3 Daffodil Drive,Apartment building,,-33.488505,151.331838,a6039404,https://www.openstreetmap.org/way/966955633,860,150,320,900,620,6960,580
+hw966955667,,23 Daffodil Drive,Apartment building,,-33.487313,151.332603,a6039404,https://www.openstreetmap.org/way/966955667,890,140,180,1030,650,6840,530
+hw966955668,,23 Daffodil Drive,Apartment building,,-33.487454,151.332572,a6039404,https://www.openstreetmap.org/way/966955668,890,130,200,1020,650,6850,540
+hw967128634,,42 Flounder Road,Apartment building,,-33.511735,151.338122,a6038973,https://www.openstreetmap.org/way/967128634,3190,90,320,1800,300,,790
+hw967128635,,40 Flounder Road,Apartment building,,-33.511759,151.338282,a6038973,https://www.openstreetmap.org/way/967128635,3200,100,320,1810,300,,790
+hw967128636,,38 Flounder Road,Apartment building,,-33.51177,151.33845,a6038973,https://www.openstreetmap.org/way/967128636,3210,110,310,1820,310,,790
+hw967128637,,36 Flounder Road,Apartment building,,-33.511646,151.338638,a6038973,https://www.openstreetmap.org/way/967128637,3210,130,290,1830,340,,810
+hw967128638,,36 Flounder Road,Apartment building,,-33.511886,151.33859,a6038973,https://www.openstreetmap.org/way/967128638,3230,120,320,1840,310,,780
+hw967128639,,34 Flounder Road,Apartment building,,-33.511645,151.338817,a6038973,https://www.openstreetmap.org/way/967128639,3210,150,290,1850,350,,810
+hw967128640,,34 Flounder Road,Apartment building,,-33.511894,151.338766,a6038973,https://www.openstreetmap.org/way/967128640,3240,130,320,1860,320,,790
+hw967128641,,32 Flounder Road,Apartment building,,-33.511761,151.338946,a6038973,https://www.openstreetmap.org/way/967128641,3230,150,300,1860,350,,800
+hw967128642,,30 Flounder Road,Apartment building,,-33.511849,151.339099,a6038973,https://www.openstreetmap.org/way/967128642,3240,160,300,1880,350,,800
+hw967128643,,28 Flounder Road,Apartment building,,-33.511876,151.339262,a6038973,https://www.openstreetmap.org/way/967128643,3250,180,300,1890,360,,800
+hw967128644,,26 Flounder Road,Apartment building,,-33.511828,151.339446,a6038973,https://www.openstreetmap.org/way/967128644,3260,190,290,1910,380,,810
+hw967128645,,24 Flounder Road,Apartment building,,-33.511914,151.339578,a6038973,https://www.openstreetmap.org/way/967128645,3270,200,300,1900,380,,800
+hw967128646,,22 Flounder Road,Apartment building,,-33.511928,151.339752,a6038973,https://www.openstreetmap.org/way/967128646,3280,220,300,1890,390,,810
+hw967128647,,20 Flounder Road,Apartment building,,-33.511858,151.339922,a6038973,https://www.openstreetmap.org/way/967128647,3280,210,300,1890,410,,820
+hw967128648,,18 Flounder Road,Apartment building,,-33.511962,151.340077,a6038973,https://www.openstreetmap.org/way/967128648,3300,200,310,1870,420,,810
+hw967128649,,16 Flounder Road,Apartment building,,-33.511847,151.340285,a6038973,https://www.openstreetmap.org/way/967128649,3300,190,300,1870,440,,830
+hw967128650,,14 Flounder Road,Apartment building,,-33.512003,151.340402,a6038973,https://www.openstreetmap.org/way/967128650,3320,170,320,1850,440,,820
+hw967128651,,12 Flounder Road,Apartment building,,-33.512021,151.340566,a6038973,https://www.openstreetmap.org/way/967128651,3330,160,320,1840,450,,820
+hw967128652,,10 Flounder Road,Apartment building,,-33.512044,151.340724,a6038973,https://www.openstreetmap.org/way/967128652,3340,150,330,1830,470,,830
+hw967128653,,8 Flounder Road,Apartment building,,-33.51191,151.340922,a6038973,https://www.openstreetmap.org/way/967128653,3330,160,320,1830,490,,850
+hw967128654,,8 Flounder Road,Apartment building,,-33.512121,151.340887,a6038973,https://www.openstreetmap.org/way/967128654,3350,140,340,1820,480,,830
+hw967128657,,4 Flounder Road,Apartment building,,-33.511935,151.341247,a6038973,https://www.openstreetmap.org/way/967128657,3350,150,330,1820,520,,860
+hw967128658,,4 Flounder Road,Apartment building,,-33.512103,151.341218,a6038973,https://www.openstreetmap.org/way/967128658,3360,130,350,1800,510,,840
+hw967128659,,4 Flounder Road,Apartment building,,-33.51227,151.341189,a6038973,https://www.openstreetmap.org/way/967128659,3380,110,360,1790,500,,820
+hw967128671,,16 Flounder Road,Apartment building,,-33.512135,151.340227,a6038973,https://www.openstreetmap.org/way/967128671,3320,170,330,1840,420,,800
+hw967128672,,20 Flounder Road,Apartment building,,-33.51211,151.339886,a6038973,https://www.openstreetmap.org/way/967128672,3300,200,320,1860,390,,790
+hw967690636,,60 Flathead Road,Apartment building,,-33.510265,151.338554,a6038973,https://www.openstreetmap.org/way/967690636,3070,90,170,1750,460,,960
+hw967690637,,60 Flathead Road,Apartment building,,-33.510515,151.338505,a6038973,https://www.openstreetmap.org/way/967690637,3090,110,190,1760,430,,930
+hw967690642,,54 Flathead Road,Apartment building,,-33.510474,151.338838,a6038973,https://www.openstreetmap.org/way/967690642,3100,120,170,1790,450,,940
+hw967690643,,52 Flathead Road,Apartment building,,-33.510398,151.339008,a6038973,https://www.openstreetmap.org/way/967690643,3100,130,150,1800,470,,950
+hw967690644,,52 Flathead Road,Apartment building,,-33.51065,151.338973,a6038973,https://www.openstreetmap.org/way/967690644,3120,150,180,1810,440,,920
+hw967690648,,46 Flathead Road,Apartment building,,-33.510364,151.339367,a6038973,https://www.openstreetmap.org/way/967690648,3110,160,140,1830,490,,960
+hw967690649,,46 Flathead Road,Apartment building,,-33.51062,151.339316,a6038973,https://www.openstreetmap.org/way/967690649,3130,170,170,1840,460,,940
+hw967690653,,40 Flathead Road,Apartment building,,-33.510576,151.33965,a6038973,https://www.openstreetmap.org/way/967690653,3140,190,150,1860,490,,950
+hw967690654,,38 Flathead Road,Apartment building,,-33.510588,151.339811,a6038973,https://www.openstreetmap.org/way/967690654,3150,200,150,1880,500,,950
+hw967690655,,36 Flathead Road,Apartment building,,-33.51061,151.339989,a6038973,https://www.openstreetmap.org/way/967690655,3160,180,160,1890,510,,950
+hw967690656,,34 Flathead Road,Apartment building,,-33.51062,151.340138,a6038973,https://www.openstreetmap.org/way/967690656,3170,170,160,1900,510,,960
+hw967690657,,32 Flathead Road,Apartment building,,-33.510633,151.340315,a6038973,https://www.openstreetmap.org/way/967690657,3180,150,160,1920,530,,960
+hw967690658,,30 Flathead Road,Apartment building,,-33.51056,151.340486,a6038973,https://www.openstreetmap.org/way/967690658,3180,130,160,1930,540,,970
+hw967690659,,30 Flathead Road,Apartment building,,-33.510821,151.340439,a6038973,https://www.openstreetmap.org/way/967690659,3200,140,190,1940,520,,940
+hw967690664,,24 Flathead Road,Apartment building,,-33.510624,151.340978,a6038973,https://www.openstreetmap.org/way/967690664,3210,90,190,1960,570,,980
+hw967690668,,18 Flathead Road,Apartment building,,-33.510754,151.341281,a6038973,https://www.openstreetmap.org/way/967690668,3240,60,220,1930,590,,980
+hw967690669,,16 Flathead Road,Apartment building,,-33.510687,151.341467,a6038973,https://www.openstreetmap.org/way/967690669,3240,40,220,1930,600,,990
+hw967690670,,16 Flathead Road,Apartment building,,-33.510946,151.341422,a6038973,https://www.openstreetmap.org/way/967690670,3260,60,240,1910,580,,970
+hw967690680,,1 Flounder Road,Apartment building,,-33.511419,151.341658,a6038973,https://www.openstreetmap.org/way/967690680,3320,90,300,1850,580,,930
+hw967690681,,3 Flounder Road,Apartment building,,-33.511399,151.341504,a6038973,https://www.openstreetmap.org/way/967690681,3310,100,290,1860,560,,920
+hw967690682,,5 Flounder Road,Apartment building,,-33.511319,151.341366,a6038973,https://www.openstreetmap.org/way/967690682,3300,90,270,1870,560,,930
+hw967690683,,7 Flounder Road,Apartment building,,-33.511298,151.341188,a6038973,https://www.openstreetmap.org/way/967690683,3280,100,260,1880,540,,920
+hw967690684,,9 Flounder Road,Apartment building,,-33.511266,151.341039,a6038973,https://www.openstreetmap.org/way/967690684,3270,110,250,1890,530,,920
+hw967690685,,11 Flounder Road,Apartment building,,-33.511252,151.340874,a6038973,https://www.openstreetmap.org/way/967690685,3270,120,250,1900,520,,910
+hw967690687,,,Apartment building,,-33.511052,151.340562,a6038973,https://www.openstreetmap.org/way/967690687,3230,140,220,1930,510,,920
+hw967690688,,15 Flounder Road,Apartment building,,-33.511299,151.340515,a6038973,https://www.openstreetmap.org/way/967690688,3250,150,240,1910,490,,900
+hw967690689,,17 Flounder Road,Apartment building,,-33.511185,151.340314,a6038973,https://www.openstreetmap.org/way/967690689,3230,160,220,1930,490,,900
+hw967690692,,,Apartment building,,-33.511,151.340085,a6038973,https://www.openstreetmap.org/way/967690692,3200,180,200,1920,480,,910
+hw967690693,,21 Flounder Road,Apartment building,,-33.511246,151.340045,a6038973,https://www.openstreetmap.org/way/967690693,3230,190,230,1930,460,,890
+hw967690694,,23 Flounder Road,Apartment building,,-33.511043,151.339904,a6038973,https://www.openstreetmap.org/way/967690694,3200,190,200,1900,470,,900
+hw967690695,,23 Flounder Road,Apartment building,,-33.511294,151.339862,a6038973,https://www.openstreetmap.org/way/967690695,3220,210,230,1910,440,,880
+hw967690696,,25 Flounder Road,Apartment building,,-33.511121,151.339739,a6038973,https://www.openstreetmap.org/way/967690696,3200,210,210,1900,450,,890
+hw967690697,,27-29 Flounder Road,Apartment building,,-33.511021,151.339576,a6038973,https://www.openstreetmap.org/way/967690697,3180,220,200,1880,450,,900
+hw967690698,,27-29 Flounder Road,Apartment building,,-33.511004,151.339412,a6038973,https://www.openstreetmap.org/way/967690698,3180,200,200,1860,440,,900
+hw967690699,,27-29 Flounder Road,Apartment building,,-33.51127,151.339532,a6038973,https://www.openstreetmap.org/way/967690699,3210,220,230,1890,420,,870
+hw967690700,,27-29 Flounder Road,Apartment building,,-33.511244,151.339362,a6038973,https://www.openstreetmap.org/way/967690700,3200,210,230,1870,410,,870
+hw967690702,,33 Flounder Road,Apartment building,,-33.511037,151.339083,a6038973,https://www.openstreetmap.org/way/967690702,3160,190,220,1840,410,,890
+hw967690703,,35 Flounder Road,Apartment building,,-33.511017,151.33892,a6038973,https://www.openstreetmap.org/way/967690703,3160,180,220,1820,410,,880
+hw967690704,,37 Flounder Road,Apartment building,,-33.51082,151.338692,a6038973,https://www.openstreetmap.org/way/967690704,3130,150,210,1790,410,,900
+hw967690705,,37 Flounder Road,Apartment building,,-33.511108,151.338727,a6038973,https://www.openstreetmap.org/way/967690705,3160,180,240,1810,390,,870
+hw967690706,,37 Flounder Road,Apartment building,,-33.511094,151.338571,a6038973,https://www.openstreetmap.org/way/967690706,3150,170,240,1800,380,,870
+hw967690711,,45 Flounder Road,Apartment building,,-33.510939,151.3381,a6038973,https://www.openstreetmap.org/way/967690711,3110,140,250,1750,370,,880
+hw967690712,,10 Picnic Parade,Apartment building,,-33.510313,151.338047,a6038973,https://www.openstreetmap.org/way/967690712,3050,70,210,1710,430,,950
+hw967690715,,14 Picnic Parade,Apartment building,,-33.510554,151.337945,a6038973,https://www.openstreetmap.org/way/967690715,3070,90,230,1720,400,,920
+hw967690716,,14 Picnic Parade,Apartment building,,-33.510585,151.33823,a6038973,https://www.openstreetmap.org/way/967690716,3080,100,220,1740,410,,920
+hw967698111,,314 Booker Bay Road,Apartment building,,-33.51595,151.341581,a6038973,https://www.openstreetmap.org/way/967698111,3760,50,200,1420,550,,530
+hw967794572,,,Apartment building,,-33.516439,151.342725,a6038966,https://www.openstreetmap.org/way/967794572,3850,80,310,1320,670,,590
+hw967794578,,,Apartment building,,-33.516513,151.343044,a6038966,https://www.openstreetmap.org/way/967794578,3870,100,340,1290,700,,620
+hw967794579,,,Apartment building,,-33.516664,151.343011,a6038966,https://www.openstreetmap.org/way/967794579,3890,120,350,1280,700,,610
+hw967794580,,,Apartment building,,-33.516914,151.342971,a6038966,https://www.openstreetmap.org/way/967794580,3910,140,350,1260,710,,590
+hw967839064,,,Apartment building,,-33.409549,151.351851,a6039405,https://www.openstreetmap.org/way/967839064,1790,190,220,350,250,1010,2730
+hw967839065,,,Apartment building,,-33.409572,151.352018,a6039405,https://www.openstreetmap.org/way/967839065,1800,200,220,350,250,1010,2730
+hw967946809,,253-255 Booker Bay Road,Apartment building,,-33.515368,151.342414,a6038973,https://www.openstreetmap.org/way/967946809,3730,40,280,1430,600,,630
+hw967946810,,253-255 Booker Bay Road,Apartment building,,-33.515575,151.342382,a6038973,https://www.openstreetmap.org/way/967946810,3750,20,270,1410,600,,620
+hw967946811,,257 Booker Bay Road,Apartment building,,-33.51534,151.342178,a6038973,https://www.openstreetmap.org/way/967946811,3720,50,260,1450,580,,620
+hw967946812,,161 Booker Bay Road,Apartment building,,-33.51529,151.342026,a6038973,https://www.openstreetmap.org/way/967946812,3710,40,240,1460,560,,610
+hw967946813,,161 Booker Bay Road,Apartment building,,-33.51489,151.342088,a6038973,https://www.openstreetmap.org/way/967946813,3670,80,260,1490,560,,640
+hw967946814,,165 Booker Bay Road,Apartment building,,-33.515019,151.341901,a6038973,https://www.openstreetmap.org/way/967946814,3680,60,240,1490,540,,620
+hw967946817,,173 Booker Bay Road,Apartment building,,-33.515039,151.341578,a6038973,https://www.openstreetmap.org/way/967946817,3670,50,210,1500,520,,600
+hw967946819,,62 Schnapper Road,Apartment building,,-33.514743,151.341572,a6038973,https://www.openstreetmap.org/way/967946819,3640,80,220,1530,510,,620
+hw967946820,,60 Schnapper Road,Apartment building,,-33.514629,151.341928,a6038973,https://www.openstreetmap.org/way/967946820,3640,100,260,1530,540,,650
+hw967946822,,58 Schnapper Road,Apartment building,,-33.514502,151.342021,a6038973,https://www.openstreetmap.org/way/967946822,3630,110,270,1530,540,,670
+hw967946823,,58 Schnapper Road,Apartment building,,-33.51446,151.341665,a6038973,https://www.openstreetmap.org/way/967946823,3610,110,250,1550,510,,650
+hw967946826,,52 Schnapper Road,Apartment building,,-33.514086,151.342152,a6038973,https://www.openstreetmap.org/way/967946826,3600,110,310,1570,550,,710
+hw967946827,,52 Schnapper Road,Apartment building,,-33.514058,151.341924,a6038973,https://www.openstreetmap.org/way/967946827,3580,100,290,1580,530,,700
+hw967946828,,52 Schnapper Road,Apartment building,,-33.514025,151.341694,a6038973,https://www.openstreetmap.org/way/967946828,3570,90,280,1590,510,,690
+hw967946831,,48 Schnapper Road,Apartment building,,-33.513791,151.341974,a6038973,https://www.openstreetmap.org/way/967946831,3560,70,320,1600,540,,720
+hw967946832,,46 Schnapper Road,Apartment building,,-33.513646,151.341926,a6038973,https://www.openstreetmap.org/way/967946832,3550,60,320,1620,530,,730
+hw967946835,,42 Schnapper Road,Apartment building,,-33.513384,151.342063,a6038973,https://www.openstreetmap.org/way/967946835,3530,50,350,1640,550,,760
+hw967946836,,40 Schnapper Road,Apartment building,,-33.513241,151.34207,a6038973,https://www.openstreetmap.org/way/967946836,3510,50,370,1650,550,,780
+hw967946839,,36 Schnapper Road,Apartment building,,-33.512971,151.342103,a6038973,https://www.openstreetmap.org/way/967946839,3490,70,390,1680,560,,800
+hw967946841,,32 Schnapper Road,Apartment building,,-33.512701,151.342134,a6038973,https://www.openstreetmap.org/way/967946841,3460,90,420,1700,570,,830
+hw967946849,,24 Schnapper Road,Apartment building,,-33.512152,151.342253,a6038973,https://www.openstreetmap.org/way/967946849,3420,140,400,1750,590,,890
+hw967946850,,22 Schnapper Road,Apartment building,,-33.512033,151.342278,a6038973,https://www.openstreetmap.org/way/967946850,3410,160,390,1770,600,,900
+hw967946851,,20 Schnapper Road,Apartment building,,-33.511922,151.3425,a6038973,https://www.openstreetmap.org/way/967946851,3410,150,390,1770,620,,920
+hw967946852,,20 Schnapper Road,Apartment building,,-33.511778,151.342542,a6038973,https://www.openstreetmap.org/way/967946852,3400,140,380,1780,630,,940
+hw967946853,,20 Schnapper Road,Apartment building,,-33.511874,151.342118,a6038973,https://www.openstreetmap.org/way/967946853,3380,140,360,1790,590,,910
+hw967946855,,16 Schnapper Road,Apartment building,,-33.511608,151.342353,a6038973,https://www.openstreetmap.org/way/967946855,3370,120,350,1810,620,,940
+hw967946856,,14 Schnapper Road,Apartment building,,-33.511471,151.342369,a6038973,https://www.openstreetmap.org/way/967946856,3360,100,340,1820,630,,960
+hw967946857,,12 Schnapper Road,Apartment building,,-33.511366,151.342548,a6038973,https://www.openstreetmap.org/way/967946857,3360,100,340,1820,650,,970
+hw967946858,,12 Schnapper Road,Apartment building,,-33.511314,151.342181,a6038973,https://www.openstreetmap.org/way/967946858,3330,80,320,1840,620,,960
+hw967946859,,10 Schnapper Road,Apartment building,,-33.51121,151.342422,a6038973,https://www.openstreetmap.org/way/967946859,3340,80,330,1840,650,,980
+hw967946860,,8 Schnapper Road,Apartment building,,-33.511074,151.342434,a6038973,https://www.openstreetmap.org/way/967946860,3320,70,320,1860,660,,1000
+hw967946861,,6 Schnapper Road,Apartment building,,-33.510934,151.342473,a6038973,https://www.openstreetmap.org/way/967946861,3310,60,310,1870,670,,1010
+hw967946862,,4 Schnapper Road,Apartment building,,-33.510789,151.342449,a6038973,https://www.openstreetmap.org/way/967946862,3300,50,300,1890,670,,1020
+hw968395309,,5-11 Flathead Road,Apartment building,,-33.510188,151.343336,a6038973,https://www.openstreetmap.org/way/968395309,3290,140,190,1920,780,,1120
+hw968395310,,5-11 Flathead Road,Apartment building,,-33.510278,151.343212,a6038973,https://www.openstreetmap.org/way/968395310,3290,120,210,1910,760,,1110
+hw968395312,,15 Flathead Road,Apartment building,,-33.510137,151.34294,a6038973,https://www.openstreetmap.org/way/968395312,3260,110,210,1940,750,,1110
+hw968395313,,19 Flathead Road,Apartment building,,-33.510106,151.342549,a6038973,https://www.openstreetmap.org/way/968395313,3240,80,240,1950,720,,1100
+hw968395314,,21 Flathead Road,Apartment building,,-33.510089,151.342388,a6038973,https://www.openstreetmap.org/way/968395314,3230,70,250,1960,710,,1090
+hw968395316,,25 Flathead Road,Apartment building,,-33.510212,151.342024,a6038973,https://www.openstreetmap.org/way/968395316,3220,50,230,1960,680,,1060
+hw968395317,,25 Flathead Road,Apartment building,,-33.509961,151.342073,a6038973,https://www.openstreetmap.org/way/968395317,3200,70,220,1980,700,,1090
+hw968395318,,27 Flathead Road,Apartment building,,-33.510023,151.341913,a6038973,https://www.openstreetmap.org/way/968395318,3200,70,210,1980,680,,1080
+hw968395321,,29 Flathead Road,Apartment building,,-33.510004,151.341746,a6038973,https://www.openstreetmap.org/way/968395321,3190,70,200,1990,670,,1070
+hw968395322,,31 Flathead Road,Apartment building,,-33.509989,151.341573,a6038973,https://www.openstreetmap.org/way/968395322,3180,80,180,2000,660,,1070
+hw968395323,,33 Flathead Road,Apartment building,,-33.509963,151.341413,a6038973,https://www.openstreetmap.org/way/968395323,3170,90,170,1990,650,,1070
+hw968395324,,35 Flathead Road,Apartment building,,-33.509948,151.341241,a6038973,https://www.openstreetmap.org/way/968395324,3160,100,150,1970,640,,1060
+hw968395325,,37 Flathead Road,Apartment building,,-33.509931,151.341079,a6038973,https://www.openstreetmap.org/way/968395325,3150,110,140,1960,630,,1060
+hw968395326,,39 Flathead Road,Apartment building,,-33.509904,151.340934,a6038973,https://www.openstreetmap.org/way/968395326,3140,120,130,1940,620,,1050
+hw973884726,,41 Flathead Road,Apartment building,,-33.50988,151.340769,a6038973,https://www.openstreetmap.org/way/973884726,3130,140,110,1930,610,,1050
+hw973884727,,43 Flathead Road,Apartment building,,-33.509707,151.340629,a6038973,https://www.openstreetmap.org/way/973884727,3110,160,90,1910,620,,1070
+hw973884728,,43 Flathead Road,Apartment building,,-33.509957,151.340578,a6038973,https://www.openstreetmap.org/way/973884728,3130,150,110,1910,600,,1040
+hw973884730,,47 Flathead Road,Apartment building,,-33.509655,151.340305,a6038973,https://www.openstreetmap.org/way/973884730,3090,190,60,1880,600,,1060
+hw973884731,,47 Flathead Road,Apartment building,,-33.509821,151.340276,a6038973,https://www.openstreetmap.org/way/973884731,3100,180,80,1880,590,,1040
+hw973884732,,47 Flathead Road,Apartment building,,-33.509999,151.340245,a6038973,https://www.openstreetmap.org/way/973884732,3120,170,100,1890,570,,1020
+hw973884733,,49 Flathead Road,Apartment building,,-33.509804,151.340113,a6038973,https://www.openstreetmap.org/way/973884733,3090,190,70,1870,580,,1040
+hw973884736,,53 Flathead Road,Apartment building,,-33.50977,151.339796,a6038973,https://www.openstreetmap.org/way/973884736,3070,180,60,1840,570,,1040
+hw973884737,,55 Flathead Road,Apartment building,,-33.509673,151.339643,a6038973,https://www.openstreetmap.org/way/973884737,3060,170,60,1820,570,,1040
+hw973884738,,55 Flathead Road,Apartment building,,-33.509922,151.339602,a6038973,https://www.openstreetmap.org/way/973884738,3080,160,80,1830,540,,1020
+hw973884739,,57 Flathead Road,Apartment building,,-33.509733,151.339476,a6038973,https://www.openstreetmap.org/way/973884739,3050,150,70,1810,550,,1030
+hw973884742,,61 Flathead Road,Apartment building,,-33.509546,151.339154,a6038973,https://www.openstreetmap.org/way/973884742,3020,120,80,1770,550,,1050
+hw973884743,,61 Flathead Road,Apartment building,,-33.509798,151.339117,a6038973,https://www.openstreetmap.org/way/973884743,3040,120,100,1780,530,,1020
+hw973884744,,63 Flathead Road,Apartment building,,-33.509685,151.338991,a6038973,https://www.openstreetmap.org/way/973884744,3030,110,100,1770,530,,1030
+hw973884745,,65 Flathead Road,Apartment building,,-33.509661,151.338816,a6038973,https://www.openstreetmap.org/way/973884745,3020,90,110,1750,530,,1030
+hw973884746,,67 Flathead Road,Apartment building,,-33.509645,151.338644,a6038973,https://www.openstreetmap.org/way/973884746,3010,70,120,1730,520,,1030
+hw973884747,,69-71 Flathead Road,Apartment building,,-33.509594,151.338483,a6038973,https://www.openstreetmap.org/way/973884747,3000,60,140,1720,520,,1030
+hw973884748,,69-71 Flathead Road,Apartment building,,-33.509569,151.338325,a6038973,https://www.openstreetmap.org/way/973884748,2990,50,150,1700,520,,1030
+hw984643139,,,Apartment building,,-33.509193,151.338081,a6038973,https://www.openstreetmap.org/way/984643139,2940,60,170,1670,550,,1070
+hw984643140,,,Apartment building,,-33.509209,151.33822,a6038973,https://www.openstreetmap.org/way/984643140,2950,60,150,1680,550,,1070
+hw984643141,,,Apartment building,,-33.50922,151.338459,a6038973,https://www.openstreetmap.org/way/984643141,2960,80,130,1700,560,,1070
+hw984983327,,26 Hood Street,Apartment building,,-33.509519,151.341454,a6038973,https://www.openstreetmap.org/way/984983327,3130,130,150,1970,690,,1110
+hw984983334,,16 Hood Street,Apartment building,,-33.509622,151.34228,a6038973,https://www.openstreetmap.org/way/984983334,3180,100,230,2000,740,,1130
+hw1137564037,4,"4 Leslie Parade, Saratoga",Housing area / colony,,-33.47579,151.347533,a6038984,https://www.openstreetmap.org/way/1137564037,2530,280,120,1010,2340,5280,900
+hw1312928374,,233 Ocean Beach Road,Apartment building,,-33.505827,151.319157,a6039404,https://www.openstreetmap.org/way/1312928374,2250,40,540,330,990,,2170
+hw1329851446,,2-4 Pacific Avenue,Apartment building,,-33.511117,151.336567,a6038973,https://www.openstreetmap.org/way/1329851446,3070,140,370,1640,310,,860
+hw1329851447,,2-4 Pacific Avenue,Apartment building,,-33.511132,151.336747,a6038973,https://www.openstreetmap.org/way/1329851447,3080,130,360,1650,310,,850
+hw1329871824,,16 Pacific Avenue,Apartment building,,-33.51185,151.336602,a6038973,https://www.openstreetmap.org/way/1329871824,3150,70,420,1680,230,,770
+hw1329871829,,10 Pacific Avenue,Apartment building,,-33.511517,151.336643,a6038973,https://www.openstreetmap.org/way/1329871829,3110,90,390,1670,270,,810
+hw1329871830,,8 Pacific Avenue,Apartment building,,-33.51141,151.336645,a6038973,https://www.openstreetmap.org/way/1329871830,3100,100,390,1660,280,,820
+hw1329871832,,51 Picnic Parade,Apartment building,,-33.513032,151.336836,a6038973,https://www.openstreetmap.org/way/1329871832,3280,60,380,1770,110,,640
+hw1337306898,,12 Allfield Road,Apartment building,,-33.495116,151.327439,a6039404,https://www.openstreetmap.org/way/1337306898,1100,100,570,450,830,7640,1200
+hw1337306899,,14 Allfield Road,Apartment building,,-33.495089,151.327258,a6039404,https://www.openstreetmap.org/way/1337306899,1090,110,570,430,820,7640,1200
+hw1337306900,,16 Allfield Road,Apartment building,,-33.495061,151.327082,a6039404,https://www.openstreetmap.org/way/1337306900,1080,120,570,420,810,7630,1200
+hw1337306901,,18 Allfield Road,Apartment building,,-33.495035,151.326904,a6039404,https://www.openstreetmap.org/way/1337306901,1080,130,560,400,800,7630,1200
+hw1337306902,,20 Allfield Road,Apartment building,,-33.495014,151.326738,a6039404,https://www.openstreetmap.org/way/1337306902,1070,140,550,390,790,7630,1200
+hw1337306903,,24 Allfield Road,Apartment building,,-33.494971,151.326394,a6039404,https://www.openstreetmap.org/way/1337306903,1060,160,530,360,780,7620,1200
+hw1337306904,,26 Allfield Road,Apartment building,,-33.49495,151.326236,a6039404,https://www.openstreetmap.org/way/1337306904,1050,180,530,350,770,7620,1200
+hw1337306905,,28 Allfield Road,Apartment building,,-33.494916,151.326072,a6039404,https://www.openstreetmap.org/way/1337306905,1040,190,520,340,760,7610,1200
+hw1337306906,,30 Allfield Road,Apartment building,,-33.494914,151.325921,a6039404,https://www.openstreetmap.org/way/1337306906,1040,200,510,330,760,7610,1200
+hw1337306907,,34 Allfield Road,Apartment building,,-33.49486,151.325609,a6039404,https://www.openstreetmap.org/way/1337306907,1020,230,500,310,740,7600,1200
+hw1337306908,,32 Allfield Road,Apartment building,,-33.494878,151.325754,a6039404,https://www.openstreetmap.org/way/1337306908,1030,220,510,320,750,7610,1200
+hw1343609649,,201 Ocean Beach Road,Apartment building,,-33.503718,151.319635,a6039404,https://www.openstreetmap.org/way/1343609649,2010,90,410,170,1230,,2300
+hw1343609650,,199 Ocean Beach Road,Apartment building,,-33.503622,151.319702,a6039404,https://www.openstreetmap.org/way/1343609650,2000,100,400,160,1250,,2290
+hw1372042954,,"106 The Esplanade, Ettalong Beach",Apartment building,,-33.521601,151.331197,a6038973,https://www.openstreetmap.org/way/1372042954,4040,210,40,1630,980,,620
+hw1413195879,,204 Ocean Beach Road,Apartment building,,-33.502296,151.320634,a6039404,https://www.openstreetmap.org/way/1413195879,1840,70,320,160,1410,,2120
+hw1413195880,,202 Ocean Beach Road,Apartment building,,-33.502161,151.320657,a6039404,https://www.openstreetmap.org/way/1413195880,1820,60,310,170,1420,,2100
+hw1413399288,,"4 Ocean Beach Road, Woy Woy",Apartment building,,-33.489381,151.320452,a6039404,https://www.openstreetmap.org/way/1413399288,460,20,660,470,300,6980,910
+hw1413399293,,"36 Paton Street, Woy Woy",Apartment building,,-33.489796,151.320747,a6039404,https://www.openstreetmap.org/way/1413399293,490,60,670,420,300,7030,920
+hw1413399294,,"36 Paton Street, Woy Woy",Apartment building,,-33.48988,151.320817,a6039404,https://www.openstreetmap.org/way/1413399294,490,70,670,400,300,7040,920
+hw1413399295,,"36 Paton Street, Woy Woy",Apartment building,,-33.489958,151.320885,a6039404,https://www.openstreetmap.org/way/1413399295,500,80,670,390,300,7050,920
+hw1413399296,,"36 Paton Street, Woy Woy",Apartment building,,-33.490029,151.320945,a6039404,https://www.openstreetmap.org/way/1413399296,500,90,670,380,300,7050,920
+hw1413399301,,"93 Victoria Road, Woy Woy",Apartment building,,-33.49056,151.321379,a6039404,https://www.openstreetmap.org/way/1413399301,550,90,690,310,310,7110,940
+hw1413399313,,20 Ocean Beach Road,Apartment building,,-33.491633,151.321243,a6039404,https://www.openstreetmap.org/way/1413399313,660,20,650,250,420,7230,1040
+hw1413399350,,62 Ocean Beach Road,Apartment building,,-33.494837,151.320568,a6039404,https://www.openstreetmap.org/way/1413399350,1020,20,490,370,770,7590,1370
+hw1413399351,,62 Ocean Beach Road,Apartment building,,-33.494847,151.320686,a6039404,https://www.openstreetmap.org/way/1413399351,1020,30,490,360,770,7590,1360
+hw1413399352,,62 Ocean Beach Road,Apartment building,,-33.49487,151.320798,a6039404,https://www.openstreetmap.org/way/1413399352,1020,40,480,350,760,7590,1360
+hw1413399353,,62 Ocean Beach Road,Apartment building,,-33.494928,151.321216,a6039404,https://www.openstreetmap.org/way/1413399353,1020,80,460,330,760,7600,1350
+hw1413399354,,62 Ocean Beach Road,Apartment building,,-33.494895,151.320985,a6039404,https://www.openstreetmap.org/way/1413399354,1020,60,470,340,760,7600,1350
+hw1413399355,,62 Ocean Beach Road,Apartment building,,-33.494905,151.321103,a6039404,https://www.openstreetmap.org/way/1413399355,1020,70,470,340,760,7600,1350
+hw1413399356,,64 Ocean Beach Road,Apartment building,,-33.495051,151.320762,a6039404,https://www.openstreetmap.org/way/1413399356,1040,50,470,370,780,7610,1380
+hw1413399357,,64 Ocean Beach Road,Apartment building,,-33.49502,151.320531,a6039404,https://www.openstreetmap.org/way/1413399357,1040,30,480,380,790,7610,1390
+hw1413399358,,64 Ocean Beach Road,Apartment building,,-33.495042,151.320647,a6039404,https://www.openstreetmap.org/way/1413399358,1040,40,470,380,790,7610,1380
+hw1413399359,,64 Ocean Beach Road,Apartment building,,-33.495112,151.321177,a6039404,https://www.openstreetmap.org/way/1413399359,1040,80,440,350,780,7620,1370
+hw1413399360,,64 Ocean Beach Road,Apartment building,,-33.495082,151.320945,a6039404,https://www.openstreetmap.org/way/1413399360,1040,60,460,360,780,7620,1370
+hw1413399361,,64 Ocean Beach Road,Apartment building,,-33.495104,151.321062,a6039404,https://www.openstreetmap.org/way/1413399361,1040,70,450,360,780,7620,1370
+hw1413399362,,70 Ocean Beach Road,Apartment building,,-33.495596,151.320719,a6039404,https://www.openstreetmap.org/way/1413399362,1100,70,410,420,840,7670,1430
+hw1413399363,,70 Ocean Beach Road,Apartment building,,-33.495565,151.320488,a6039404,https://www.openstreetmap.org/way/1413399363,1100,50,430,430,850,7670,1440
+hw1413399364,,70 Ocean Beach Road,Apartment building,,-33.495587,151.320604,a6039404,https://www.openstreetmap.org/way/1413399364,1100,60,420,420,850,7670,1440
+hw1413399365,,70 Ocean Beach Road,Apartment building,,-33.495652,151.321072,a6039404,https://www.openstreetmap.org/way/1413399365,1100,100,390,400,840,7680,1420
+hw1413399366,,70 Ocean Beach Road,Apartment building,,-33.495621,151.32084,a6039404,https://www.openstreetmap.org/way/1413399366,1100,80,410,410,840,7680,1430
+hw1413399367,,70 Ocean Beach Road,Apartment building,,-33.495643,151.320957,a6039404,https://www.openstreetmap.org/way/1413399367,1100,90,400,410,840,7680,1430
+hw1413399368,,68 Ocean Beach Road,Apartment building,,-33.49547,151.321092,a6039404,https://www.openstreetmap.org/way/1413399368,1080,100,410,390,820,7660,1400
+hw1413399369,,68 Ocean Beach Road,Apartment building,,-33.495437,151.320861,a6039404,https://www.openstreetmap.org/way/1413399369,1080,90,420,400,820,7660,1410
+hw1413399370,,68 Ocean Beach Road,Apartment building,,-33.495448,151.32098,a6039404,https://www.openstreetmap.org/way/1413399370,1080,90,420,390,820,7660,1410
+hw1413399371,,68 Ocean Beach Road,Apartment building,,-33.495407,151.32068,a6039404,https://www.openstreetmap.org/way/1413399371,1080,80,430,400,820,7650,1420
+hw1413399372,,68 Ocean Beach Road,Apartment building,,-33.495374,151.32045,a6039404,https://www.openstreetmap.org/way/1413399372,1080,70,450,420,830,7650,1420
+hw1413399373,,68 Ocean Beach Road,Apartment building,,-33.495384,151.320568,a6039404,https://www.openstreetmap.org/way/1413399373,1080,70,440,410,830,7650,1420
+hw1413399375,,66A Ocean Beach Road,Apartment building,,-33.495261,151.321014,a6039404,https://www.openstreetmap.org/way/1413399375,1060,80,430,370,800,7640,1390
+hw1413399379,,"4 Waratah Avenue, Woy Woy",Apartment building,,-33.495061,151.319897,a6039404,https://www.openstreetmap.org/way/1413399379,1060,60,500,430,820,7610,1420
+hw1413399380,,"6 Waratah Avenue, Woy Woy",Apartment building,,-33.494934,151.319738,a6039404,https://www.openstreetmap.org/way/1413399380,1050,60,520,430,810,7600,1420
+hw1413399381,,"6 Waratah Avenue, Woy Woy",Apartment building,,-33.495132,151.319711,a6039404,https://www.openstreetmap.org/way/1413399381,1080,80,510,450,830,7620,1440
+hw1413400721,,"81-83 Ocean Beach Road, Woy Woy",Apartment building,,-33.496745,151.319563,a6039404,https://www.openstreetmap.org/way/1413400721,1250,40,390,580,1000,7800,1600
+hw1413400722,,"81-83 Ocean Beach Road, Woy Woy",Apartment building,,-33.496899,151.319503,a6039404,https://www.openstreetmap.org/way/1413400722,1270,50,390,600,1020,7820,1610
+hw1413400723,,"85 Ocean Beach Road, Woy Woy",Apartment building,,-33.497023,151.319437,a6039404,https://www.openstreetmap.org/way/1413400723,1290,60,370,620,1030,7830,1630
+hw1413400724,,"81-83 Ocean Beach Road, Woy Woy",Apartment building,,-33.496795,151.319243,a6039404,https://www.openstreetmap.org/way/1413400724,1270,70,390,610,1020,7810,1620
+hw1413400725,,"87 Ocean Beach Road, Woy Woy",Apartment building,,-33.497156,151.319416,a6039404,https://www.openstreetmap.org/way/1413400725,1300,60,360,630,1050,7850,1640
+hw1456608473,,"93 Ocean Beach Road, Woy Woy",Apartment building,,-33.497567,151.319366,a6039404,https://www.openstreetmap.org/way/1456608473,1350,60,310,670,1090,7890,1690
+hw1456608510,,"16 Angler Street, Woy Woy",Apartment building,,-33.495956,151.319046,a6039404,https://www.openstreetmap.org/way/1456608510,1180,90,480,560,940,7720,1550
+hw1456608522,,"10 Waratah Avenue, Woy Woy",Apartment building,,-33.494978,151.31941,a6039404,https://www.openstreetmap.org/way/1456608522,1070,100,540,460,830,7610,1440
+hw1456608523,,"8 Waratah Avenue, Woy Woy",Apartment building,,-33.495001,151.319572,a6039404,https://www.openstreetmap.org/way/1456608523,1070,80,530,450,820,7610,1430
+hw1456804791,,"11 Angler Street, Woy Woy",Apartment building,,-33.495706,151.318216,a6039404,https://www.openstreetmap.org/way/1456804791,1180,170,500,600,950,7690,1570
+hw1488489256,Archibald Precinct,"108 Donnison Street, Gosford",Apartment building,5.0,-33.426497,151.341363,a6039385,https://www.openstreetmap.org/way/1488489256,340,40,190,590,270,710,630
+hw1501219604,The Waterfront,"26-32 Mann Street, Gosford",Apartment building,4.0,-33.429665,151.340457,a6039385,https://www.openstreetmap.org/way/1501219604,710,90,80,670,550,1040,270
+hw1512946302,,22 Farnell Road,Apartment building,,-33.493684,151.326083,a6039404,https://www.openstreetmap.org/way/1512946302,910,160,640,260,630,7480,1060
+hw1512946303,,20 Farnell Road,Apartment building,,-33.493711,151.326249,a6039404,https://www.openstreetmap.org/way/1512946303,920,150,640,270,640,7480,1060
+hw1512946304,,16 Farnell Road,Apartment building,,-33.493759,151.326573,a6039404,https://www.openstreetmap.org/way/1512946304,930,120,620,300,660,7490,1060
+hw1512946305,,12 Farnell Road,Apartment building,,-33.493821,151.326906,a6039404,https://www.openstreetmap.org/way/1512946305,950,110,590,330,680,7500,1060
+hw1512946306,,12 Farnell Road,Apartment building,,-33.493826,151.327125,a6039404,https://www.openstreetmap.org/way/1512946306,960,90,570,350,690,7500,1060
+hw1512946307,,30-32 Farnell Road,Apartment building,,-33.493588,151.325414,a6039404,https://www.openstreetmap.org/way/1512946307,880,210,620,200,600,7460,1060
+hw1512946308,,30-32 Farnell Road,Apartment building,,-33.493564,151.325231,a6039404,https://www.openstreetmap.org/way/1512946308,880,220,620,180,590,7460,1070
+hw1571340057,,"24 Waratah Avenue, Woy Woy",Apartment building,,-33.494685,151.317972,a6039404,https://www.openstreetmap.org/way/1571340057,1090,230,420,560,870,7580,1490
+hw1571340061,,"31 Waratah Avenue, Woy Woy",Apartment building,,-33.494088,151.31774,a6039404,https://www.openstreetmap.org/way/1571340061,1040,240,360,560,830,7510,1460
+hw1571340064,,"27 Waratah Avenue, Woy Woy",Apartment building,,-33.494216,151.318073,a6039404,https://www.openstreetmap.org/way/1571340064,1040,210,400,540,820,7530,1450
+hw1571340065,,"27 Waratah Avenue, Woy Woy",Apartment building,,-33.49397,151.318123,a6039404,https://www.openstreetmap.org/way/1571340065,1010,210,390,530,800,7500,1420
+hw1571340070,,"21 Waratah Avenue, Woy Woy",Apartment building,,-33.494259,151.31854,a6039404,https://www.openstreetmap.org/way/1571340070,1020,170,440,500,800,7530,1420
+hw1571340071,,"21 Waratah Avenue, Woy Woy",Apartment building,,-33.494118,151.318541,a6039404,https://www.openstreetmap.org/way/1571340071,1010,170,430,490,790,7510,1410
+hw1571340072,,"21 Waratah Avenue, Woy Woy",Apartment building,,-33.494004,151.318597,a6039404,https://www.openstreetmap.org/way/1571340072,1000,160,430,480,780,7500,1400
+hw1571340073,,"19 Waratah Avenue, Woy Woy",Apartment building,,-33.494066,151.318764,a6039404,https://www.openstreetmap.org/way/1571340073,1000,150,450,470,770,7510,1390
+hw1571340074,,"19 Waratah Avenue, Woy Woy",Apartment building,,-33.494293,151.318717,a6039404,https://www.openstreetmap.org/way/1571340074,1020,150,450,480,800,7530,1420
+hw1571340075,,"17 Waratah Avenue, Woy Woy",Apartment building,,-33.494205,151.318882,a6039404,https://www.openstreetmap.org/way/1571340075,1010,140,460,470,780,7520,1400
+hw1571340076,,"15 Waratah Avenue, Woy Woy",Apartment building,,-33.494358,151.319015,a6039404,https://www.openstreetmap.org/way/1571340076,1020,130,480,460,790,7540,1400
+hw1571340077,,"15 Waratah Avenue, Woy Woy",Apartment building,,-33.494117,151.319082,a6039404,https://www.openstreetmap.org/way/1571340077,990,120,480,450,760,7510,1380
+hw1571340078,,"13 Waratah Avenue, Woy Woy",Apartment building,,-33.494219,151.319245,a6039404,https://www.openstreetmap.org/way/1571340078,1000,100,490,440,760,7520,1380
+hw1571340079,,"11 Waratah Avenue, Woy Woy",Apartment building,,-33.494236,151.319392,a6039404,https://www.openstreetmap.org/way/1571340079,990,90,510,420,760,7520,1370
+hw1571340080,,"9 Waratah Avenue, Woy Woy",Apartment building,,-33.49443,151.319535,a6039404,https://www.openstreetmap.org/way/1571340080,1010,80,530,420,770,7550,1380
+hw1571340081,,"9 Waratah Avenue, Woy Woy",Apartment building,,-33.494272,151.319568,a6039404,https://www.openstreetmap.org/way/1571340081,990,70,520,410,750,7530,1370
+hw1571340082,,"9 Waratah Avenue, Woy Woy",Apartment building,,-33.494098,151.319586,a6039404,https://www.openstreetmap.org/way/1571340082,970,70,520,400,730,7510,1350
+hw1571340085,,"3 Waratah Avenue, Woy Woy",Apartment building,,-33.494427,151.319989,a6039404,https://www.openstreetmap.org/way/1571340085,990,40,560,380,750,7540,1360
+hw1571340086,,"1 Waratah Avenue, Woy Woy",Apartment building,,-33.494499,151.320185,a6039404,https://www.openstreetmap.org/way/1571340086,1000,40,540,370,750,7550,1350
+hw1571340088,,"3 Waratah Avenue, Woy Woy",Apartment building,,-33.494188,151.320062,a6039404,https://www.openstreetmap.org/way/1571340088,970,30,560,370,720,7520,1330
+hw1571340091,,"71 Rawson Road, Woy Woy",Apartment building,,-33.493757,151.319325,a6039404,https://www.openstreetmap.org/way/1571340091,940,110,480,410,710,7470,1330
+hw1571340092,,"69 Rawson Road, Woy Woy",Apartment building,,-33.493741,151.319157,a6039404,https://www.openstreetmap.org/way/1571340092,950,120,470,430,720,7470,1340
+hw1571340093,,"67 Rawson Road, Woy Woy",Apartment building,,-33.493719,151.319007,a6039404,https://www.openstreetmap.org/way/1571340093,950,140,450,440,730,7470,1350
+hw1571340094,,"65 Rawson Road, Woy Woy",Apartment building,,-33.493693,151.318834,a6039404,https://www.openstreetmap.org/way/1571340094,960,150,440,450,730,7460,1360
+hw1571341999,,"63 Rawson Road, Woy Woy",Apartment building,,-33.493674,151.318666,a6039404,https://www.openstreetmap.org/way/1571341999,960,170,420,470,740,7460,1370
+hw1571342000,,"61 Rawson Road, Woy Woy",Apartment building,,-33.493643,151.318507,a6039404,https://www.openstreetmap.org/way/1571342000,960,180,410,480,750,7460,1370
+hw1571342001,,"59 Rawson Road, Woy Woy",Apartment building,,-33.493617,151.31836,a6039404,https://www.openstreetmap.org/way/1571342001,970,200,390,490,760,7460,1380
+hw1571342002,,"57 Rawson Road, Woy Woy",Apartment building,,-33.493597,151.318196,a6039404,https://www.openstreetmap.org/way/1571342002,970,210,380,510,760,7460,1390
+hw1571360017,,"71 Moana Street, Woy Woy",Apartment building,,-33.49481,151.316965,a6039404,https://www.openstreetmap.org/way/1571360017,1150,270,360,660,940,7600,1560
+hw1571529906,,"1 Pratley Street, Woy Woy",Apartment building,,-33.49583,151.313739,a6039404,https://www.openstreetmap.org/way/1571529906,1410,60,380,980,1230,7730,1850
+hw1571529907,,"1 Pratley Street, Woy Woy",Apartment building,,-33.495797,151.313492,a6039404,https://www.openstreetmap.org/way/1571529907,1420,80,380,1000,1250,7730,1870
+hw1571540679,,"1A Pratley Street, Woy Woy",Apartment building,,-33.495972,151.313502,a6039404,https://www.openstreetmap.org/way/1571540679,1430,80,380,1000,1260,7750,1880
+hw1571540700,,"63 Cogra Road, Woy Woy",Apartment building,,-33.49765,151.313602,a6039404,https://www.openstreetmap.org/way/1571540700,1580,50,200,980,1380,7930,2010
+hw1571540701,,"65 Cogra Road, Woy Woy",Apartment building,,-33.497733,151.313264,a6039404,https://www.openstreetmap.org/way/1571540701,1600,70,190,1000,1410,7940,2040
+hw1571540702,,"65 Cogra Road, Woy Woy",Apartment building,,-33.497799,151.313719,a6039404,https://www.openstreetmap.org/way/1571540702,1590,30,190,960,1390,7950,2010
+hw1572090683,,"128 Paton Street, Woy Woy",Apartment building,1.0,-33.49419,151.315614,a6039404,https://www.openstreetmap.org/way/1572090683,1160,140,220,760,980,7530,1600
+hw1572140059,,"206-208 Railway Street, Woy Woy",Apartment building,2.0,-33.495068,151.312944,a6039404,https://www.openstreetmap.org/way/1572140059,1390,50,320,1020,1230,7650,1850
+hw1572140060,,"206-208 Railway Street, Woy Woy",Apartment building,2.0,-33.494968,151.312789,a6039404,https://www.openstreetmap.org/way/1572140060,1390,40,310,1030,1240,7640,1860
+hw1572140061,,"206-208 Railway Street, Woy Woy",Apartment building,2.0,-33.494816,151.312974,a6039404,https://www.openstreetmap.org/way/1572140061,1370,20,290,1010,1210,7620,1830
+hw1572140062,,"206-208 Railway Street, Woy Woy",Apartment building,2.0,-33.494873,151.313211,a6039404,https://www.openstreetmap.org/way/1572140062,1360,40,290,990,1200,7630,1820
+hw1572140063,,"206-208 Railway Street, Woy Woy",Apartment building,2.0,-33.494711,151.31317,a6039404,https://www.openstreetmap.org/way/1572140063,1350,30,270,990,1190,7610,1810
+hw1572140064,,"206-208 Railway Street, Woy Woy",Apartment building,2.0,-33.494614,151.313298,a6039404,https://www.openstreetmap.org/way/1572140064,1330,40,260,980,1180,7600,1790
+hw1572140086,,"12-14 MacArthur Parade, Woy Woy",Apartment building,,-33.495672,151.312401,a6039404,https://www.openstreetmap.org/way/1572140086,1480,30,400,1090,1310,7720,1930
+hw1572140087,,"12-14 MacArthur Parade, Woy Woy",Apartment building,,-33.495535,151.312129,a6039404,https://www.openstreetmap.org/way/1572140087,1480,20,400,1110,1320,7710,1940
+hw1572140088,,"222 Railway Street, Woy Woy",Apartment building,1.0,-33.495539,151.311963,a6039404,https://www.openstreetmap.org/way/1572140088,1490,40,410,1120,1340,7710,1950
+hw1572140089,,"12-14 MacArthur Parade, Woy Woy",Apartment building,,-33.49578,151.312278,a6039404,https://www.openstreetmap.org/way/1572140089,1490,40,400,1100,1330,7740,1950
+hw1572140090,,"12-14 MacArthur Parade, Woy Woy",Apartment building,,-33.49596,151.312488,a6039404,https://www.openstreetmap.org/way/1572140090,1490,70,380,1090,1330,7760,1950
+hw1572140099,,"226 Railway Street, Woy Woy",Apartment building,2.0,-33.495684,151.311593,a6039404,https://www.openstreetmap.org/way/1572140099,1530,70,420,1160,1370,7730,1990
+hw1572140100,,"222 Railway Street, Woy Woy",Apartment building,1.0,-33.495593,151.311807,a6039404,https://www.openstreetmap.org/way/1572140100,1510,50,420,1140,1350,7720,1970
+hw1572140101,,"222 Railway Street, Woy Woy",Apartment building,1.0,-33.495767,151.312099,a6039404,https://www.openstreetmap.org/way/1572140101,1500,50,400,1120,1340,7740,1960
+hw1572140102,,"222 Railway Street, Woy Woy",Apartment building,1.0,-33.495831,151.311954,a6039404,https://www.openstreetmap.org/way/1572140102,1520,60,400,1130,1360,7750,1980
+hw1572140103,,"222 Railway Street, Woy Woy",Apartment building,1.0,-33.495996,151.312236,a6039404,https://www.openstreetmap.org/way/1572140103,1510,70,380,1110,1350,7760,1970
+hw1572140104,,"222 Railway Street, Woy Woy",Apartment building,1.0,-33.496063,151.312091,a6039404,https://www.openstreetmap.org/way/1572140104,1530,80,370,1130,1360,7770,1980
+hw1572140105,,"226 Railway Street, Woy Woy",Apartment building,2.0,-33.495867,151.311662,a6039404,https://www.openstreetmap.org/way/1572140105,1540,80,400,1160,1380,7750,2000
+hw1572140106,,"226 Railway Street, Woy Woy",Apartment building,2.0,-33.496057,151.311801,a6039404,https://www.openstreetmap.org/way/1572140106,1540,90,380,1150,1380,7770,2000
+hw1572140107,,"226 Railway Street, Woy Woy",Apartment building,2.0,-33.496019,151.311427,a6039404,https://www.openstreetmap.org/way/1572140107,1570,60,390,1190,1410,7770,2030
+hw1572140108,,"226 Railway Street, Woy Woy",Apartment building,2.0,-33.49615,151.311489,a6039404,https://www.openstreetmap.org/way/1572140108,1570,70,370,1180,1410,7790,2030
+hw1572140109,,"226 Railway Street, Woy Woy",Apartment building,2.0,-33.496197,151.311845,a6039404,https://www.openstreetmap.org/way/1572140109,1550,100,360,1160,1390,7790,2010
+hw1572140110,,"226 Railway Street, Woy Woy",Apartment building,2.0,-33.496294,151.311607,a6039404,https://www.openstreetmap.org/way/1572140110,1580,90,360,1180,1410,7800,2030
+hw1572140111,,"234 Railway Street, Woy Woy",Apartment building,1.0,-33.495992,151.311145,a6039404,https://www.openstreetmap.org/way/1572140111,1580,40,400,1210,1430,7770,2050
+hw1572140112,,"234 Railway Street, Woy Woy",Apartment building,1.0,-33.49632,151.311342,a6039404,https://www.openstreetmap.org/way/1572140112,1600,70,360,1200,1440,7810,2050
+hw1572140113,,"236 Railway Street, Woy Woy",Apartment building,,-33.49612,151.31101,a6039404,https://www.openstreetmap.org/way/1572140113,1600,30,390,1230,1450,7790,2060
+hw1572140114,,"236 Railway Street, Woy Woy",Apartment building,,-33.49641,151.311194,a6039404,https://www.openstreetmap.org/way/1572140114,1610,70,360,1220,1450,7820,2070
+hw1572140115,,"238 Railway Street, Woy Woy",Apartment building,,-33.496283,151.310929,a6039404,https://www.openstreetmap.org/way/1572140115,1620,40,380,1240,1460,7810,2080
+hw1572140116,,"238 Railway Street, Woy Woy",Apartment building,,-33.4963,151.310752,a6039404,https://www.openstreetmap.org/way/1572140116,1630,40,390,1260,1480,7810,2100
+hw1572140117,,"242 Railway Street, Woy Woy",Apartment building,,-33.49634,151.31048,a6039404,https://www.openstreetmap.org/way/1572140117,1650,50,390,1280,1500,7820,2120
+hw1572140118,,"242 Railway Street, Woy Woy",Apartment building,,-33.496438,151.310651,a6039404,https://www.openstreetmap.org/way/1572140118,1650,60,380,1270,1490,7830,2110
+hw1572140119,,"242 Railway Street, Woy Woy",Apartment building,,-33.49662,151.310643,a6039404,https://www.openstreetmap.org/way/1572140119,1660,80,360,1260,1510,7850,2130
+hw1572140120,,"246 Railway Street, Woy Woy",Apartment building,,-33.496582,151.310397,a6039404,https://www.openstreetmap.org/way/1572140120,1680,80,380,1280,1520,7850,2140
+hw1572140121,,"246 Railway Street, Woy Woy",Apartment building,,-33.496542,151.310162,a6039404,https://www.openstreetmap.org/way/1572140121,1690,80,390,1300,1540,7840,2150
+hw1572140122,,"250 Railway Street, Woy Woy",Apartment building,,-33.496548,151.309989,a6039404,https://www.openstreetmap.org/way/1572140122,1700,70,400,1320,1550,7850,2170
+hw1572140123,,"252 Railway Street, Woy Woy",Apartment building,,-33.4966,151.309858,a6039404,https://www.openstreetmap.org/way/1572140123,1710,60,410,1320,1560,7850,2180
+hw1572140124,,"250 Railway Street, Woy Woy",Apartment building,,-33.496854,151.310168,a6039404,https://www.openstreetmap.org/way/1572140124,1710,90,370,1280,1560,7880,2180
+hw1572140125,,"252 Railway Street, Woy Woy",Apartment building,,-33.496907,151.310041,a6039404,https://www.openstreetmap.org/way/1572140125,1730,80,370,1290,1570,7890,2190
+hw1572140126,,"16-18 Pratley Street, Woy Woy",Apartment building,,-33.496238,151.312284,a6039404,https://www.openstreetmap.org/way/1572140126,1530,90,350,1120,1360,7790,1980
+hw1572140127,,"16-18 Pratley Street, Woy Woy",Apartment building,,-33.496381,151.312452,a6039404,https://www.openstreetmap.org/way/1572140127,1530,110,330,1110,1360,7800,1980
+hw1572140128,,"16-18 Pratley Street, Woy Woy",Apartment building,,-33.496516,151.312371,a6039404,https://www.openstreetmap.org/way/1572140128,1550,130,320,1120,1380,7820,2000
+hw1572140129,,"16-18 Pratley Street, Woy Woy",Apartment building,,-33.496644,151.312611,a6039404,https://www.openstreetmap.org/way/1572140129,1540,140,300,1110,1370,7830,1990
+hw1572140130,,"16-18 Pratley Street, Woy Woy",Apartment building,,-33.496765,151.312519,a6039404,https://www.openstreetmap.org/way/1572140130,1560,150,290,1120,1380,7840,2010
+hw1572140131,,"20-22 Pratley Street, Woy Woy",Apartment building,,-33.496612,151.312069,a6039404,https://www.openstreetmap.org/way/1572140131,1570,140,310,1150,1400,7830,2030
+hw1572140132,,"20-22 Pratley Street, Woy Woy",Apartment building,,-33.496801,151.312361,a6039404,https://www.openstreetmap.org/way/1572140132,1570,160,290,1130,1400,7850,2020
+hw1572140133,,"24-26 Pratley Street, Woy Woy",Apartment building,,-33.496478,151.311697,a6039404,https://www.openstreetmap.org/way/1572140133,1590,110,330,1180,1420,7820,2040
+hw1572140134,,"24-26 Pratley Street, Woy Woy",Apartment building,,-33.49667,151.3119,a6039404,https://www.openstreetmap.org/way/1572140134,1590,130,310,1170,1420,7840,2040
+hw1572140135,,"24-26 Pratley Street, Woy Woy",Apartment building,,-33.496729,151.311759,a6039404,https://www.openstreetmap.org/way/1572140135,1600,130,310,1180,1430,7850,2060
+hw1572140136,,"24-26 Pratley Street, Woy Woy",Apartment building,,-33.496943,151.312065,a6039404,https://www.openstreetmap.org/way/1572140136,1600,170,270,1140,1430,7870,2050
+hw1572140137,,"24-26 Pratley Street, Woy Woy",Apartment building,,-33.497003,151.311921,a6039404,https://www.openstreetmap.org/way/1572140137,1620,160,270,1140,1440,7880,2070
+hw1572140138,,"28-30 Pratley Street, Woy Woy",Apartment building,,-33.496638,151.311432,a6039404,https://www.openstreetmap.org/way/1572140138,1620,100,320,1200,1450,7840,2070
+hw1572140139,,"28-30 Pratley Street, Woy Woy",Apartment building,,-33.496871,151.311663,a6039404,https://www.openstreetmap.org/way/1572140139,1620,130,290,1170,1450,7860,2070
+hw1572140140,,"28-30 Pratley Street, Woy Woy",Apartment building,,-33.496935,151.311507,a6039404,https://www.openstreetmap.org/way/1572140140,1640,130,290,1180,1470,7870,2090
+hw1572140141,,"28-30 Pratley Street, Woy Woy",Apartment building,,-33.49717,151.311648,a6039404,https://www.openstreetmap.org/way/1572140141,1650,160,260,1150,1470,7900,2100
+hw1572140142,,"28-30 Pratley Street, Woy Woy",Apartment building,,-33.497102,151.311809,a6039404,https://www.openstreetmap.org/way/1572140142,1630,160,260,1150,1460,7890,2080
+hw1572140143,,"32-34 Pratley Street, Woy Woy",Apartment building,,-33.497282,151.311514,a6039404,https://www.openstreetmap.org/way/1572140143,1660,170,260,1150,1490,7910,2110
+hw1572140144,,"32-34 Pratley Street, Woy Woy",Apartment building,,-33.497324,151.311386,a6039404,https://www.openstreetmap.org/way/1572140144,1680,160,260,1160,1500,7920,2130
+hw1572140145,,"32-34 Pratley Street, Woy Woy",Apartment building,,-33.497129,151.311338,a6039404,https://www.openstreetmap.org/way/1572140145,1660,140,280,1180,1490,7900,2110
+hw1572140146,,"32-34 Pratley Street, Woy Woy",Apartment building,,-33.496913,151.311217,a6039404,https://www.openstreetmap.org/way/1572140146,1650,120,310,1200,1490,7870,2110
+hw1572140147,,"32-34 Pratley Street, Woy Woy",Apartment building,,-33.496772,151.311053,a6039404,https://www.openstreetmap.org/way/1572140147,1650,100,330,1220,1490,7860,2110
+hw1572140148,,"32-34 Pratley Street, Woy Woy",Apartment building,,-33.496709,151.31117,a6039404,https://www.openstreetmap.org/way/1572140148,1640,90,330,1220,1480,7850,2100
+hw1572140149,,"38 Pratley Street, Woy Woy",Apartment building,,-33.497397,151.311156,a6039404,https://www.openstreetmap.org/way/1572140149,1700,170,260,1170,1530,7930,2150
+hw1572140150,,"38 Pratley Street, Woy Woy",Apartment building,,-33.497527,151.310848,a6039404,https://www.openstreetmap.org/way/1572140150,1730,180,270,1190,1560,7950,2180
+hw1572140151,,"38 Pratley Street, Woy Woy",Apartment building,,-33.497261,151.310641,a6039404,https://www.openstreetmap.org/way/1572140151,1720,150,300,1220,1550,7920,2170
+hw1572140152,,"38 Pratley Street, Woy Woy",Apartment building,,-33.496895,151.310679,a6039404,https://www.openstreetmap.org/way/1572140152,1680,110,330,1240,1520,7880,2140
+hw1572140153,,"38 Pratley Street, Woy Woy",Apartment building,,-33.497104,151.311036,a6039404,https://www.openstreetmap.org/way/1572140153,1680,130,300,1200,1510,7900,2130
+hw1572140155,,"44-46 Pratley Street, Woy Woy",Apartment building,,-33.497399,151.310436,a6039404,https://www.openstreetmap.org/way/1572140155,1740,140,300,1230,1580,7940,2200
+hw1572140156,,"88-90 Dunban Road, Woy Woy",Apartment building,,-33.497608,151.310213,a6039404,https://www.openstreetmap.org/way/1572140156,1770,150,300,1230,1610,7960,2230
+hw1572140157,,"88-90 Dunban Road, Woy Woy",Apartment building,,-33.497316,151.310101,a6039404,https://www.openstreetmap.org/way/1572140157,1750,110,330,1260,1590,7930,2210
+hw1572140158,,"88-90 Dunban Road, Woy Woy",Apartment building,,-33.497351,151.309901,a6039404,https://www.openstreetmap.org/way/1572140158,1770,110,340,1270,1610,7940,2230
+hw1572140164,,"254 Railway Street, Woy Woy",Apartment building,,-33.496653,151.309697,a6039404,https://www.openstreetmap.org/way/1572140164,1730,50,410,1330,1580,7860,2200
+hw1572140165,,"254 Railway Street, Woy Woy",Apartment building,,-33.496712,151.309542,a6039404,https://www.openstreetmap.org/way/1572140165,1740,30,420,1340,1590,7870,2210
+hw1572140166,,"254 Railway Street, Woy Woy",Apartment building,,-33.496899,151.309674,a6039404,https://www.openstreetmap.org/way/1572140166,1750,50,390,1320,1600,7890,2210
+hw1572140167,,"254 Railway Street, Woy Woy",Apartment building,,-33.496916,151.309856,a6039404,https://www.openstreetmap.org/way/1572140167,1740,70,380,1300,1590,7890,2200
+hw1572140168,,"254 Railway Street, Woy Woy",Apartment building,,-33.497053,151.309763,a6039404,https://www.openstreetmap.org/way/1572140168,1760,70,380,1300,1600,7910,2220
+hw1572140169,,"260 Railway Street, Woy Woy",Apartment building,,-33.496832,151.309305,a6039404,https://www.openstreetmap.org/way/1572140169,1770,30,400,1350,1620,7890,2240
+hw1572140170,,"260 Railway Street, Woy Woy",Apartment building,,-33.496931,151.309482,a6039404,https://www.openstreetmap.org/way/1572140170,1760,40,400,1330,1610,7900,2230
+hw1572140171,,"260 Railway Street, Woy Woy",Apartment building,,-33.49711,151.309479,a6039404,https://www.openstreetmap.org/way/1572140171,1780,60,390,1320,1630,7920,2240
+hw1572140172,,"262 Railway Street, Woy Woy",Apartment building,,-33.496854,151.30897,a6039404,https://www.openstreetmap.org/way/1572140172,1790,40,380,1370,1650,7890,2260
+hw1572140173,,"262 Railway Street, Woy Woy",Apartment building,,-33.497106,151.309059,a6039404,https://www.openstreetmap.org/way/1572140173,1810,60,360,1350,1660,7920,2270
+hw1572140174,,"262 Railway Street, Woy Woy",Apartment building,,-33.497298,151.309268,a6039404,https://www.openstreetmap.org/way/1572140174,1810,80,360,1320,1650,7940,2270
+hw1572337137,,"9 Paton Street, Woy Woy",Apartment building,,-33.488018,151.322175,a6039404,https://www.openstreetmap.org/way/1572337137,250,140,560,540,80,6830,690
+hw1572337138,,"11-15 Paton Street, Woy Woy",Apartment building,,-33.488078,151.321993,a6039404,https://www.openstreetmap.org/way/1572337138,270,120,570,530,100,6840,710
+hw1573328311,,"78 Railway Street, Woy Woy",Apartment building,,-33.487988,151.321646,a6039404,https://www.openstreetmap.org/way/1573328311,270,90,580,550,130,6830,730
+hw1573328312,,"11-15 Paton Street, Woy Woy",Apartment building,,-33.488181,151.321805,a6039404,https://www.openstreetmap.org/way/1573328312,280,100,590,530,120,6850,730
+hw1573328313,,"11-15 Paton Street, Woy Woy",Apartment building,,-33.488249,151.322072,a6039404,https://www.openstreetmap.org/way/1573328313,280,120,590,510,100,6860,720
+hw1573328314,,"11-15 Paton Street, Woy Woy",Apartment building,,-33.488397,151.321862,a6039404,https://www.openstreetmap.org/way/1573328314,300,100,610,500,130,6870,740
+hw1573328315,,"11-15 Paton Street, Woy Woy",Apartment building,,-33.48851,151.321739,a6039404,https://www.openstreetmap.org/way/1573328315,320,90,630,500,140,6890,760
+hw1573328316,,"4 Station Street, Woy Woy",Apartment building,,-33.488554,151.321595,a6039404,https://www.openstreetmap.org/way/1573328316,330,80,640,500,160,6890,770
+hw1573328318,,"80 Railway Street, Woy Woy",Apartment building,,-33.488069,151.321433,a6039404,https://www.openstreetmap.org/way/1573328318,290,70,600,550,150,6840,750
+hw1573328319,,"1/80 Railway Street, Woy Woy",Apartment building,,-33.488229,151.321564,a6039404,https://www.openstreetmap.org/way/1573328319,300,80,610,530,140,6850,750
+hw1573328321,,"84 Railway Street, Woy Woy",Apartment building,,-33.488471,151.321024,a6039404,https://www.openstreetmap.org/way/1573328321,350,30,650,530,200,6880,810
+hw1573328322,,"90 Railway Street, Woy Woy",Apartment building,,-33.488617,151.320837,a6039404,https://www.openstreetmap.org/way/1573328322,370,30,680,520,220,6900,830
+hw1573328323,,"92 Railway Street, Woy Woy",Apartment building,,-33.488696,151.32066,a6039404,https://www.openstreetmap.org/way/1573328323,390,40,680,520,240,6910,850
+hw1573328324,,"92 Railway Street, Woy Woy",Apartment building,,-33.488876,151.320795,a6039404,https://www.openstreetmap.org/way/1573328324,400,60,700,500,240,6930,850
+hw1573328327,,"19 Paton Street, Woy Woy",Apartment building,,-33.488896,151.321071,a6039404,https://www.openstreetmap.org/way/1573328327,390,60,690,480,220,6930,830
+hw1573328329,,"23 Paton Street, Woy Woy",Apartment building,,-33.489126,151.320752,a6039404,https://www.openstreetmap.org/way/1573328329,420,50,700,480,260,6950,870
+hw1573328330,,"25 Paton Street, Woy Woy",Apartment building,,-33.489255,151.320608,a6039404,https://www.openstreetmap.org/way/1573328330,440,40,680,470,280,6970,890
+hw1573328331,,"96 Railway Street, Woy Woy",Apartment building,,-33.488992,151.320372,a6039404,https://www.openstreetmap.org/way/1573328331,430,40,680,510,280,6940,890
+hw1573328332,,"94 Railway Street, Woy Woy",Apartment building,,-33.488864,151.320519,a6039404,https://www.openstreetmap.org/way/1573328332,410,60,680,510,260,6930,870
+hw1573328333,,"106 Railway Street, Woy Woy",Apartment building,,-33.489519,151.319709,a6039404,https://www.openstreetmap.org/way/1573328333,510,40,600,500,360,7000,980
+hw1573328334,,"31 Paton Street, Woy Woy",Apartment building,,-33.489774,151.319975,a6039404,https://www.openstreetmap.org/way/1573328334,520,40,600,470,360,7030,970
+hw1573328335,,"33 Paton Street, Woy Woy",Apartment building,,-33.489919,151.319844,a6039404,https://www.openstreetmap.org/way/1573328335,540,60,580,460,380,7040,990
+hw1573328336,,"110-112 Railway Street, Woy Woy",Apartment building,,-33.489731,151.319434,a6039404,https://www.openstreetmap.org/way/1573328336,550,70,560,510,400,7020,1010
+hw1573328339,,"35 Paton Street, Woy Woy",Apartment building,,-33.490011,151.319678,a6039404,https://www.openstreetmap.org/way/1573328339,560,70,570,470,400,7050,1010
+hw1573328340,,"37 Paton Street, Woy Woy",Apartment building,,-33.490123,151.319489,a6039404,https://www.openstreetmap.org/way/1573328340,580,90,540,470,420,7070,1030
+hw1573328341,,"39 Paton Street, Woy Woy",Apartment building,,-33.490282,151.319356,a6039404,https://www.openstreetmap.org/way/1573328341,600,90,530,470,440,7080,1050
+hw1573328342,,"116 Railway Street, Woy Woy",Apartment building,,-33.489972,151.319098,a6039404,https://www.openstreetmap.org/way/1573328342,590,60,520,510,440,7050,1050
+hw1573328343,,"118 Railway Street, Woy Woy",Apartment building,,-33.490146,151.318982,a6039404,https://www.openstreetmap.org/way/1573328343,610,50,500,510,460,7070,1070
+hw1573328344,,"122 Railway Street, Woy Woy",Apartment building,,-33.490183,151.318806,a6039404,https://www.openstreetmap.org/way/1573328344,620,40,490,520,470,7070,1090
+hw1573328345,,"122 Railway Street, Woy Woy",Apartment building,,-33.490375,151.318975,a6039404,https://www.openstreetmap.org/way/1573328345,630,60,490,500,470,7100,1090
+hw1573328350,,"1 Melba Street, Woy Woy",Apartment building,,-33.490712,151.318362,a6039404,https://www.openstreetmap.org/way/1573328350,700,50,420,530,540,7130,1160
+hw1573328351,,"3 Melba Street, Woy Woy",Apartment building,,-33.490783,151.318705,a6039404,https://www.openstreetmap.org/way/1573328351,680,60,450,500,520,7140,1140
+hw1573328352,,"3 Melba Street, Woy Woy",Apartment building,,-33.490848,151.318946,a6039404,https://www.openstreetmap.org/way/1573328352,680,80,460,480,510,7150,1120
+hw1573328353,,"47 Paton Street, Woy Woy",Apartment building,,-33.490936,151.318618,a6039404,https://www.openstreetmap.org/way/1573328353,700,80,430,500,540,7160,1150
+hw1573328354,,"49 Paton Street, Woy Woy",Apartment building,,-33.491029,151.318494,a6039404,https://www.openstreetmap.org/way/1573328354,720,80,420,510,550,7170,1170
+hw1573328356,,"130-132 Railway Street, Woy Woy",Apartment building,,-33.49082,151.318026,a6039404,https://www.openstreetmap.org/way/1573328356,730,60,390,560,570,7150,1190
+hw1573328357,,"130-132 Railway Street, Woy Woy",Apartment building,,-33.490988,151.31812,a6039404,https://www.openstreetmap.org/way/1573328357,730,80,390,540,580,7170,1190
+hw1573328358,,"130-132 Railway Street, Woy Woy",Apartment building,,-33.49091,151.317905,a6039404,https://www.openstreetmap.org/way/1573328358,740,80,370,560,590,7160,1200
+hw1573328359,,"134 Railway Street, Woy Woy",Apartment building,,-33.491056,151.317858,a6039404,https://www.openstreetmap.org/way/1573328359,760,100,360,560,600,7170,1220
+hw1573328361,,"53-55 Paton Street, Woy Woy",Apartment building,,-33.49131,151.318149,a6039404,https://www.openstreetmap.org/way/1573328361,760,110,380,530,600,7200,1210
+hw1573328362,,"53-55 Paton Street, Woy Woy",Apartment building,,-33.491185,151.318207,a6039404,https://www.openstreetmap.org/way/1573328362,750,100,390,530,580,7190,1200
+hw1573328367,,"61 Paton Street, Woy Woy",Apartment building,,-33.491577,151.317778,a6039404,https://www.openstreetmap.org/way/1573328367,810,120,330,550,640,7230,1260
+hw1573328369,,"142 Railway Street, Woy Woy",Apartment building,,-33.491419,151.317352,a6039404,https://www.openstreetmap.org/way/1573328369,820,90,300,590,660,7220,1280
+hw1573328370,,"144 Railway Street, Woy Woy",Apartment building,,-33.491509,151.317246,a6039404,https://www.openstreetmap.org/way/1573328370,830,70,290,600,680,7230,1290
+hw1573328371,,"146 Railway Street, Woy Woy",Apartment building,,-33.491529,151.31698,a6039404,https://www.openstreetmap.org/way/1573328371,850,50,270,630,700,7230,1310
+hw1573328372,,"146 Railway Street, Woy Woy",Apartment building,,-33.491674,151.3172,a6039404,https://www.openstreetmap.org/way/1573328372,850,60,280,600,690,7250,1310
+hw1573328373,,"150 Railway Street, Woy Woy",Apartment building,,-33.491807,151.316867,a6039404,https://www.openstreetmap.org/way/1573328373,880,30,250,630,720,7260,1340
+hw1573328380,,"73 Paton Street, Woy Woy",Apartment building,,-33.492169,151.317082,a6039404,https://www.openstreetmap.org/way/1573328380,900,70,260,610,730,7300,1350
+hw1573328381,,"75 Paton Street, Woy Woy",Apartment building,,-33.492346,151.317042,a6039404,https://www.openstreetmap.org/way/1573328381,910,80,250,610,750,7320,1370
+hw1573328382,,"75A Paton Street, Woy Woy",Apartment building,,-33.492226,151.316906,a6039404,https://www.openstreetmap.org/way/1573328382,910,60,240,620,750,7310,1370
+hw1573328384,,"154 Railway Street, Woy Woy",Apartment building,,-33.491996,151.316643,a6039404,https://www.openstreetmap.org/way/1573328384,910,30,220,650,750,7280,1370
+hw1573328385,,"156 Railway Street, Woy Woy",Apartment building,,-33.492038,151.316508,a6039404,https://www.openstreetmap.org/way/1573328385,920,30,210,660,770,7290,1380
+hw1573328387,,"156 Railway Street, Woy Woy",Apartment building,,-33.492242,151.316687,a6039404,https://www.openstreetmap.org/way/1573328387,930,60,220,640,770,7310,1380
+hw1573328388,,"77 Paton Street, Woy Woy",Apartment building,,-33.492383,151.316901,a6039404,https://www.openstreetmap.org/way/1573328388,930,80,240,620,760,7330,1380
+hw1573328389,,"83 Paton Street, Woy Woy",Apartment building,,-33.492521,151.31679,a6039404,https://www.openstreetmap.org/way/1573328389,940,90,230,630,780,7340,1400
+hw1573328390,,"83 Paton Street, Woy Woy",Apartment building,,-33.492387,151.316633,a6039404,https://www.openstreetmap.org/way/1573328390,940,70,210,640,780,7330,1400
+hw1573328391,,"85 Paton Street, Woy Woy",Apartment building,,-33.492551,151.316592,a6039404,https://www.openstreetmap.org/way/1573328391,960,90,210,650,790,7350,1410
+hw1573328392,,"87 Paton Street, Woy Woy",Apartment building,,-33.492695,151.316545,a6039404,https://www.openstreetmap.org/way/1573328392,970,100,210,650,810,7360,1430
+hw1573328396,,"164 Railway Street, Woy Woy",Apartment building,,-33.492469,151.316049,a6039404,https://www.openstreetmap.org/way/1573328396,980,90,160,700,830,7340,1450
+hw1573332638,,"16 Paton Street, Woy Woy",Apartment building,,-33.488659,151.322199,a6039404,https://www.openstreetmap.org/way/1573332638,320,140,620,470,120,6900,740
+hw1573332639,,"16 Paton Street, Woy Woy",Apartment building,,-33.488787,151.322318,a6039404,https://www.openstreetmap.org/way/1573332639,330,150,630,450,120,6920,740
+hw1573332640,,"18 Paton Street, Woy Woy",Apartment building,,-33.48885,151.322106,a6039404,https://www.openstreetmap.org/way/1573332640,340,130,640,450,140,6920,760
+hw1573332641,,"20 Paton Street, Woy Woy",Apartment building,,-33.488974,151.321944,a6039404,https://www.openstreetmap.org/way/1573332641,360,130,660,440,160,6940,780
+hw1573332642,,"8 Station Street, Woy Woy",Apartment building,,-33.489017,151.322498,a6039404,https://www.openstreetmap.org/way/1573332642,350,120,650,420,120,6940,740
+hw1573332643,,"8 Station Street, Woy Woy",Apartment building,,-33.489116,151.322208,a6039404,https://www.openstreetmap.org/way/1573332643,370,130,670,420,150,6950,770
+hw1573332644,,"8 Station Street, Woy Woy",Apartment building,,-33.48927,151.322355,a6039404,https://www.openstreetmap.org/way/1573332644,380,110,680,400,150,6970,770
+hw1573332645,,"10 Station Street, Woy Woy",Apartment building,,-33.489347,151.322528,a6039404,https://www.openstreetmap.org/way/1573332645,390,90,680,380,140,6980,770
+hw1573332647,,"69A Victoria Road, Woy Woy",Apartment building,,-33.489666,151.323432,a6039404,https://www.openstreetmap.org/way/1573332647,420,40,690,340,140,7020,740
+hw1573332648,,"69B Victoria Road, Woy Woy",Apartment building,,-33.489621,151.323226,a6039404,https://www.openstreetmap.org/way/1573332648,420,40,690,340,140,7010,750
+hw1573332649,,"71 Victoria Road, Woy Woy",Apartment building,,-33.48966,151.323089,a6039404,https://www.openstreetmap.org/way/1573332649,420,30,700,340,150,7020,760
+hw1573332650,,"73-75 Victoria Road, Woy Woy",Apartment building,,-33.489736,151.322934,a6039404,https://www.openstreetmap.org/way/1573332650,430,30,710,330,160,7020,780
+hw1573332651,,"73-75 Victoria Road, Woy Woy",Apartment building,,-33.489832,151.322814,a6039404,https://www.openstreetmap.org/way/1573332651,440,40,730,330,170,7030,790
+hw1573332652,,"77 Victoria Road, Woy Woy",Apartment building,,-33.489902,151.322683,a6039404,https://www.openstreetmap.org/way/1573332652,450,50,740,320,190,7040,800
+hw1573417915,,"83 Victoria Road, Woy Woy",Apartment building,,-33.489988,151.321895,a6039404,https://www.openstreetmap.org/way/1573417915,470,120,750,340,240,7050,860
+hw1573417916,,"83 Victoria Road, Woy Woy",Apartment building,,-33.490185,151.322057,a6039404,https://www.openstreetmap.org/way/1573417916,490,110,760,310,240,7070,870
+hw1573417918,,"85 Victoria Road, Woy Woy",Apartment building,,-33.490198,151.321867,a6039404,https://www.openstreetmap.org/way/1573417918,490,130,740,320,260,7070,880
+hw1573417919,,"87 Victoria Road, Woy Woy",Apartment building,,-33.490261,151.321725,a6039404,https://www.openstreetmap.org/way/1573417919,500,130,730,320,270,7080,890
+hw1573417920,,"89 Victoria Road, Woy Woy",Apartment building,,-33.490304,151.321595,a6039404,https://www.openstreetmap.org/way/1573417920,510,120,720,320,280,7090,900
+hw1573417921,,"91 Victoria Road, Woy Woy",Apartment building,,-33.490527,151.321577,a6039404,https://www.openstreetmap.org/way/1573417921,540,100,710,300,300,7110,920
+hw1573417922,,"91 Victoria Road, Woy Woy",Apartment building,,-33.490378,151.32146,a6039404,https://www.openstreetmap.org/way/1573417922,520,110,700,320,290,7090,920
+hw1573417923,,"91 Victoria Road, Woy Woy",Apartment building,,-33.490228,151.321321,a6039404,https://www.openstreetmap.org/way/1573417923,510,120,690,340,290,7080,920
+hw1573417924,,"9 Station Street, Woy Woy",Apartment building,,-33.489824,151.321848,a6039404,https://www.openstreetmap.org/way/1573417924,450,130,750,360,230,7030,850
+hw1573417925,,"7 Station Street, Woy Woy",Apartment building,,-33.489686,151.321767,a6039404,https://www.openstreetmap.org/way/1573417925,440,140,740,370,220,7020,840
+hw1573417926,,"3 Station Street, Woy Woy",Apartment building,,-33.489651,151.32152,a6039404,https://www.openstreetmap.org/way/1573417926,450,120,740,390,240,7010,860
+hw1573417927,,"3 Station Street, Woy Woy",Apartment building,,-33.489487,151.321739,a6039404,https://www.openstreetmap.org/way/1573417927,420,140,720,400,210,6990,830
+hw1573417928,,"22 Paton Street, Woy Woy",Apartment building,,-33.489228,151.321619,a6039404,https://www.openstreetmap.org/way/1573417928,400,120,700,430,200,6970,820
+hw1573417935,,"7 Station Street, Woy Woy",Apartment building,,-33.489878,151.321335,a6039404,https://www.openstreetmap.org/way/1573417935,470,120,710,380,260,7040,890
+hw1573417936,,"46 Paton Street, Woy Woy",Apartment building,,-33.490509,151.31984,a6039404,https://www.openstreetmap.org/way/1573417936,600,120,560,420,420,7110,1040
+hw1573417937,,"44 Paton Street, Woy Woy",Apartment building,,-33.490485,151.320085,a6039404,https://www.openstreetmap.org/way/1573417937,590,110,580,410,400,7110,1020
+hw1573417938,,"42 Paton Street, Woy Woy",Apartment building,,-33.490388,151.320243,a6039404,https://www.openstreetmap.org/way/1573417938,570,100,600,400,380,7090,1000
+hw1573417939,,"40 Paton Street, Woy Woy",Apartment building,,-33.490286,151.320414,a6039404,https://www.openstreetmap.org/way/1573417939,550,90,610,400,360,7080,980
+hw1573417941,,"3 Moana Street, Woy Woy",Apartment building,,-33.491011,151.32027,a6039404,https://www.openstreetmap.org/way/1573417941,630,70,570,360,420,7160,1050
+hw1573417954,,"25 Moana Street, Woy Woy",Apartment building,,-33.491846,151.319241,a6039404,https://www.openstreetmap.org/way/1573417954,760,170,460,410,560,7260,1180
+hw1573417955,,"27 Moana Street, Woy Woy",Apartment building,,-33.491917,151.319154,a6039404,https://www.openstreetmap.org/way/1573417955,770,180,450,420,570,7270,1190
+hw1573417999,,"64-66 Paton Street, Woy Woy",Apartment building,,-33.491641,151.318828,a6039404,https://www.openstreetmap.org/way/1573417999,760,160,430,460,570,7240,1190
+hw1573418000,,"64-66 Paton Street, Woy Woy",Apartment building,,-33.491564,151.31893,a6039404,https://www.openstreetmap.org/way/1573418000,740,150,440,450,560,7230,1180
+hw1573680843,,"89 Paton Street, Woy Woy",Apartment building,,-33.492724,151.316372,a6039404,https://www.openstreetmap.org/way/1573680843,990,110,190,670,820,7370,1440
+hw1573680844,,"72 Railway Street, Woy Woy",Apartment building,,-33.487755,151.322002,a6039404,https://www.openstreetmap.org/way/1573680844,230,130,540,570,90,6800,690
+hw1573937495,,"2 Melba Street, Woy Woy",Apartment building,,-33.490393,151.318852,a6039404,https://www.openstreetmap.org/way/1573937495,640,50,480,510,480,7100,1100
+hw1574025785,,"246 Railway Street, Woy Woy",Apartment building,,-33.496853,151.310403,a6039404,https://www.openstreetmap.org/way/1574025785,1700,110,350,1270,1540,7880,2160
+hw1574025786,,"238 Railway Street, Woy Woy",Apartment building,,-33.496587,151.311018,a6039404,https://www.openstreetmap.org/way/1574025786,1640,80,350,1240,1480,7840,2100
+hw1574108544,,"75-77 Everglades Crescent, Woy Woy",Apartment building,,-33.499924,151.309078,a6039404,https://www.openstreetmap.org/way/1574108544,2030,100,250,1210,1790,,2480
+hw1574108545,,"75-77 Everglades Crescent, Woy Woy",Apartment building,,-33.500069,151.309082,a6039404,https://www.openstreetmap.org/way/1574108545,2050,100,250,1210,1780,,2490
+hw1574108622,,"29-33 Miami Avenue, Woy Woy",Apartment building,,-33.498971,151.309028,a6039404,https://www.openstreetmap.org/way/1574108622,1960,110,250,1260,1790,,2410
+hw1574108623,,"29-33 Miami Avenue, Woy Woy",Apartment building,,-33.499117,151.309057,a6039404,https://www.openstreetmap.org/way/1574108623,1970,100,250,1250,1800,,2420
+hw1574108624,,"29-33 Miami Avenue, Woy Woy",Apartment building,,-33.499077,151.309339,a6039404,https://www.openstreetmap.org/way/1574108624,1950,130,270,1230,1780,,2400
+hw1574452008,,"62 Watkin Avenue, Woy Woy",Apartment building,,-33.50456,151.314631,a6039404,https://www.openstreetmap.org/way/1574452008,2220,390,250,640,1140,,2440
+hw1574452009,,"60 Watkin Avenue, Woy Woy",Apartment building,,-33.504585,151.314753,a6039404,https://www.openstreetmap.org/way/1574452009,2220,390,250,630,1140,,2430
+hw1575436630,,236 Ocean Beach Road,Apartment building,,-33.504965,151.320049,a6039404,https://www.openstreetmap.org/way/1575436630,2140,60,440,200,1110,,2200
+hw1575606001,,29 Balaclava Avenue,Apartment building,,-33.503074,151.323014,a6039404,https://www.openstreetmap.org/way/1575606001,1910,170,230,160,1390,,2140
+hw1576039242,,86-88 Ocean Beach Road,Apartment building,,-33.498343,151.31997,a6039404,https://www.openstreetmap.org/way/1576039242,1420,50,260,600,1160,7980,1740
+hw1576329703,,263-265 Blackwall Road,Apartment building,,-33.498474,151.328962,a6039404,https://www.openstreetmap.org/way/1576329703,1500,50,560,810,1230,,1580
+hw1576329704,,263-265 Blackwall Road,Apartment building,,-33.4986,151.329326,a6039404,https://www.openstreetmap.org/way/1576329704,1530,40,590,850,1250,,1590
+hw1576329705,,261 Blackwall Road,Apartment building,,-33.498332,151.329,a6039404,https://www.openstreetmap.org/way/1576329705,1490,40,560,800,1210,,1560
+hw1576329706,,261 Blackwall Road,Apartment building,,-33.498372,151.329281,a6039404,https://www.openstreetmap.org/way/1576329706,1500,20,590,820,1230,,1570
+hw1576329753,,245 Blackwall Road,Apartment building,,-33.497302,151.328797,a6039404,https://www.openstreetmap.org/way/1576329753,1370,50,570,710,1100,7900,1450
+hw1576329754,,247 Blackwall Road,Apartment building,,-33.497431,151.328764,a6039404,https://www.openstreetmap.org/way/1576329754,1390,70,560,710,1110,7910,1460
+hw1576359793,,4 Dwyer Avenue,Apartment building,,-33.495304,151.32376,a6039404,https://www.openstreetmap.org/way/1576359793,1050,320,400,290,770,7650,1290
+hw1576359794,,6-8 Dwyer Avenue,Apartment building,,-33.49528,151.323539,a6039404,https://www.openstreetmap.org/way/1576359794,1050,300,400,290,770,7640,1290
+hw1576468234,,33 Edward Street,Apartment building,,-33.494621,151.323651,a6039404,https://www.openstreetmap.org/way/1576468234,970,300,470,210,690,7570,1220
+hw1576468235,,33 Edward Street,Apartment building,,-33.494926,151.323657,a6039404,https://www.openstreetmap.org/way/1576468235,1010,300,440,250,730,7600,1250
+hw1576468236,,33 Edward Street,Apartment building,,-33.494855,151.323507,a6039404,https://www.openstreetmap.org/way/1576468236,1000,290,440,240,720,7590,1250
+hw1576468237,,37 Edward Street,Apartment building,,-33.49508,151.324038,a6039404,https://www.openstreetmap.org/way/1576468237,1030,340,430,270,740,7620,1260
+hw1576468238,,35 Edward Street,Apartment building,,-33.494946,151.324065,a6039404,https://www.openstreetmap.org/way/1576468238,1010,340,440,250,730,7610,1240
+hw1576468239,,33 Edward Street,Apartment building,,-33.494812,151.324075,a6039404,https://www.openstreetmap.org/way/1576468239,1000,340,460,240,710,7590,1230
+hw1576468244,,29 Edward Street,Apartment building,,-33.49458,151.324331,a6039404,https://www.openstreetmap.org/way/1576468244,970,340,490,220,690,7570,1200
+hw1576468248,,117 Rawson Road,Apartment building,,-33.494413,151.324083,a6039404,https://www.openstreetmap.org/way/1576468248,950,340,500,200,670,7550,1190
+hw1576468249,,115 Rawson Road,Apartment building,,-33.494384,151.323931,a6039404,https://www.openstreetmap.org/way/1576468249,950,330,500,190,670,7540,1190
+hw1576468252,,111 Rawson Road,Apartment building,,-33.494347,151.323606,a6039404,https://www.openstreetmap.org/way/1576468252,940,300,500,180,660,7540,1190
+hw1576468254,,105 Rawson Road,Apartment building,,-33.494283,151.323264,a6039404,https://www.openstreetmap.org/way/1576468254,930,270,500,180,660,7530,1200
+hw1576468255,,103 Rawson Road,Apartment building,,-33.49425,151.32307,a6039404,https://www.openstreetmap.org/way/1576468255,930,250,510,180,650,7530,1200
+hw1576468256,,99 Rawson Road,Apartment building,,-33.494099,151.322704,a6039404,https://www.openstreetmap.org/way/1576468256,910,220,520,180,640,7510,1200
+hw1576468262,,2 Vidler Avenue,Apartment building,,-33.494518,151.322949,a6039404,https://www.openstreetmap.org/way/1576468262,960,240,480,210,680,7560,1230
+hw1576468264,,6-8 Vidler Avenue,Apartment building,,-33.494787,151.322892,a6039404,https://www.openstreetmap.org/way/1576468264,990,230,450,240,710,7590,1260
+hw1576468265,,6-8 Vidler Avenue,Apartment building,,-33.494936,151.322863,a6039404,https://www.openstreetmap.org/way/1576468265,1010,230,430,260,730,7600,1280
+hw1576468270,,97 Rawson Road,Apartment building,,-33.494075,151.322251,a6039404,https://www.openstreetmap.org/way/1576468270,910,180,530,200,640,7510,1220
+hw1576468279,,51 Edward Street,Apartment building,,-33.496242,151.323946,a6039404,https://www.openstreetmap.org/way/1576468279,1150,360,300,400,870,7750,1380
+hw1576468298,,11 Dwyer Avenue,Apartment building,,-33.495833,151.323,a6039404,https://www.openstreetmap.org/way/1576468298,1110,270,330,350,830,7700,1370
+hw1576972429,,47-49 Phegan Street,Apartment building,,-33.494331,151.311587,a6039404,https://www.openstreetmap.org/way/1576972429,1420,90,330,1130,1280,7580,1900
+hw1576972430,,47-49 Phegan Street,Apartment building,,-33.494263,151.311686,a6039404,https://www.openstreetmap.org/way/1576972430,1410,100,320,1120,1270,7580,1890
+hw1577099040,,201 Blackwall Road,Apartment building,,-33.494065,151.327506,a6039404,https://www.openstreetmap.org/way/1577099040,1000,50,540,400,730,7530,1090
+hw1577099041,,199 Blackwall Road,Apartment building,,-33.493921,151.327426,a6039404,https://www.openstreetmap.org/way/1577099041,980,60,550,380,710,7510,1070
+hw1577099042,,197 Blackwall Road,Apartment building,,-33.493804,151.327449,a6039404,https://www.openstreetmap.org/way/1577099042,970,70,540,380,700,7500,1060
+hw1577099043,,10 Farnell Road,Apartment building,,-33.493663,151.327427,a6039404,https://www.openstreetmap.org/way/1577099043,950,70,540,370,690,7480,1040
+hw1577099044,,12 Farnell Road,Apartment building,,-33.493637,151.327019,a6039404,https://www.openstreetmap.org/way/1577099044,930,90,580,340,660,7480,1040
+hw1577099045,,12 Farnell Road,Apartment building,,-33.493985,151.327013,a6039404,https://www.openstreetmap.org/way/1577099045,970,90,580,350,700,7510,1080
+hw1577099046,,14 Farnell Road,Apartment building,,-33.493906,151.326701,a6039404,https://www.openstreetmap.org/way/1577099046,950,120,610,320,680,7500,1080
+hw1577099047,,14 Farnell Road,Apartment building,,-33.493662,151.326758,a6039404,https://www.openstreetmap.org/way/1577099047,930,100,610,310,660,7480,1050
+hw1577099048,,18 Farnell Road,Apartment building,,-33.493738,151.326385,a6039404,https://www.openstreetmap.org/way/1577099048,920,140,640,290,650,7480,1060
+hw1577099050,,24 Farnell Road,Apartment building,,-33.493714,151.325905,a6039404,https://www.openstreetmap.org/way/1577099050,910,170,630,240,630,7480,1070
+hw1577099051,,26 Farnell Road,Apartment building,,-33.493634,151.325749,a6039404,https://www.openstreetmap.org/way/1577099051,900,180,630,230,620,7470,1060
+hw1577099052,,28 Farnell Road,Apartment building,,-33.493557,151.325607,a6039404,https://www.openstreetmap.org/way/1577099052,880,190,630,210,600,7460,1060
+hw1577099053,,34 Farnell Road,Apartment building,,-33.493533,151.325073,a6039404,https://www.openstreetmap.org/way/1577099053,870,230,620,170,590,7450,1070
+hw1577099055,,205 Blackwall Road,Apartment building,,-33.494314,151.327486,a6039404,https://www.openstreetmap.org/way/1577099055,1020,40,540,400,750,7550,1110
+hw1577099056,,205 Blackwall Road,Apartment building,,-33.494324,151.327653,a6039404,https://www.openstreetmap.org/way/1577099056,1030,30,530,420,760,7560,1110
+hw1577099057,,205 Blackwall Road,Apartment building,,-33.49435,151.327836,a6039404,https://www.openstreetmap.org/way/1577099057,1040,10,510,440,770,7560,1120
+hw1577099064,,11 Allfield Road,Apartment building,,-33.494316,151.327146,a6039404,https://www.openstreetmap.org/way/1577099064,1010,80,580,380,740,7550,1120
+hw1577099069,,17 Allfield Road,Apartment building,,-33.494245,151.326621,a6039404,https://www.openstreetmap.org/way/1577099069,980,120,610,330,710,7540,1110
+hw1577099070,,19 Allfield Road,Apartment building,,-33.494221,151.32644,a6039404,https://www.openstreetmap.org/way/1577099070,980,140,600,320,700,7540,1110
+hw1577099071,,19 Allfield Road,Apartment building,,-33.494199,151.326295,a6039404,https://www.openstreetmap.org/way/1577099071,970,150,600,300,690,7530,1110
+hw1577099077,,27 Allfield Road,Apartment building,,-33.494126,151.325827,a6039404,https://www.openstreetmap.org/way/1577099077,950,200,580,260,670,7520,1110
+hw1577099078,,29 Allfield Road,Apartment building,,-33.494101,151.325663,a6039404,https://www.openstreetmap.org/way/1577099078,940,210,580,250,660,7520,1110
+hw1577099079,,31 Allfield Road,Apartment building,,-33.494081,151.325497,a6039404,https://www.openstreetmap.org/way/1577099079,940,230,580,240,660,7520,1110
+hw1577099083,,35 Allfield Road,Apartment building,,-33.494029,151.325151,a6039404,https://www.openstreetmap.org/way/1577099083,930,250,570,210,640,7510,1120
+hw1577099086,,215 Blackwall Road,Apartment building,,-33.495257,151.327625,a6039404,https://www.openstreetmap.org/way/1577099086,1120,110,560,470,850,7660,1220
+hw1577099088,,215 Blackwall Road,Apartment building,,-33.495258,151.328032,a6039404,https://www.openstreetmap.org/way/1577099088,1140,110,520,500,870,7660,1220
+hw1577099089,,217 Blackwall Road,Apartment building,,-33.495395,151.328037,a6039404,https://www.openstreetmap.org/way/1577099089,1150,120,530,510,880,7680,1230
+hw1577099090,,10 Allfield Road,Apartment building,,-33.494959,151.327937,a6039404,https://www.openstreetmap.org/way/1577099090,1100,70,520,480,830,7630,1180
+hw1577099093,,36 Allfield Road,Apartment building,,-33.494837,151.325424,a6039404,https://www.openstreetmap.org/way/1577099093,1020,240,500,290,740,7600,1200
+hw1577099094,,38 Allfield Road,Apartment building,,-33.494808,151.325277,a6039404,https://www.openstreetmap.org/way/1577099094,1010,260,490,280,730,7600,1200
+hw1577099095,,40 Allfield Road,Apartment building,,-33.494785,151.325115,a6039404,https://www.openstreetmap.org/way/1577099095,1010,270,490,270,720,7590,1200
+hw1577099096,,42 Allfield Road,Apartment building,,-33.494692,151.324955,a6039404,https://www.openstreetmap.org/way/1577099096,990,280,490,260,710,7580,1190
+hw1577099097,,44A Edward Street,Apartment building,,-33.494671,151.324805,a6039404,https://www.openstreetmap.org/way/1577099097,990,300,490,250,710,7580,1190
+hw1577099099,,3 Terry Avenue,Apartment building,,-33.495612,151.328077,a6039404,https://www.openstreetmap.org/way/1577099099,1180,110,530,530,900,7700,1260
+hw1577099100,,5 Terry Avenue,Apartment building,,-33.495577,151.32785,a6039404,https://www.openstreetmap.org/way/1577099100,1160,130,550,510,890,7700,1250
+hw1577099134,,231 Blackwall Road,Apartment building,,-33.496219,151.32851,a6039404,https://www.openstreetmap.org/way/1577099134,1250,40,530,600,980,7770,1320
+hw1577099135,,231 Blackwall Road,Apartment building,,-33.496175,151.32829,a6039404,https://www.openstreetmap.org/way/1577099135,1240,60,550,580,970,7770,1320
+hw1577105502,,13B Farnell Road,Apartment building,,-33.49333,151.327224,a6039404,https://www.openstreetmap.org/way/1577105502,910,50,560,350,640,7440,1010
+hw1577105503,,191 Blackwall Road,Apartment building,,-33.493232,151.327375,a6039404,https://www.openstreetmap.org/way/1577105503,910,30,550,360,640,7430,1000
+hw1577105504,,191 Blackwall Road,Apartment building,,-33.4932,151.327188,a6039404,https://www.openstreetmap.org/way/1577105504,900,40,570,340,630,7430,990
+hw1577105505,,191 Blackwall Road,Apartment building,,-33.493165,151.32702,a6039404,https://www.openstreetmap.org/way/1577105505,890,60,580,320,620,7420,990
+hw1577105506,,189 Blackwall Road,Apartment building,,-33.493075,151.327173,a6039404,https://www.openstreetmap.org/way/1577105506,880,40,570,340,620,7410,980
+hw1577105508,,13 Farnell Road,Apartment building,,-33.493051,151.326836,a6039404,https://www.openstreetmap.org/way/1577105508,870,70,600,300,600,7410,980
+hw1577105510,,17 Farnell Road,Apartment building,,-33.492896,151.326511,a6039404,https://www.openstreetmap.org/way/1577105510,840,80,630,270,570,7390,970
+hw1577105511,,17 Farnell Road,Apartment building,,-33.493136,151.326519,a6039404,https://www.openstreetmap.org/way/1577105511,870,100,630,280,590,7420,990
+hw1577105513,,21 Farnell Road,Apartment building,,-33.492892,151.326173,a6039404,https://www.openstreetmap.org/way/1577105513,830,110,660,240,560,7390,970
+hw1577105514,,21 Farnell Road,Apartment building,,-33.493134,151.326129,a6039404,https://www.openstreetmap.org/way/1577105514,850,130,670,240,580,7410,1000
+hw1577105515,,23 Farnell Road,Apartment building,,-33.492984,151.325976,a6039404,https://www.openstreetmap.org/way/1577105515,830,130,680,220,560,7400,990
+hw1577105516,,25 Farnell Road,Apartment building,,-33.492934,151.325838,a6039404,https://www.openstreetmap.org/way/1577105516,820,140,700,210,550,7390,980
+hw1577105517,,27 Farnell Road,Apartment building,,-33.492894,151.325683,a6039404,https://www.openstreetmap.org/way/1577105517,810,150,700,200,540,7390,980
+hw1577105519,,31 Farnell Road,Apartment building,,-33.49293,151.325311,a6039404,https://www.openstreetmap.org/way/1577105519,810,190,690,160,530,7390,1000
+hw1577105520,,40 Edward Street,Apartment building,,-33.492959,151.325164,a6039404,https://www.openstreetmap.org/way/1577105520,810,200,680,150,530,7390,1000
+hw1577298734,,7 Greene Street,Apartment building,,-33.491464,151.322023,a6039404,https://www.openstreetmap.org/way/1577298734,630,90,720,200,370,7210,980
+hw1577298735,,9 Greene Street,Apartment building,,-33.491605,151.322004,a6039404,https://www.openstreetmap.org/way/1577298735,650,90,720,190,390,7230,990
+hw1577298736,,11 Greene Street,Apartment building,,-33.491783,151.322141,a6039404,https://www.openstreetmap.org/way/1577298736,660,100,730,170,400,7250,1000
+hw1577298737,,11 Greene Street,Apartment building,,-33.491748,151.321855,a6039404,https://www.openstreetmap.org/way/1577298737,660,80,700,190,410,7250,1010
+hw1577298738,,13 Greene Street,Apartment building,,-33.491887,151.32194,a6039404,https://www.openstreetmap.org/way/1577298738,680,90,710,180,420,7260,1020
+hw1577298739,,15 Greene Street,Apartment building,,-33.492019,151.321917,a6039404,https://www.openstreetmap.org/way/1577298739,690,90,700,170,430,7280,1040
+hw1577298740,,17 Greene Street,Apartment building,,-33.492154,151.321889,a6039404,https://www.openstreetmap.org/way/1577298740,710,100,700,170,450,7290,1050
+hw1577298744,,23 Greene Street,Apartment building,,-33.492569,151.321796,a6039404,https://www.openstreetmap.org/way/1577298744,750,130,690,170,490,7340,1090
+hw1577298747,,23 Edward Street,Apartment building,,-33.491928,151.324841,a6039404,https://www.openstreetmap.org/way/1577298747,690,200,780,140,410,7270,900
+hw1577298748,,63 Melba Road,Apartment building,,-33.491717,151.324951,a6039404,https://www.openstreetmap.org/way/1577298748,670,180,800,170,390,7250,880
+hw1577298749,,61 Melba Road,Apartment building,,-33.491672,151.324757,a6039404,https://www.openstreetmap.org/way/1577298749,660,190,810,160,380,7250,880
+hw1577298750,,59 Melba Road,Apartment building,,-33.491731,151.324532,a6039404,https://www.openstreetmap.org/way/1577298750,660,220,800,140,380,7250,890
+hw1577298756,,51A Melba Road,Apartment building,,-33.4915,151.323563,a6039404,https://www.openstreetmap.org/way/1577298756,630,180,810,130,350,7220,910
+hw1577298763,,185 Blackwall Road,Apartment building,,-33.492776,151.327023,a6039404,https://www.openstreetmap.org/way/1577298763,850,40,590,320,580,7380,950
+hw1577298764,,20 Bowden Road,Apartment building,,-33.492482,151.327017,a6039404,https://www.openstreetmap.org/way/1577298764,820,20,590,320,560,7350,920
+hw1577298765,,20 Bowden Road,Apartment building,,-33.49266,151.326987,a6039404,https://www.openstreetmap.org/way/1577298765,830,30,590,320,570,7370,940
+hw1577298766,,20 Bowden Road,Apartment building,,-33.492449,151.326775,a6039404,https://www.openstreetmap.org/way/1577298766,800,40,620,300,540,7340,910
+hw1577298767,,22 Bowden Road,Apartment building,,-33.492548,151.326628,a6039404,https://www.openstreetmap.org/way/1577298767,810,60,630,280,540,7350,930
+hw1577298768,,24 Bowden Road,Apartment building,,-33.492513,151.326438,a6039404,https://www.openstreetmap.org/way/1577298768,800,70,650,270,530,7350,930
+hw1577298770,,26 Bowden Road,Apartment building,,-33.492664,151.326255,a6039404,https://www.openstreetmap.org/way/1577298770,810,90,660,250,540,7360,950
+hw1577298772,,26 Bowden Road,Apartment building,,-33.492373,151.326271,a6039404,https://www.openstreetmap.org/way/1577298772,780,90,670,250,510,7330,910
+hw1577298773,,28 Bowden Road,Apartment building,,-33.492578,151.326076,a6039404,https://www.openstreetmap.org/way/1577298773,790,110,680,230,520,7350,940
+hw1577298774,,28 Bowden Road,Apartment building,,-33.492306,151.326109,a6039404,https://www.openstreetmap.org/way/1577298774,770,110,680,240,490,7320,910
+hw1577298775,,30 Bowden Road,Apartment building,,-33.492462,151.325923,a6039404,https://www.openstreetmap.org/way/1577298775,780,120,690,220,500,7340,930
+hw1577298776,,32 Bowden Road,Apartment building,,-33.492436,151.325773,a6039404,https://www.openstreetmap.org/way/1577298776,770,140,710,210,490,7340,930
+hw1577298777,,34 Bowden Road,Apartment building,,-33.492414,151.325618,a6039404,https://www.openstreetmap.org/way/1577298777,760,150,720,190,490,7330,930
+hw1577739890,,159 Blackwall Road,Apartment building,,-33.491223,151.326374,a6039404,https://www.openstreetmap.org/way/1577739890,670,40,690,310,410,7200,790
+hw1577739891,,157 Blackwall Road,Apartment building,,-33.491078,151.32652,a6039404,https://www.openstreetmap.org/way/1577739891,660,20,690,330,400,7190,770
+hw1577739892,,155 Blackwall Road,Apartment building,,-33.490994,151.326268,a6039404,https://www.openstreetmap.org/way/1577739892,640,40,710,310,380,7180,760
+hw1577739897,,141-143 Blackwall Road,Apartment building,,-33.490321,151.325914,a6039404,https://www.openstreetmap.org/way/1577739897,560,110,700,340,310,7100,700
+hw1577739898,,141-143 Blackwall Road,Apartment building,,-33.490431,151.325957,a6039404,https://www.openstreetmap.org/way/1577739898,570,100,720,330,320,7110,710
+hw1577739899,,141-143 Blackwall Road,Apartment building,,-33.490378,151.326204,a6039404,https://www.openstreetmap.org/way/1577739899,580,90,710,350,330,7110,700
+hw1577739900,,141-143 Blackwall Road,Apartment building,,-33.490262,151.326162,a6039404,https://www.openstreetmap.org/way/1577739900,560,100,690,360,320,7100,690
+hw1577739902,,137 Blackwall Road,Apartment building,,-33.490085,151.325939,a6039404,https://www.openstreetmap.org/way/1577739902,530,80,680,360,290,7080,680
+hw1577739903,,131 Blackwall Road,Apartment building,,-33.489878,151.325869,a6039404,https://www.openstreetmap.org/way/1577739903,510,60,660,380,270,7050,660
+hw1577739904,,129A Blackwall Road,Apartment building,,-33.489706,151.325624,a6039404,https://www.openstreetmap.org/way/1577739904,480,60,640,380,240,7030,650
+hw1577739905,,129 Blackwall Road,Apartment building,,-33.489637,151.325949,a6039404,https://www.openstreetmap.org/way/1577739905,490,30,630,400,260,7030,630
+hw1577739910,,2 Edward Street,Apartment building,,-33.48953,151.324897,a6039404,https://www.openstreetmap.org/way/1577739910,440,40,640,370,180,7010,660
+hw1577739911,,4-8 Edward Street,Apartment building,,-33.489635,151.325114,a6039404,https://www.openstreetmap.org/way/1577739911,460,50,650,370,200,7020,660
+hw1577739912,,4-8 Edward Street,Apartment building,,-33.489827,151.325237,a6039404,https://www.openstreetmap.org/way/1577739912,480,80,660,350,220,7040,670
+hw1577739914,,10 Edward Street,Apartment building,,-33.490024,151.325191,a6039404,https://www.openstreetmap.org/way/1577739914,500,100,690,330,240,7060,690
+hw1577739915,,12 Edward Street,Apartment building,,-33.490091,151.325483,a6039404,https://www.openstreetmap.org/way/1577739915,520,100,690,340,260,7070,690
+hw1577739916,,12 Edward Street,Apartment building,,-33.490142,151.32527,a6039404,https://www.openstreetmap.org/way/1577739916,510,110,700,320,250,7080,700
+hw1577739917,,14 Edward Street,Apartment building,,-33.490259,151.325359,a6039404,https://www.openstreetmap.org/way/1577739917,530,120,710,320,270,7090,710
+hw1577739918,,16 Edward Street,Apartment building,,-33.490358,151.325546,a6039404,https://www.openstreetmap.org/way/1577739918,550,120,720,320,290,7100,720
+hw1577739919,,16 Edward Street,Apartment building,,-33.490416,151.325326,a6039404,https://www.openstreetmap.org/way/1577739919,540,140,730,300,280,7110,730
+hw1577739920,,18 Edward Street,Apartment building,,-33.490482,151.325583,a6039404,https://www.openstreetmap.org/way/1577739920,560,130,730,310,300,7120,730
+hw1577739922,,18 Edward Street,Apartment building,,-33.490548,151.32539,a6039404,https://www.openstreetmap.org/way/1577739922,560,140,740,290,290,7120,740
+hw1577739925,,24 Edward Street,Apartment building,,-33.490939,151.325495,a6039404,https://www.openstreetmap.org/way/1577739925,600,120,780,260,330,7170,780
+hw1577739926,,24 Edward Street,Apartment building,,-33.490893,151.325699,a6039404,https://www.openstreetmap.org/way/1577739926,610,100,770,280,340,7160,770
+hw1577739927,,26 Edward Street,Apartment building,,-33.491056,151.325669,a6039404,https://www.openstreetmap.org/way/1577739927,620,100,760,270,350,7180,790
+hw1577739928,,28 Edward Street,Apartment building,,-33.491223,151.325742,a6039404,https://www.openstreetmap.org/way/1577739928,640,90,750,260,370,7200,800
+hw1577739931,,32 Edward Street,Apartment building,,-33.491471,151.325506,a6039404,https://www.openstreetmap.org/way/1577739931,660,120,760,220,390,7230,830
+hw1577739932,,39 Bowden Road,Apartment building,,-33.491731,151.325399,a6039404,https://www.openstreetmap.org/way/1577739932,680,140,760,200,410,7250,860
+hw1577739936,,31 Bowden Road,Apartment building,,-33.491559,151.325866,a6039404,https://www.openstreetmap.org/way/1577739936,680,90,720,250,410,7240,830
+hw1577739937,,31 Bowden Road,Apartment building,,-33.491703,151.325831,a6039404,https://www.openstreetmap.org/way/1577739937,690,110,720,240,420,7250,850
+hw1577739938,,31 Bowden Road,Apartment building,,-33.491842,151.32578,a6039404,https://www.openstreetmap.org/way/1577739938,710,120,720,230,430,7270,870
+hw1577739940,,12-14 Melba Road,Apartment building,,-33.49089,151.322818,a6039404,https://www.openstreetmap.org/way/1577739940,560,110,810,210,290,7150,880
+hw1577739942,,88 Victoria Road,Apartment building,,-33.490814,151.322217,a6039404,https://www.openstreetmap.org/way/1577739942,560,120,750,240,300,7140,910
+hw1577739943,,86 Victoria Road,Apartment building,,-33.490767,151.322358,a6039404,https://www.openstreetmap.org/way/1577739943,550,120,770,240,290,7140,900
+hw1577739946,,80 Victoria Road,Apartment building,,-33.490562,151.322802,a6039404,https://www.openstreetmap.org/way/1577739946,520,80,810,250,250,7120,860
+hw1577739948,,76 Victoria Road,Apartment building,,-33.49043,151.323086,a6039404,https://www.openstreetmap.org/way/1577739948,510,50,780,260,230,7100,830
+hw1577739949,,72 Victoria Road,Apartment building,,-33.490411,151.323333,a6039404,https://www.openstreetmap.org/way/1577739949,500,50,770,250,230,7100,810
+hw1577739950,,72 Victoria Road,Apartment building,,-33.490279,151.323166,a6039404,https://www.openstreetmap.org/way/1577739950,490,40,770,270,210,7090,810
+hw1577739951,,72 Victoria Road,Apartment building,,-33.490216,151.3233,a6039404,https://www.openstreetmap.org/way/1577739951,480,30,750,280,200,7080,800
+hw1577739952,,72 Victoria Road,Apartment building,,-33.490243,151.323513,a6039404,https://www.openstreetmap.org/way/1577739952,490,40,750,270,210,7080,790
+hw1577739955,,66 Victoria Road,Apartment building,,-33.490092,151.323781,a6039404,https://www.openstreetmap.org/way/1577739955,470,60,730,290,190,7070,760
+hw1577739956,,64 Victoria Road,Apartment building,,-33.490028,151.323926,a6039404,https://www.openstreetmap.org/way/1577739956,470,70,720,300,180,7060,750
+hw1577739957,,3 Edward Street,Apartment building,,-33.489743,151.324351,a6039404,https://www.openstreetmap.org/way/1577739957,440,70,680,340,170,7030,700
+hw1577739958,,3 Edward Street,Apartment building,,-33.489937,151.324437,a6039404,https://www.openstreetmap.org/way/1577739958,470,90,690,320,190,7050,720
+hw1577739959,,7 Edward Street,Apartment building,,-33.490128,151.324394,a6039404,https://www.openstreetmap.org/way/1577739959,490,110,720,300,210,7070,740
+hw1577739960,,7 Edward Street,Apartment building,,-33.490032,151.324584,a6039404,https://www.openstreetmap.org/way/1577739960,480,90,700,310,200,7060,720
+hw1577739961,,9 Edward Street,Apartment building,,-33.490218,151.324601,a6039404,https://www.openstreetmap.org/way/1577739961,500,110,720,290,220,7080,740
+hw1577739963,,62 Victoria Road,Apartment building,,-33.490117,151.324227,a6039404,https://www.openstreetmap.org/way/1577739963,480,100,720,290,200,7070,740
+hw1577739965,,5 Piper Street,Apartment building,,-33.490429,151.324015,a6039404,https://www.openstreetmap.org/way/1577739965,510,90,760,250,230,7100,780
+hw1577739966,,7 Piper Street,Apartment building,,-33.490491,151.323888,a6039404,https://www.openstreetmap.org/way/1577739966,520,90,770,250,230,7110,790
+hw1577739968,,11 Piper Street,Apartment building,,-33.49062,151.3236,a6039404,https://www.openstreetmap.org/way/1577739968,530,80,790,230,250,7120,820
+hw1577739969,,13 Piper Street,Apartment building,,-33.490689,151.323442,a6039404,https://www.openstreetmap.org/way/1577739969,540,90,800,220,260,7130,830
+hw1578059858,,241 Burge Road,Apartment building,,-33.494074,151.329401,a6039404,https://www.openstreetmap.org/way/1578059858,1080,60,360,560,830,7540,1090
+hw1578059859,,243-247 Burge Road,Apartment building,,-33.494318,151.329437,a6039404,https://www.openstreetmap.org/way/1578059859,1110,30,370,570,850,7570,1120
+hw1578059864,,251 Burge Road,Apartment building,,-33.494689,151.329214,a6039404,https://www.openstreetmap.org/way/1578059864,1130,40,400,570,870,7610,1160
+hw1578059890,,204 Blackwall Road,Apartment building,,-33.496179,151.329118,a6039404,https://www.openstreetmap.org/way/1578059890,1270,30,480,640,1010,7770,1320
+hw1578459540,Ravello,"63 Masons Parade, Point Frederick",Apartment building,7.0,-33.433501,151.343044,a6039397,https://www.openstreetmap.org/way/1578459540,1130,100,70,640,870,1500,310
+hw1578459545,La Riviera,"1 Shortland Street, Point Frederick",Apartment building,,-33.433528,151.34333,a6039397,https://www.openstreetmap.org/way/1578459545,1130,120,100,620,870,1510,340
+hw1579108344,,146 Blackwall Road,Apartment building,,-33.491763,151.327488,a6039404,https://www.openstreetmap.org/way/1579108344,770,70,580,380,520,7270,830
+hw1579108345,,148 Blackwall Road,Apartment building,,-33.491896,151.327507,a6039404,https://www.openstreetmap.org/way/1579108345,780,70,570,380,530,7290,850
+hw1579108349,,23 Bowden Road,Apartment building,,-33.491994,151.327876,a6039404,https://www.openstreetmap.org/way/1579108349,810,80,530,410,570,7300,860
+hw1579108359,,12 Burge Road,Apartment building,,-33.491548,151.329862,a6039404,https://www.openstreetmap.org/way/1579108359,890,60,390,600,680,7270,820
+hw1579108365,,12 Burge Road,Apartment building,,-33.491789,151.33014,a6039404,https://www.openstreetmap.org/way/1579108365,920,30,350,620,720,7300,850
+hw1579108366,,12 Burge Road,Apartment building,,-33.491901,151.330081,a6039404,https://www.openstreetmap.org/way/1579108366,930,30,350,610,720,7310,860
+hw1579108367,,12 Burge Road,Apartment building,,-33.491794,151.329784,a6039404,https://www.openstreetmap.org/way/1579108367,900,60,380,580,690,7300,850
+hw1579108369,,13 Burge Road,Apartment building,,-33.491965,151.32984,a6039404,https://www.openstreetmap.org/way/1579108369,920,50,370,590,700,7320,870
+hw1579108370,,213 Burge Road,Apartment building,,-33.492002,151.330145,a6039404,https://www.openstreetmap.org/way/1579108370,940,30,340,610,730,7320,870
+hw1579108373,,3 Bowden Road,Apartment building,,-33.492225,151.329538,a6039404,https://www.openstreetmap.org/way/1579108373,920,90,380,560,700,7340,890
+hw1579108404,,10A Bowden Road,Apartment building,,-33.492942,151.32869,a6039404,https://www.openstreetmap.org/way/1579108404,940,100,430,480,690,7410,960
+hw1579108411,,4 Bowden Road,Apartment building,,-33.492965,151.329233,a6039404,https://www.openstreetmap.org/way/1579108411,970,150,380,530,730,7420,970
+hw1579108414,,6 Bowden Road,Apartment building,,-33.492739,151.32909,a6039404,https://www.openstreetmap.org/way/1579108414,940,140,400,510,700,7390,940
+hw1579108415,,8 Bowden Road,Apartment building,,-33.49287,151.328873,a6039404,https://www.openstreetmap.org/way/1579108415,940,120,420,490,700,7410,950
+hw1579108417,,12 Bowden Road,Apartment building,,-33.492814,151.32853,a6039404,https://www.openstreetmap.org/way/1579108417,920,90,450,460,670,7400,950
+hw1579108418,,14 Bowden Road,Apartment building,,-33.49279,151.328341,a6039404,https://www.openstreetmap.org/way/1579108418,910,70,470,440,660,7390,940
+hw1579108419,,16 Bowden Road,Apartment building,,-33.492617,151.328172,a6039404,https://www.openstreetmap.org/way/1579108419,880,70,490,430,630,7370,920
+hw1579108420,,18 Bowden Road,Apartment building,,-33.492503,151.327765,a6039404,https://www.openstreetmap.org/way/1579108420,850,50,530,390,600,7360,910
+hw1579108421,,156 Blackwall Road,Apartment building,,-33.492632,151.327799,a6039404,https://www.openstreetmap.org/way/1579108421,870,50,520,390,610,7370,930
+hw1579108422,,158 Blackwall Road,Apartment building,,-33.492726,151.327675,a6039404,https://www.openstreetmap.org/way/1579108422,870,40,530,380,610,7380,940
+hw1579108423,,158 Blackwall Road,Apartment building,,-33.492774,151.327893,a6039404,https://www.openstreetmap.org/way/1579108423,880,40,510,400,630,7390,940
+hw1579108424,,160 Blackwall Road,Apartment building,,-33.492901,151.327867,a6039404,https://www.openstreetmap.org/way/1579108424,900,30,510,400,640,7400,960
+hw1579108425,,162 Blackwall Road,Apartment building,,-33.493056,151.327979,a6039404,https://www.openstreetmap.org/way/1579108425,920,30,500,410,660,7420,970
+hw1579108426,,164 Blackwall Road,Apartment building,,-33.493147,151.327928,a6039404,https://www.openstreetmap.org/way/1579108426,920,30,500,410,670,7430,980
+hw1579108427,,164 Blackwall Road,Apartment building,,-33.493207,151.328211,a6039404,https://www.openstreetmap.org/way/1579108427,940,60,470,430,690,7440,990
+hw1579108428,,166 Blackwall Road,Apartment building,,-33.493323,151.32811,a6039404,https://www.openstreetmap.org/way/1579108428,950,60,480,430,690,7450,1000
+hw1579108430,,11 Farnell Road,Apartment building,,-33.493275,151.328383,a6039404,https://www.openstreetmap.org/way/1579108430,960,80,460,450,700,7450,1000
+hw1579108431,,9 Farnell Road,Apartment building,,-33.493375,151.328588,a6039404,https://www.openstreetmap.org/way/1579108431,970,100,440,470,720,7460,1010
+hw1579108432,,7 Farnell Road,Apartment building,,-33.493327,151.328803,a6039404,https://www.openstreetmap.org/way/1579108432,980,120,420,490,730,7460,1000
+hw1579108433,,5 Farnell Road,Apartment building,,-33.4934,151.328963,a6039404,https://www.openstreetmap.org/way/1579108433,1000,130,400,510,750,7470,1010
+hw1579108435,,3A Farnell Road,Apartment building,,-33.493272,151.329156,a6039404,https://www.openstreetmap.org/way/1579108435,990,150,390,520,750,7450,1000
+hw1579108436,,3 Farnell Road,Apartment building,,-33.493509,151.329081,a6039404,https://www.openstreetmap.org/way/1579108436,1010,120,390,520,760,7480,1030
+hw1579108437,,1 Farnell Road,Apartment building,,-33.493413,151.329337,a6039404,https://www.openstreetmap.org/way/1579108437,1020,130,370,540,770,7470,1020
+hw1579527840,,104-106 Blackwall Road,Apartment building,,-33.489239,151.326462,a6039404,https://www.openstreetmap.org/way/1579527840,480,20,580,470,280,6980,570
+hw1579527841,,104-106 Blackwall Road,Apartment building,,-33.489182,151.326714,a6039404,https://www.openstreetmap.org/way/1579527841,490,50,570,490,300,6980,560
+hw1579527842,,104-106 Blackwall Road,Apartment building,,-33.48929,151.326747,a6039404,https://www.openstreetmap.org/way/1579527842,510,50,580,480,310,6990,570
+hw1579527843,,104-106 Blackwall Road,Apartment building,,-33.489352,151.326501,a6039404,https://www.openstreetmap.org/way/1579527843,500,30,590,460,290,7000,580
+hw1579527849,,116 Blackwall Road,Apartment building,,-33.489838,151.32683,a6039404,https://www.openstreetmap.org/way/1579527849,560,80,640,440,340,7050,630
+hw1579527850,,122 Blackwall Road,Apartment building,,-33.49019,151.326939,a6039404,https://www.openstreetmap.org/way/1579527850,590,100,680,420,370,7090,660
+hw1579527851,,124 Blackwall Road,Apartment building,,-33.490299,151.326987,a6039404,https://www.openstreetmap.org/way/1579527851,610,90,690,410,380,7110,680
+hw1579527852,,128 Blackwall Road,Apartment building,,-33.490406,151.327284,a6039404,https://www.openstreetmap.org/way/1579527852,630,90,660,430,410,7120,680
+hw1579527853,,128 Blackwall Road,Apartment building,,-33.490435,151.327081,a6039404,https://www.openstreetmap.org/way/1579527853,620,80,670,410,400,7120,690
+hw1579527854,,128 Blackwall Road,Apartment building,,-33.490454,151.326825,a6039404,https://www.openstreetmap.org/way/1579527854,610,70,690,390,380,7120,690
+hw1579527855,,130-132 Blackwall Road,Apartment building,,-33.490641,151.327012,a6039404,https://www.openstreetmap.org/way/1579527855,640,60,670,390,410,7140,710
+hw1579527856,,130-132 Blackwall Road,Apartment building,,-33.490702,151.327231,a6039404,https://www.openstreetmap.org/way/1579527856,660,60,650,400,430,7150,720
+hw1579527860,,38 Victoria Road,Apartment building,,-33.48897,151.327131,a6039404,https://www.openstreetmap.org/way/1579527860,510,90,550,530,330,6960,530
+hw1579527861,,34 Victoria Road,Apartment building,,-33.489109,151.327245,a6039404,https://www.openstreetmap.org/way/1579527861,520,100,560,520,350,6980,540
+hw1579527862,,32 Victoria Road,Apartment building,,-33.489266,151.327281,a6039404,https://www.openstreetmap.org/way/1579527862,540,100,580,510,360,6990,560
+hw1579527863,,30 Victoria Road,Apartment building,,-33.489376,151.327347,a6039404,https://www.openstreetmap.org/way/1579527863,550,100,590,510,370,7010,570
+hw1579527864,,28 Victoria Road,Apartment building,,-33.489478,151.327377,a6039404,https://www.openstreetmap.org/way/1579527864,560,110,600,500,370,7020,580
+hw1579527867,,22 Victoria Road,Apartment building,,-33.489797,151.327466,a6039404,https://www.openstreetmap.org/way/1579527867,590,130,640,480,390,7050,610
+hw1579527868,,20 Victoria Road,Apartment building,,-33.489893,151.327535,a6039404,https://www.openstreetmap.org/way/1579527868,600,140,650,480,400,7060,620
+hw1579527871,,16 Victoria Road,Apartment building,,-33.490111,151.327616,a6039404,https://www.openstreetmap.org/way/1579527871,630,140,650,470,420,7090,650
+hw1579527872,,12-14 Victoria Road,Apartment building,,-33.490325,151.327421,a6039404,https://www.openstreetmap.org/way/1579527872,630,110,650,440,420,7110,670
+hw1579527873,,12-14 Victoria Road,Apartment building,,-33.490257,151.327688,a6039404,https://www.openstreetmap.org/way/1579527873,640,130,640,470,430,7110,660
+hw1579527874,,10 Victoria Road,Apartment building,,-33.490442,151.327689,a6039404,https://www.openstreetmap.org/way/1579527874,660,120,630,460,440,7130,680
+hw1579527876,,6 Victoria Road,Apartment building,,-33.490634,151.32778,a6039404,https://www.openstreetmap.org/way/1579527876,680,110,610,450,460,7150,700
+hw1580040207,,25 Park Road,Apartment building,,-33.490653,151.329673,a6039404,https://www.openstreetmap.org/way/1580040207,810,150,470,610,610,7170,720
+hw1580040208,,25 Park Road,Apartment building,,-33.490324,151.330265,a6039404,https://www.openstreetmap.org/way/1580040208,830,140,460,670,620,7140,700
+hw1580040209,,25 Park Road,Apartment building,,-33.490436,151.330159,a6039404,https://www.openstreetmap.org/way/1580040209,820,150,460,660,620,7150,710
+hw1580040210,,25 Park Road,Apartment building,,-33.490235,151.330138,a6039404,https://www.openstreetmap.org/way/1580040210,810,150,470,670,600,7130,680
+hw1580040211,,25 Park Road,Apartment building,,-33.490365,151.330036,a6039404,https://www.openstreetmap.org/way/1580040211,810,160,470,650,610,7140,700
+hw1580040212,,25 Park Road,Apartment building,,-33.490576,151.330031,a6039404,https://www.openstreetmap.org/way/1580040212,830,140,450,640,620,7160,720
+hw1580040213,,25 Park Road,Apartment building,,-33.490915,151.329943,a6039404,https://www.openstreetmap.org/way/1580040213,840,110,430,620,650,7200,750
+hw1580040214,,25 Park Road,Apartment building,,-33.490715,151.32998,a6039404,https://www.openstreetmap.org/way/1580040214,830,130,440,630,630,7180,730
+hw1580040215,,25 Park Road,Apartment building,,-33.490813,151.329965,a6039404,https://www.openstreetmap.org/way/1580040215,840,120,440,630,640,7190,740
+hw1580040216,,25 Park Road,Apartment building,,-33.491072,151.329966,a6039404,https://www.openstreetmap.org/way/1580040216,860,100,420,620,660,7220,770
+hw1580040217,,25 Park Road,Apartment building,,-33.491051,151.329838,a6039404,https://www.openstreetmap.org/way/1580040217,850,100,430,610,650,7210,770
+hw1580040218,,25 Park Road,Apartment building,,-33.491037,151.329516,a6039404,https://www.openstreetmap.org/way/1580040218,820,120,450,580,620,7210,760
+hw1580040219,,25 Park Road,Apartment building,,-33.491016,151.329371,a6039404,https://www.openstreetmap.org/way/1580040219,810,130,460,570,610,7210,750
+hw1580040220,,25 Park Road,Apartment building,,-33.49106,151.329677,a6039404,https://www.openstreetmap.org/way/1580040220,840,110,440,590,640,7210,760
+hw1580040221,,25 Park Road,Apartment building,,-33.490899,151.329701,a6039404,https://www.openstreetmap.org/way/1580040221,830,120,450,600,630,7200,750
+hw1580040222,,25 Park Road,Apartment building,,-33.490877,151.329542,a6039404,https://www.openstreetmap.org/way/1580040222,810,130,460,590,620,7190,740
+hw1580040223,,25 Park Road,Apartment building,,-33.490433,151.329619,a6039404,https://www.openstreetmap.org/way/1580040223,790,170,490,610,590,7140,690
+hw1580040224,,25 Park Road,Apartment building,,-33.490462,151.329793,a6039404,https://www.openstreetmap.org/way/1580040224,800,160,480,630,600,7150,700
+hw1580040225,,25 Park Road,Apartment building,,-33.490308,151.329854,a6039404,https://www.openstreetmap.org/way/1580040225,790,180,480,640,590,7130,690
+hw1580040226,,25 Park Road,Apartment building,,-33.490295,151.329757,a6039404,https://www.openstreetmap.org/way/1580040226,790,180,490,630,580,7130,680
+hw1580040227,,25 Park Road,Apartment building,,-33.49027,151.329624,a6039404,https://www.openstreetmap.org/way/1580040227,770,190,500,620,570,7130,680
+hw1580040228,,25 Park Road,Apartment building,,-33.490243,151.32946,a6039404,https://www.openstreetmap.org/way/1580040228,760,200,510,610,560,7120,670
+hw1580040229,,25 Park Road,Apartment building,,-33.490179,151.328942,a6039404,https://www.openstreetmap.org/way/1580040229,720,220,550,570,530,7110,660
+hw1580040230,,25 Park Road,Apartment building,,-33.49022,151.329272,a6039404,https://www.openstreetmap.org/way/1580040230,750,210,530,600,550,7120,670
+hw1580040231,,25 Park Road,Apartment building,,-33.490194,151.3291,a6039404,https://www.openstreetmap.org/way/1580040231,730,220,540,580,540,7110,660
+hw1580040232,,25 Park Road,Apartment building,,-33.490366,151.32915,a6039404,https://www.openstreetmap.org/way/1580040232,750,200,530,580,560,7130,680
+hw1580040233,,25 Park Road,Apartment building,,-33.490342,151.329004,a6039404,https://www.openstreetmap.org/way/1580040233,740,210,540,570,550,7130,680
+hw1580040234,,25 Park Road,Apartment building,,-33.490384,151.329296,a6039404,https://www.openstreetmap.org/way/1580040234,760,190,510,590,560,7130,680
+hw1580040235,,25 Park Road,Apartment building,,-33.490542,151.329347,a6039404,https://www.openstreetmap.org/way/1580040235,770,180,500,590,580,7150,700
+hw1580040236,,25 Park Road,Apartment building,,-33.490501,151.329048,a6039404,https://www.openstreetmap.org/way/1580040236,750,200,520,560,560,7150,690
+hw1580040237,,25 Park Road,Apartment building,,-33.490522,151.329198,a6039404,https://www.openstreetmap.org/way/1580040237,760,190,510,570,570,7150,700
+hw1580040238,,25 Park Road,Apartment building,,-33.490591,151.328903,a6039404,https://www.openstreetmap.org/way/1580040238,750,200,530,550,550,7150,700
+hw1580040239,,25 Park Road,Apartment building,,-33.490615,151.32881,a6039404,https://www.openstreetmap.org/way/1580040239,740,190,530,540,550,7160,700
+hw1580040240,,25 Park Road,Apartment building,,-33.490652,151.32905,a6039404,https://www.openstreetmap.org/way/1580040240,760,180,510,560,570,7160,710
+hw1580040241,,25 Park Road,Apartment building,,-33.490702,151.329342,a6039404,https://www.openstreetmap.org/way/1580040241,790,160,490,580,590,7170,720
+hw1580040242,,25 Park Road,Apartment building,,-33.490676,151.329194,a6039404,https://www.openstreetmap.org/way/1580040242,770,170,500,570,580,7170,710
+hw1580040243,,25 Park Road,Apartment building,,-33.490805,151.32905,a6039404,https://www.openstreetmap.org/way/1580040243,770,170,500,550,570,7180,730
+hw1580040244,,25 Park Road,Apartment building,,-33.49083,151.329198,a6039404,https://www.openstreetmap.org/way/1580040244,790,160,490,560,590,7180,730
+hw1580040245,,25 Park Road,Apartment building,,-33.490736,151.328895,a6039404,https://www.openstreetmap.org/way/1580040245,760,190,520,540,560,7170,720
+hw1580040246,,25 Park Road,Apartment building,,-33.490822,151.328892,a6039404,https://www.openstreetmap.org/way/1580040246,770,180,510,540,560,7180,730
+hw1580040247,,25 Park Road,Apartment building,,-33.490971,151.329093,a6039404,https://www.openstreetmap.org/way/1580040247,790,160,490,550,590,7200,750
+hw1580040248,,25 Park Road,Apartment building,,-33.490956,151.32895,a6039404,https://www.openstreetmap.org/way/1580040248,780,170,500,530,570,7190,740
+hw1580040252,,25 Victoria Road,Apartment building,,-33.489591,151.328323,a6039404,https://www.openstreetmap.org/way/1580040252,630,200,600,560,440,7040,590
+hw1580040253,,23 Victoria Road,Apartment building,,-33.489685,151.328386,a6039404,https://www.openstreetmap.org/way/1580040253,640,210,600,560,450,7050,600
+hw1580040264,,9 Victoria Road,Apartment building,,-33.490468,151.328643,a6039404,https://www.openstreetmap.org/way/1580040264,720,180,550,530,520,7140,690
+hw1580040284,,31 Victoria Road,Apartment building,,-33.489284,151.328098,a6039404,https://www.openstreetmap.org/way/1580040284,600,170,580,570,400,7000,550
+hw1580040285,,31 Victoria Road,Apartment building,,-33.489237,151.328378,a6039404,https://www.openstreetmap.org/way/1580040285,610,200,560,590,410,7000,550
+hw1580040286,,31 Victoria Road,Apartment building,,-33.489106,151.328473,a6039404,https://www.openstreetmap.org/way/1580040286,610,210,540,600,410,6990,530
+hw1580040287,,31 Victoria Road,Apartment building,,-33.488748,151.328449,a6039404,https://www.openstreetmap.org/way/1580040287,590,220,510,630,370,6950,490
+hw1580040288,,31 Victoria Road,Apartment building,,-33.488783,151.328309,a6039404,https://www.openstreetmap.org/way/1580040288,580,200,520,620,370,6950,500
+hw1580040289,,31 Victoria Road,Apartment building,,-33.488996,151.328302,a6039404,https://www.openstreetmap.org/way/1580040289,590,200,540,600,390,6970,520
+hw1580040290,,31 Victoria Road,Apartment building,,-33.48912,151.328037,a6039404,https://www.openstreetmap.org/way/1580040290,580,170,560,570,380,6980,540
+hw1580154893,,118 North Burge Road,Apartment building,,-33.488991,151.333736,a6039404,https://www.openstreetmap.org/way/1580154893,1040,40,290,1030,800,7040,730
+hw1580154894,,122 North Burge Road,Apartment building,,-33.489157,151.333648,a6039404,https://www.openstreetmap.org/way/1580154894,1040,40,310,1010,800,7050,740
+hw1580154978,,5 Park Road,Apartment building,,-33.490852,151.330754,a6039404,https://www.openstreetmap.org/way/1580154978,900,90,390,700,690,7200,770
+hw1580154979,,5 Park Road,Apartment building,,-33.491005,151.330722,a6039404,https://www.openstreetmap.org/way/1580154979,910,90,370,690,700,7220,780
+hw1580154980,,5 Park Road,Apartment building,,-33.491166,151.33069,a6039404,https://www.openstreetmap.org/way/1580154980,910,70,360,680,710,7240,800
+hw1580154981,,9-11 Park Road,Apartment building,,-33.490962,151.330457,a6039404,https://www.openstreetmap.org/way/1580154981,880,90,390,670,680,7210,770
+hw1580155007,,70 Robin Crescent,Apartment building,,-33.490094,151.330669,a6039404,https://www.openstreetmap.org/way/1580155007,840,120,460,720,630,7120,680
+hw1580174176,,124 Springwood Street,Apartment building,,-33.515578,151.326221,a6038973,https://www.openstreetmap.org/way/1580174176,3310,40,350,1410,830,,1030
+hw1580174193,,42 Ridge Street,Apartment building,,-33.515806,151.328109,a6038973,https://www.openstreetmap.org/way/1580174193,3360,160,500,1490,780,,890
+hw1580174208,,69 Bangalow Street,Apartment building,,-33.516074,151.326866,a6038973,https://www.openstreetmap.org/way/1580174208,3380,80,390,1480,830,,980
+hw1580174209,,67 Bangalow Street,Apartment building,,-33.516091,151.327012,a6038973,https://www.openstreetmap.org/way/1580174209,3380,90,410,1490,840,,970
+hw1580174212,,63 Bangalow Street,Apartment building,,-33.516131,151.327316,a6038973,https://www.openstreetmap.org/way/1580174212,3390,120,430,1500,860,,940
+hw1580174213,,61 Bangalow Street,Apartment building,,-33.51616,151.32747,a6038973,https://www.openstreetmap.org/way/1580174213,3390,140,450,1510,850,,930
+hw1580174223,,43 Bangalow Street,Apartment building,,-33.516297,151.328778,a6038973,https://www.openstreetmap.org/way/1580174223,3420,120,420,1570,740,,810
+hw1580174224,,41 Bangalow Street,Apartment building,,-33.516318,151.328919,a6038973,https://www.openstreetmap.org/way/1580174224,3430,110,400,1580,730,,800
+hw1580174225,,39 Bangalow Street,Apartment building,,-33.516358,151.32906,a6038973,https://www.openstreetmap.org/way/1580174225,3430,100,390,1590,720,,780
+hw1580248543,,69 Ridge Street,Apartment building,,-33.515062,151.326912,a6038973,https://www.openstreetmap.org/way/1580248543,3260,120,360,1380,870,,1020
+hw1580248544,,67 Ridge Street,Apartment building,,-33.515078,151.327043,a6038973,https://www.openstreetmap.org/way/1580248544,3270,130,370,1380,860,,1010
+hw1580248545,,65 Ridge Street,Apartment building,,-33.515096,151.327184,a6038973,https://www.openstreetmap.org/way/1580248545,3270,140,380,1390,850,,1000
+hw1580248549,,59 Ridge Street,Apartment building,,-33.515147,151.327642,a6038973,https://www.openstreetmap.org/way/1580248549,3280,170,410,1410,810,,960
+hw1580248551,,55 Ridge Street,Apartment building,,-33.515204,151.327929,a6038973,https://www.openstreetmap.org/way/1580248551,3290,150,430,1430,780,,930
+hw1580248556,,45 Ridge Street,Apartment building,,-33.515284,151.328644,a6038973,https://www.openstreetmap.org/way/1580248556,3310,100,490,1460,720,,870
+hw1580248557,,43 Ridge Street,Apartment building,,-33.515284,151.328792,a6038973,https://www.openstreetmap.org/way/1580248557,3310,90,500,1470,700,,850
+hw1580320911,Central Coast Quarter,,Housing area / colony,,-33.429997,151.340602,a6039385,https://www.openstreetmap.org/way/1580320911,740,110,90,670,570,1080,240
+hw1580343555,,125 Memorial Avenue,Apartment building,,-33.510073,151.332506,a6038973,https://www.openstreetmap.org/way/1580343555,2830,210,690,1260,540,,1060
+hw1580343627,,12-14 Barrenjoey Road,Apartment building,,-33.510387,151.331121,a6038973,https://www.openstreetmap.org/way/1580343627,2820,150,630,1180,610,,1080
+hw1580956946,,6 Flounder Road,Apartment building,,-33.512073,151.341043,a6038973,https://www.openstreetmap.org/way/1580956946,3350,140,340,1810,490,,840
+hw1581118699,,35-37 Karingi Street,Apartment building,,-33.512641,151.331982,a6038973,https://www.openstreetmap.org/way/1581118699,3090,70,550,1410,410,,830
+hw1581118707,,17-19 Karingi Street,Apartment building,,-33.512811,151.333416,a6038973,https://www.openstreetmap.org/way/1581118707,3140,120,510,1510,280,,740
+hw1581118773,,16 Bourke Road,Apartment building,,-33.512441,151.333679,a6038973,https://www.openstreetmap.org/way/1581118773,3110,80,550,1500,280,,770
+hw1582385092,,17 Ridge Street,Apartment building,,-33.515605,151.331454,a6038973,https://www.openstreetmap.org/way/1582385092,3390,140,300,1630,480,,620
+hw1582385093,,19 Ridge Street,Apartment building,,-33.515585,151.331308,a6038973,https://www.openstreetmap.org/way/1582385093,3390,120,310,1620,490,,640
+hw1582465825,,43 Broken Bay Road,Apartment building,,-33.51532,151.333289,a6038973,https://www.openstreetmap.org/way/1582465825,3410,150,230,1710,310,,520
+hw1582465844,,7-9 Ridge Street,Apartment building,,-33.515682,151.332097,a6038973,https://www.openstreetmap.org/way/1582465844,3420,190,250,1670,430,,570
+hw1582789837,,11 Davis Street,Apartment building,,-33.513337,151.345096,a6038966,https://www.openstreetmap.org/way/1582789837,3670,120,510,1530,830,,970
+hw1582789839,,5-7 Davis Street,Apartment building,,-33.513092,151.345117,a6038966,https://www.openstreetmap.org/way/1582789839,3650,100,480,1560,830,,990
+hw1582789840,,5-7 Davis Street,Apartment building,,-33.512971,151.345136,a6038966,https://www.openstreetmap.org/way/1582789840,3640,90,470,1570,830,,1000
+hw1582789841,,3 Davis Street,Apartment building,,-33.512809,151.345169,a6038966,https://www.openstreetmap.org/way/1582789841,3620,70,450,1590,840,,1010
+hw1582789842,,1 Davis Street,Apartment building,,-33.512655,151.345195,a6038966,https://www.openstreetmap.org/way/1582789842,3610,60,430,1600,850,,1020
+hw1582789857,,53 Webb Road,Apartment building,,-33.515695,151.344223,a6038966,https://www.openstreetmap.org/way/1582789857,3850,100,440,1320,770,,750
+hw1582789859,,49 Webb Road,Apartment building,,-33.515447,151.344276,a6038966,https://www.openstreetmap.org/way/1582789859,3830,130,450,1340,770,,770
+hw1582789860,,49 Webb Road,Apartment building,,-33.515318,151.344298,a6038966,https://www.openstreetmap.org/way/1582789860,3820,140,450,1360,770,,780
+hw1582789869,,37 Webb Road,Apartment building,,-33.5147,151.34439,a6038966,https://www.openstreetmap.org/way/1582789869,3760,100,470,1410,760,,820
+hw1582789875,,27 Webb Road,Apartment building,,-33.514097,151.344506,a6038966,https://www.openstreetmap.org/way/1582789875,3710,80,500,1470,770,,870
+hw1582789920,,20 Eastern Road,Apartment building,,-33.514142,151.343368,a6038966,https://www.openstreetmap.org/way/1582789920,3660,190,400,1510,670,,790
+hw1582789921,,20 Eastern Road,Apartment building,,-33.514112,151.34314,a6038966,https://www.openstreetmap.org/way/1582789921,3650,180,380,1520,640,,770
+hw1582789925,,73-75 Booker Bay Road,Apartment building,,-33.511414,151.344235,a6038966,https://www.openstreetmap.org/way/1582789925,3450,30,290,1760,790,,1060
+hw1582789926,,69 Booker Bay Road,Apartment building,,-33.511042,151.343884,a6038966,https://www.openstreetmap.org/way/1582789926,3400,50,260,1810,780,,1070
+hw1582789995,,34-36 Murray Street,Apartment building,,-33.512965,151.343479,a6038966,https://www.openstreetmap.org/way/1582789995,3550,190,470,1630,680,,890
+hw1582789996,,32 Murray Street,Apartment building,,-33.512721,151.343522,a6038966,https://www.openstreetmap.org/way/1582789996,3530,180,450,1650,690,,910
+hw1582789997,,28 Murray Street,Apartment building,,-33.51255,151.343552,a6038966,https://www.openstreetmap.org/way/1582789997,3520,160,430,1670,700,,920
+hw1582790019,,59-61 Murray Street,Apartment building,,-33.51433,151.342501,a6038966,https://www.openstreetmap.org/way/1582790019,3640,150,320,1530,590,,710
+hw1582790025,,47-49 Murray Street,Apartment building,,-33.513657,151.342599,a6038966,https://www.openstreetmap.org/way/1582790025,3580,110,370,1590,590,,770
+hw1582790026,,47-49 Murray Street,Apartment building,,-33.51353,151.342623,a6038966,https://www.openstreetmap.org/way/1582790026,3570,110,380,1600,600,,790
+hw1583096291,,304 Booker Bay Road,Apartment building,,-33.516811,151.346566,a6038966,https://www.openstreetmap.org/way/1583096291,4070,70,670,1120,1020,,740
+hw1583096310,,264-266 Booker Bay Road,Apartment building,,-33.516278,151.347901,a6038966,https://www.openstreetmap.org/way/1583096310,4090,80,790,1150,1120,,850
+hw1583096311,,264-266 Booker Bay Road,Apartment building,,-33.515957,151.347679,a6038966,https://www.openstreetmap.org/way/1583096311,4050,50,760,1190,1090,,870
+hw1583096316,,254 Booker Bay Road,Apartment building,,-33.516079,151.348316,a6038966,https://www.openstreetmap.org/way/1583096316,4090,60,820,1160,1150,,890
+hw1583096326,,216 Booker Bay Road,Apartment building,,-33.515366,151.34961,a6038966,https://www.openstreetmap.org/way/1583096326,4100,80,860,1230,1250,,920
+hw1583096340,,188 Booker Bay Road,Apartment building,,-33.514418,151.350097,a6038966,https://www.openstreetmap.org/way/1583096340,4040,80,810,1330,1290,,990
+hw1583096343,,182 Booker Bay Road,Apartment building,,-33.513922,151.349821,a6038966,https://www.openstreetmap.org/way/1583096343,3980,80,750,1390,1260,,1050
+hw1583096349,,172 Booker Bay Road,Apartment building,,-33.513363,151.349562,a6038966,https://www.openstreetmap.org/way/1583096349,3920,50,680,1450,1240,,1120
+hw1583096363,,148 Booker Bay Road,Apartment building,,-33.512354,151.34885,a6038966,https://www.openstreetmap.org/way/1583096363,3790,100,560,1570,1190,,1250
+hw1583096375,,126 Booker Bay Road,Apartment building,,-33.511854,151.347128,a6038966,https://www.openstreetmap.org/way/1583096375,3650,50,410,1650,1040,,1220
+hw1583096396,,84 Booker Bay Road,Apartment building,,-33.511351,151.344946,a6038966,https://www.openstreetmap.org/way/1583096396,3480,40,280,1750,860,,1110
+hw1583096397,,84 Booker Bay Road,Apartment building,,-33.511183,151.345178,a6038966,https://www.openstreetmap.org/way/1583096397,3480,60,270,1760,880,,1140
+hw1583096410,,58 Booker Bay Road,Apartment building,,-33.510424,151.344544,a6038966,https://www.openstreetmap.org/way/1583096410,3370,60,180,1830,860,,1170
+hw1583096411,,54 Booker Bay Road,Apartment building,,-33.510393,151.344303,a6038966,https://www.openstreetmap.org/way/1583096411,3360,70,180,1850,850,,1160
+hw1583096412,,54 Booker Bay Road,Apartment building,,-33.510253,151.344672,a6038966,https://www.openstreetmap.org/way/1583096412,3370,80,160,1810,880,,1190
+hw1583096419,,30-36 Booker Bay Road,Apartment building,,-33.509758,151.344352,a6038966,https://www.openstreetmap.org/way/1583096419,3300,90,110,1820,880,,1220
+hw1583096420,,30-36 Booker Bay Road,Apartment building,,-33.509709,151.344104,a6038966,https://www.openstreetmap.org/way/1583096420,3290,80,110,1840,870,,1210
+hw1583096457,,163 Booker Bay Road,Apartment building,,-33.514612,151.348319,a6038966,https://www.openstreetmap.org/way/1583096457,3960,90,730,1330,1130,,1030
+hw1583096458,,163 Booker Bay Road,Apartment building,,-33.514764,151.348609,a6038966,https://www.openstreetmap.org/way/1583096458,3990,60,760,1300,1150,,1030
+hw1583096462,,159 Booker Bay Road,Apartment building,,-33.514642,151.34873,a6038966,https://www.openstreetmap.org/way/1583096462,3980,50,750,1320,1160,,1030
+hw1583096466,,151 Booker Bay Road,Apartment building,,-33.514116,151.348998,a6038966,https://www.openstreetmap.org/way/1583096466,3950,50,720,1370,1190,,1070
+hw1583096467,,149 Booker Bay Road,Apartment building,,-33.513973,151.348864,a6038966,https://www.openstreetmap.org/way/1583096467,3930,70,700,1390,1170,,1090
+hw1583096468,,147 Booker Bay Road,Apartment building,,-33.51388,151.348749,a6038966,https://www.openstreetmap.org/way/1583096468,3920,70,680,1400,1160,,1100
+hw1583096505,,40 Bogan Road,Apartment building,,-33.513867,151.348424,a6038966,https://www.openstreetmap.org/way/1583096505,3900,80,670,1410,1130,,1110
+hw1583096506,,40 Bogan Road,Apartment building,,-33.513976,151.348195,a6038966,https://www.openstreetmap.org/way/1583096506,3890,100,660,1400,1110,,1090
+hw1583096507,,40 Bogan Road,Apartment building,,-33.51404,151.348033,a6038966,https://www.openstreetmap.org/way/1583096507,3890,110,660,1390,1100,,1080
+hw1583096512,,30 Bogan Road,Apartment building,,-33.513201,151.347878,a6038966,https://www.openstreetmap.org/way/1583096512,3810,90,580,1490,1090,,1160
+hw1583096513,,30 Bogan Road,Apartment building,,-33.513037,151.347999,a6038966,https://www.openstreetmap.org/way/1583096513,3800,80,570,1500,1100,,1180
+hw1583096514,,26 Bogan Road,Apartment building,,-33.512939,151.347695,a6038966,https://www.openstreetmap.org/way/1583096514,3770,80,540,1520,1070,,1180
+hw1583096522,,16 Bogan Road,Apartment building,,-33.512754,151.346747,a6038966,https://www.openstreetmap.org/way/1583096522,3700,70,480,1550,990,,1130
+hw1583096536,,6 Telopea Street,Apartment building,,-33.513936,151.346959,a6038966,https://www.openstreetmap.org/way/1583096536,3820,160,610,1420,1000,,1050
+hw1583096537,,4 Telopea Street,Apartment building,,-33.513809,151.346974,a6038966,https://www.openstreetmap.org/way/1583096537,3810,160,600,1440,1000,,1070
+hw1583096540,,189 Booker Bay Road,Apartment building,,-33.515674,151.346873,a6038966,https://www.openstreetmap.org/way/1583096540,3980,40,690,1240,1010,,870
+hw1583096625,,14 Davis Street,Apartment building,,-33.514238,151.345694,a6038966,https://www.openstreetmap.org/way/1583096625,3780,30,600,1420,880,,950
+hw1583661562,,5 Weatherly Parade,Apartment building,,-33.493372,151.343598,a6038985,https://www.openstreetmap.org/way/1583661562,2070,60,160,1860,1840,7090,1050
+hw1583661668,,29 Marina View Parade,Apartment building,,-33.494545,151.346378,a6038985,https://www.openstreetmap.org/way/1583661668,2360,180,140,1870,2130,7070,900
+hw1583661815,,55 Helmsman Boulevard,Apartment building,,-33.496396,151.347366,a6038985,https://www.openstreetmap.org/way/1583661815,2530,80,280,1690,2200,7210,710
+hw1583661879,,24 Mainsail Avenue,Apartment building,,-33.498418,151.346116,a6038985,https://www.openstreetmap.org/way/1583661879,2550,220,230,1690,1950,7460,730
+hw1586115909,,"13-17 Moore Street, West Gosford",Apartment building,3.0,-33.425981,151.332678,a6039401,https://www.openstreetmap.org/way/1586115909,890,70,550,600,1060,860,970
+hw1586115921,,"11 Moore Street, West Gosford",Apartment building,2.0,-33.426308,151.332596,a6039401,https://www.openstreetmap.org/way/1586115921,910,100,530,630,1070,890,950
+hw1586115936,,"5 Moore Street, West Gosford",Apartment building,2.0,-33.42683,151.332474,a6039401,https://www.openstreetmap.org/way/1586115936,940,150,500,690,1080,940,920
+hw1586197378,Coral Court,"17A Donnison Street West, West Gosford",Apartment building,3.0,-33.42551,151.330326,a6039401,https://www.openstreetmap.org/way/1586197378,1090,30,750,620,1280,870,1170
+hw1586197387,,"10 Fielder Street, West Gosford",Apartment building,8.0,-33.426157,151.331131,a6039401,https://www.openstreetmap.org/way/1586197387,1030,120,650,650,1200,930,1060
+hw1586217456,Serenity,"54-56 Donnison Street West, West Gosford",Apartment building,8.0,-33.425613,151.33439,a6039401,https://www.openstreetmap.org/way/1586217456,730,100,480,530,900,720,900
+hw1586322805,,"14 Batley Street, West Gosford",Apartment building,8.0,-33.426095,151.334427,a6039401,https://www.openstreetmap.org/way/1586322805,740,120,430,590,900,770,850
+hw1586322817,,"10-12 Batley Street, West Gosford",Apartment building,6.0,-33.426401,151.334362,a6039401,https://www.openstreetmap.org/way/1586322817,760,130,410,620,910,800,830
+hw1586673969,,"31 Central Coast Highway, West Gosford",Apartment building,3.0,-33.42731,151.333176,a6039401,https://www.openstreetmap.org/way/1586673969,910,190,420,740,1030,940,840
+hr6358925,Neverfail Park,,Housing area / colony,,-33.442999,151.163279,a6039485,https://www.openstreetmap.org/relation/6358925,,850,2230,,,,
+hr6364715,Mooney Mooney,,Housing area / colony,,-33.522969,151.200749,a6039391,https://www.openstreetmap.org/relation/6364715,6240,220,240,230,,,1250
+hr7218946,,,Apartment building,,-33.359126,151.368952,a6039487,https://www.openstreetmap.org/relation/7218946,100,190,130,480,2920,6450,
+hr7313356,Pacific Bayside,"35 Central Coast Highway, West Gosford",Apartment building,3.0,-33.427089,151.33275,a6039401,https://www.openstreetmap.org/relation/7313356,930,170,470,720,1060,950,880
+hr7901288,Evergreen Life Care,,Housing area / colony,,-33.431056,151.324128,a6039401,https://www.openstreetmap.org/relation/7901288,1730,440,260,1450,810,570,1490
+hr22077086,,24 Barrenjoey Road,Apartment building,,-33.511054,151.331012,a6038973,https://www.openstreetmap.org/relation/22077086,2890,80,600,1220,570,,1020
+hw26353958,Berkely Retirement Village,,Housing area / colony,,-33.338005,151.431338,a6037049,https://www.openstreetmap.org/way/26353958,3510,110,260,740,1270,200,5220
+hw559362109,Rockpool,,Apartment building,4.0,-33.449259,151.445851,a6037073,https://www.openstreetmap.org/way/559362109,,200,130,1040,4830,5870,330
+hw707820593,Ocean Mist,,Housing area / colony,,-33.404226,151.46376,a6037053,https://www.openstreetmap.org/way/707820593,,190,370,1320,240,3950,980
+hw816206922,The Glades,,Housing area / colony,,-33.33541,151.423447,a6037055,https://www.openstreetmap.org/way/816206922,3080,180,130,760,1080,930,6010
+hw823760102,,,Apartment building,,-33.497552,151.420824,a6038980,https://www.openstreetmap.org/way/823760102,,30,350,2030,4720,7350,880
+hw1241545394,Azure,,Apartment building,4.0,-33.448054,151.443989,a6037073,https://www.openstreetmap.org/way/1241545394,,30,140,820,4630,5680,340
+hw1241545396,Ocean Edge - Building 2,,Apartment building,2.0,-33.446867,151.442753,a6037073,https://www.openstreetmap.org/way/1241545396,,160,260,650,4500,5540,240
+hw1241545398,Ocean Edge - Building 1,,Apartment building,2.0,-33.446644,151.443101,a6037073,https://www.openstreetmap.org/way/1241545398,,130,230,650,4520,5570,200
+hw1241554809,,,Residential building,3.0,-33.447786,151.443547,a6037073,https://www.openstreetmap.org/way/1241554809,,40,180,770,4590,5630,310
+hw1346020736,,"24 Campbell Crescent, Terrigal",Apartment building,,-33.44796,151.441796,a6037073,https://www.openstreetmap.org/way/1346020736,,210,280,700,4430,5470,390
+hw1346020748,,,Apartment building,,-33.447003,151.442359,a6037073,https://www.openstreetmap.org/way/1346020748,,180,290,640,4460,5510,270
+hw1349455453,,,Apartment building,,-33.444047,151.44234,a6037073,https://www.openstreetmap.org/way/1349455453,,120,20,420,4400,5460,190
+hw1355820867,,,Residential building,3.0,-33.450839,151.443515,a6037073,https://www.openstreetmap.org/way/1355820867,,270,190,1060,4670,5700,600
+hw1355820875,,,Residential building,3.0,-33.450993,151.443195,a6037073,https://www.openstreetmap.org/way/1355820875,,260,220,1060,4650,5670,640
+hw1355820967,,,Residential building,3.0,-33.450011,151.441435,a6037073,https://www.openstreetmap.org/way/1355820967,,300,290,890,4460,5490,600
+hw1355820993,,,Residential building,3.0,-33.452053,151.441803,a6037073,https://www.openstreetmap.org/way/1355820993,,190,390,1120,4560,5570,810
+hw1355821012,,,Residential building,3.0,-33.450837,151.440116,a6037073,https://www.openstreetmap.org/way/1355821012,,150,440,950,4370,5390,740
+hw182490687,The Grange Village,,Housing area / colony,,-33.103619,151.474278,a6034708,https://www.openstreetmap.org/way/182490687,1410,330,1040,1160,1220,1040,7360
+hw347409582,Lake Munmorah Lifestyle Village,,Housing area / colony,,-33.192107,151.557217,a6028862,https://www.openstreetmap.org/way/347409582,6650,370,590,1610,480,,1220
+hw751265723,Hilltop Park,,Housing area / colony,,-33.240761,151.460653,a6037084,https://www.openstreetmap.org/way/751265723,1350,270,930,640,2580,2770,
+hw819998077,Uniting Starrett Lodge,"35 Louisiana Road, Hamlyn Terrace",Housing area / colony,,-33.253863,151.472988,a6037057,https://www.openstreetmap.org/way/819998077,2370,200,170,520,1260,910,
+hw899388101,RFBI Lake Haven Masonic Retirement Village,"12-16 Christopher Crescent, Lake Haven",Housing area / colony,,-33.246889,151.502763,a6036121,https://www.openstreetmap.org/way/899388101,5030,270,230,720,610,2550,5470
+hw906947086,,,Apartment building,,-33.26724,151.424826,a6037083,https://www.openstreetmap.org/way/906947086,2030,170,230,540,720,5080,
+hw954070140,Harred Gardens,,Apartment building,4.0,-33.286668,151.427937,a6037085,https://www.openstreetmap.org/way/954070140,280,160,230,540,570,5560,
+hw1101570615,,,Apartment building,,-33.285205,151.426312,a6037085,https://www.openstreetmap.org/way/1101570615,110,110,280,740,350,5610,
+hw1215503699,Rosella Rise,,Housing area / colony,,-33.251961,151.453008,a6037082,https://www.openstreetmap.org/way/1215503699,640,490,600,330,1750,2580,
+hw1565783232,,5 Dunlop Road,Apartment building,,-33.213331,151.507449,a6036114,https://www.openstreetmap.org/way/1565783232,4130,130,200,420,430,5870,5930
+hw1585658346,,44-46 MacDougall Crescent,Apartment building,,-33.251329,151.486062,a6037057,https://www.openstreetmap.org/way/1585658346,3510,40,420,1070,670,1210,7070
+hr12992159,,2 Pearce Road,Apartment building,,-33.267849,151.481101,a6037060,https://www.openstreetmap.org/relation/12992159,3770,110,280,700,1480,630,7540
+hr16491846,Crangan Bay,,Housing area / colony,,-33.153924,151.588156,a6028858,https://www.openstreetmap.org/relation/16491846,,300,640,2120,4660,,3130
+hw116582958,Wattle Ridge Farm,,Housing area / colony,,-34.302309,150.429491,a6074648,https://www.openstreetmap.org/way/116582958,,7300,,,,,
+hw304200485,Picton Lakes Village,,Housing area / colony,,-34.240572,150.547827,a6076596,https://www.openstreetmap.org/way/304200485,900,860,2260,760,1990,,
