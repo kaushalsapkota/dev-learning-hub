@@ -1,6 +1,8 @@
 import './style.css';
 import maplibregl from 'maplibre-gl';
-import { BASE_MODES, POI_COLORS, addLayers, addRayLayers, createMap, setBaseMode, setHighlights, setPoiKinds, setRays, setSun, startPulse } from './map.js';
+import { BASE_MODES, POI_COLORS, addLayers, addRayLayers, createMap, setBaseMode, setHighlights, setPoiKinds, setRadar, setRays, setSun, setWalkCircle, startPulse } from './map.js';
+import { NEEDS, WALK_M, fetchAround, reverse, summarise } from './explore.js';
+import { fetchElevation, fetchWeather, hourAt, windFrom } from './weather.js';
 import { localTimeToday, sunPosition } from './sun.js';
 import { createFeed } from './feed.js';
 import { BEDS, DEFAULT_CRITERIA, NEAR, evaluate, listingLinks, metres, money, rentFor, saleFor, search, toCSV, walkMins } from './filters.js';
@@ -69,7 +71,14 @@ async function boot() {
   cities = await fetch('data/cities.json').then((r) => r.json());
   const want = params.get('city') || location.hash.slice(1).split(':')[0];
   cityId = cities[want] ? want : Object.keys(cities)[0];
-  $('city-pick').replaceChildren(...Object.entries(cities).map(([id, c]) => new Option(`${c.name}`, id, false, id === cityId)));
+  const groups = {};
+  for (const [id, c] of Object.entries(cities)) (groups[c.country] ||= []).push([id, c]);
+  $('city-pick').replaceChildren(...Object.entries(groups).map(([country, list]) => {
+    const g = document.createElement('optgroup');
+    g.label = country;
+    g.append(...list.map(([id, c]) => new Option(c.name, id, false, id === cityId)));
+    return g;
+  }));
   $('city-pick').onchange = () => switchCity($('city-pick').value);
   const [d, areas, shapes] = await Promise.all([
     fetch(`data/${cityId}.json`).then((r) => r.json()),
@@ -119,6 +128,9 @@ async function boot() {
     setPoiKinds(map, poiOn);
     startPulse(map);
     addCityPins();
+    map.on('zoomend', () => { const live = sunMinutes == null; setEffects(live ? wx?.now : hourAt(wx, sunMinutes, sunDay)); });
+    addEventListener('resize', () => { if (fx.raf) setEffects(sunMinutes == null ? wx?.now : hourAt(wx, sunMinutes, sunDay)); });
+    if (radarOn) applyRadar();
     for (const ev of ['dragstart', 'wheel', 'touchstart', 'pitchstart', 'rotatestart']) map.on(ev, (e) => { if (e.originalEvent) { stopTour(); stopOrbit(); } });
     const pop = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 12 });
     map.on('click', (e) => {
@@ -127,8 +139,12 @@ async function boot() {
       const b = f.find((x) => x.layer.id !== 'area-fill');
       if (b) return openPlace(b.properties.id, { fly: false });
       const a = f.find((x) => x.layer.id === 'area-fill');
-      if (a) return openPlace(a.properties.id, { fly: false });
+      const z = map.getZoom();
+      if (a && z < 13.5) return openPlace(a.properties.id, { fly: false });
+      if (z >= 9) return openExplore(e.lngLat);
     });
+    // right-click (or long-press on touch screens) explores any point, at any zoom
+    map.on('contextmenu', (e) => { e.preventDefault?.(); stopTour(); openExplore(e.lngLat); });
     for (const l of ['bld', 'glow', 'site-fill']) {
       map.on('mousemove', l, (e) => {
         const h = homeById.get(e.features[0].properties.id);
@@ -185,20 +201,34 @@ const STEPS = {
   NPR: { rent: range(5000, 50000, 2500).concat(range(55000, 200000, 5000)), buy: range(5e6, 1e8, 2.5e6) },
 };
 
+// What the city's official rent source is, in words (NSW bond data by postcode; Victoria's Rental Report by suburb).
+const RM = () => data.rent_meta || {};
+const rentsPending = () => !!RM().pending;
+const hasRents = () => !!data.rent_meta && !RM().pending;
+const STATE_NAME = { NSW: 'NSW', VIC: 'Victorian' };
+function rentSourceLine() {
+  const r = RM();
+  if (r.pending) return `Official Victorian rents (${r.publisher} ${r.name}) are being added.`;
+  return `${r.publisher} ${r.name}`;
+}
+
 function buildPanel() {
   const c = data.city;
   const nepal = c.country === 'Nepal';
   const areaWord = nepal ? 'wards' : 'suburbs';
   document.title = `Flat Finder · ${c.name}`;
-  $('ttl').innerHTML = nepal ? `Find the flat<br>that <em>fits</em> in ${esc(c.name.replace(' Valley', ''))}.` : 'Find the place<br>that <em>fits</em> in Sydney.';
+  const short = c.name.replace(' Valley', '').replace(/ \(.*\)$/, '');
+  $('ttl').innerHTML = nepal ? `Find the flat<br>that <em>fits</em> in ${esc(short)}.` : `Find the place<br>that <em>fits</em> in ${esc(short)}.`;
   $('lede').textContent = `${data.counts.areas.toLocaleString()} ${areaWord} · ${data.counts.homes.toLocaleString()} apartment blocks and housing areas · ${data.counts.pois.toLocaleString()} places mapped`;
   $('count-k').textContent = `Matching ${areaWord}`;
   $('note').innerHTML = nepal
     ? `${data.counts.areas} wards · ${data.counts.homes.toLocaleString()} buildings from OpenStreetMap · Nepal publishes no official rent data`
-    : `${data.counts.areas} suburbs · official NSW rents for ${data.counts.areas_with_rent} · new leases ${esc(data.rent_meta.period)}<span class="legend-dot" style="background:var(--accent)"></span>match<span class="legend-dot" style="background:var(--likely)"></span>no price`;
+    : rentsPending() ? `${data.counts.areas} suburbs · ${data.counts.homes.toLocaleString()} buildings · official Victorian rents being added`
+      : `${data.counts.areas} suburbs · official ${STATE_NAME[c.state] || ''} rents for ${data.counts.areas_with_rent} · ${esc(RM().period)}<span class="legend-dot" style="background:var(--accent)"></span>match<span class="legend-dot" style="background:var(--likely)"></span>no price`;
   $('about').innerHTML = (nepal
     ? 'Nepal publishes no open rent or sale figures by area, so none are shown or estimated. Each ward links to live listings. '
-    : `Rents are the NSW Government's medians of new bonds lodged with NSW Fair Trading (${esc(data.rent_meta.period)}), by postcode, home type and bedrooms. Sale prices are settled sales (${esc(data.rent_meta.sales_period)}). Where the government suppresses a figure (30 or fewer bonds), we show nothing rather than guess. `) +
+    : rentsPending() ? `${esc(rentSourceLine())} Until then, suburbs are matched on location and amenities, and each card links to live listings. `
+      : `Rents are the ${esc(RM().measure)} (${esc(RM().period)}), from the ${esc(rentSourceLine())}, by ${esc(RM().basis)}, home type and bedrooms.${RM().sales_period ? ` Sale prices are settled sales (${esc(RM().sales_period)}).` : ''} Where the government holds a figure back because too few homes were let, we show nothing rather than guess. `) +
     'Distances are straight lines to the nearest mapped place; walking minutes use 80 m a minute. ' +
     data.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(' · ');
   for (const [id, f] of [['dl-areas', `${cityId}-areas.csv`], ['dl-homes', `${cityId}-homes.csv`]]) {
@@ -207,7 +237,7 @@ function buildPanel() {
   }
   $('dl-results').onclick = exportResults;
   $('sec-type').hidden = nepal;
-  $('f-mode').querySelector('[data-m=buy]').disabled = nepal;
+  $('f-mode').querySelector('[data-m=buy]').disabled = nepal || !hasRents() || !data.areas.some((a) => a.sales);
   for (const b of $('f-mode').querySelectorAll('button')) b.onclick = () => { crit.mode = b.dataset.m; crit.maxRent = null; crit.maxPrice = null; syncPanel(); apply(); };
   $('preset').onclick = () => {
     crit = { ...structuredClone(DEFAULT_CRITERIA), ...(nepal
@@ -239,7 +269,8 @@ function syncPanel() {
   const near = NEAR.filter((n) => !n.only || n.only === c.country);
   $('f-near').replaceChildren(...near.map((n) => {
     const v = crit.near[n.k];
-    return chip(`${n.label.replace(' / metro station', '').replace(' / pool', '')}${v ? `<small>≤ ${metres(v)}</small>` : ''}`, !!v, () => {
+    const label = n.k === 'light_rail' && data.kinds.light_rail === 'Tram stop' ? 'Tram' : n.label.replace(' / metro station', '').replace(' / pool', '');
+    return chip(`${label}${v ? `<small>≤ ${metres(v)}</small>` : ''}`, !!v, () => {
       const i = v ? NEAR_STEPS.indexOf(v) + 1 : 0;
       if (i >= NEAR_STEPS.length) delete crit.near[n.k]; else crit.near[n.k] = NEAR_STEPS[i];
       syncPanel(); apply();
@@ -263,7 +294,8 @@ function syncPanel() {
   bub.style.left = `${pos / 10}%`;
   $('budget-hint').textContent = nepal
     ? 'Nepal publishes no rents by area. A budget only marks places amber until verified listings are added.'
-    : crit.mode === 'rent' ? 'Median weekly rent of new leases in the postcode, for the type and bedrooms you picked.' : 'Median settled sale price in the postcode. NSW splits sales by units and houses, not bedrooms.';
+    : rentsPending() ? 'Official Victorian rents are being added. Until then a budget marks suburbs amber.'
+      : crit.mode === 'rent' ? `Official ${RM().measure} in the ${RM().basis}, for the type and bedrooms you picked.` : 'Median settled sale price. Sales are published for units and houses, not by bedrooms.';
 }
 
 let applyTimer = null;
@@ -406,6 +438,7 @@ function openPlace(id, { fly = true } = {}) {
   const h = homeById.get(id);
   if (!a && !h) return;
   stopOrbit();
+  clearExplore();
   setSel(id);
   renderCard();
   showRays(a || h);
@@ -428,6 +461,7 @@ function openPlace(id, { fly = true } = {}) {
 }
 
 function closeCard() {
+  clearExplore();
   stopOrbit();
   if (map) setRays(map, [], []);
   setSel(null);
@@ -476,7 +510,9 @@ function rangeBar(r, lo, hi) {
 
 function rentTable(a) {
   const c = data.city;
-  if (!a.rent) return `<p class="empty">The NSW Government published no rents for postcode ${esc(a.postcode || '?')} this quarter.</p>`;
+  if (rentsPending()) return `<p class="empty">Official Victorian rents (${esc(RM().publisher)} ${esc(RM().name)}) are being added to Flat Finder. Meanwhile, check the live listings below.</p>`;
+  if (!a.rent) return `<p class="empty">No official rents were published for ${esc(RM().basis === 'postcode' ? `postcode ${a.postcode || '?'}` : a.name)} this period.</p>`;
+  const quart = RM().has_quartiles !== false;
   const types = [['unit', 'Units'], ['townhouse', 'Townhouses'], ['house', 'Houses']].filter(([t]) => a.rent[t]);
   const beds = [['studio', 'Studio'], ['1', '1 bed'], ['2', '2 bed'], ['3', '3 bed'], ['4', '4+ bed']];
   const all = types.flatMap(([t]) => beds.map(([b]) => a.rent[t][b]).filter((r) => r && r.q1 != null && r.q3 != null));
@@ -488,13 +524,14 @@ function rentTable(a) {
       const r = a.rent[t][b];
       const hl = crit.mode === 'rent' && (crit.type === t || crit.type === 'all') && crit.beds === b;
       return `<tr class="${hl ? 'hl' : ''}"><td>${bl}</td>${r.median != null
-        ? `<td><b>${money(r.median, c.currency)}</b></td>${rangeBar(r, lo, hi)}`
-        : '<td class="na">suppressed</td><td></td>'}<td>${r.new_bonds ?? '<span class="na">≤30</span>'}</td>${pct(r.yoy)}</tr>`;
+        ? `<td><b>${money(r.median, c.currency)}</b></td>${quart ? rangeBar(r, lo, hi) : ''}`
+        : `<td class="na">not published</td>${quart ? '<td></td>' : ''}`}<td>${r.new_bonds ?? `<span class="na">${quart ? '≤30' : '—'}</span>`}</td>${pct(r.yoy)}</tr>`;
     }).join('');
-    if (body) rows += `<tr><th class="grp" colspan="5">${label}</th></tr>${body}`;
+    if (body) rows += `<tr><th class="grp" colspan="${quart ? 5 : 4}">${label}</th></tr>${body}`;
   }
-  return `<div class="tbl-wrap"><table><tr><th></th><th>Median</th><th>Middle half</th><th>New</th><th>1 yr</th></tr>${rows}</table></div>
-    <p class="src">Weekly rent of new leases, ${esc(data.rent_meta.period)}, postcode ${esc(a.postcode)}${a.postcode_from ? ` (${esc(a.postcode_from)})` : ''}. <a href="${esc(data.rent_meta.url)}" target="_blank" rel="noopener">NSW Rent and Sales Report</a>. "Suppressed" means too few leases for the government to publish.</p>`;
+  const basis = RM().basis === 'postcode' ? `postcode ${esc(a.postcode)}${a.postcode_from ? ` (${esc(a.postcode_from)})` : ''}` : `${esc(a.rent_group || a.name)}`;
+  return `<div class="tbl-wrap"><table><tr><th></th><th>Median</th>${quart ? '<th>Middle half</th>' : ''}<th>${quart ? 'New' : 'Lettings'}</th><th>1 yr</th></tr>${rows}</table></div>
+    <p class="src">${esc(RM().measure)}, ${esc(RM().period)}, ${basis}. <a href="${esc(RM().url)}" target="_blank" rel="noopener">${esc(RM().publisher)} ${esc(RM().name)}</a>. "Not published" means too few homes were let for the government to publish a figure.</p>`;
 }
 
 function salesTable(a) {
@@ -505,7 +542,7 @@ function salesTable(a) {
     const hl = crit.mode === 'buy' && (crit.type === k || (k === 'house' && crit.type === 'townhouse'));
     return `<tr class="${hl ? 'hl' : ''}"><td>${l}</td><td><b>${money(s.median, c.currency)}</b></td><td>${money(s.q1, c.currency)}–${money(s.q3, c.currency)}</td><td>${s.count ?? '≤30'}</td>${pct(s.yoy)}</tr>`;
   }).join('');
-  return `<h4>Sale prices <small>${esc(data.rent_meta.sales_period)}</small></h4><div class="tbl-wrap"><table><tr><th></th><th>Median</th><th>Middle half</th><th>Sales</th><th>1 yr</th></tr>${rows}</table></div>`;
+  return `<h4>Sale prices <small>${esc(RM().sales_period)}</small></h4><div class="tbl-wrap"><table><tr><th></th><th>Median</th><th>Middle half</th><th>Sales</th><th>1 yr</th></tr>${rows}</table></div>`;
 }
 
 function verifiedRows(rows) {
@@ -527,7 +564,7 @@ function areaCard(a) {
   const per = c.rent_period === 'week' ? '/wk' : '/mo';
   const homes = (homesByArea.get(a.id) || []).slice().sort((x, y) => (y.name ? 1 : 0) - (x.name ? 1 : 0) || (y.levels || 0) - (x.levels || 0));
   const n = (k) => a.counts?.[k] || 0;
-  const gm = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${a.name.replace(/-\d+$/, '')} ${nepal ? 'Nepal' : `NSW ${a.postcode || ''}`}`)}`;
+  const gm = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${a.name.replace(/-\d+$/, '')} ${nepal ? 'Nepal' : `${c.state || ''} ${a.postcode || ''}`}`)}`;
   const wiki = a.wikipedia ? `https://${a.wikipedia.split(':')[0]}.wikipedia.org/wiki/${encodeURIComponent(a.wikipedia.split(':').slice(1).join(':'))}` : null;
   const bedWord = crit.beds === 'studio' ? 'studio' : `${crit.beds}${crit.beds === '4' ? '+' : ''} bed`;
   const priceLabel = crit.mode === 'rent' ? `${bedWord} ${crit.type === 'all' ? 'home' : crit.type} rent` : `${crit.type === 'unit' ? 'unit' : 'house'} sale price`;
@@ -550,12 +587,13 @@ function areaCard(a) {
       <div><b>${n('hospital') + n('clinic') + n('pharmacy')}</b><span>hospitals, clinics, chemists</span></div>
     </div>
     ${nepal ? `<h4>Rent</h4><p class="empty">Nepal publishes no official rents by area, so none are shown or estimated here. Check live listings below.</p>${verifiedRows(a.verified)}`
-      : `<h4>Weekly rent <small>${esc(data.rent_meta.period)}</small></h4>${rentTable(a)}${salesTable(a)}`}
+      : `<h4>Weekly rent <small>${esc(RM().period || '')}</small></h4>${rentTable(a)}${salesTable(a)}`}
     <h4>Nearest from the centre</h4>
     ${nearList(a, AREA_NEAR[c.country])}
     <h4>Live listings &amp; maps</h4>
     <div class="links">${listingLinks(a, c).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}
       <a href="${gm}" target="_blank" rel="noopener">Google Maps ↗</a>
+      <a href="${appleMaps(a.lat, a.lng, `${a.name.replace(/-\d+$/, '')} ${nepal ? 'Nepal' : c.state || ''}`)}" target="_blank" rel="noopener">Apple Maps ↗</a>
       <a href="https://www.openstreetmap.org/${esc(a.osm)}" target="_blank" rel="noopener">OpenStreetMap ↗</a>
       ${wiki ? `<a href="${esc(wiki)}" target="_blank" rel="noopener">Wikipedia ↗</a>` : ''}</div>
     <h4>Buildings <small>${homes.length.toLocaleString()} mapped</small></h4>
@@ -585,7 +623,7 @@ function homeCard(h) {
     ${!nepal && a ? `<h4>Unit rents in ${esc(a.name)} <small>postcode ${esc(a.postcode || '?')}</small></h4>
       ${ur ? `<div class="tbl-wrap"><table><tr><th></th><th>Median /wk</th><th>Middle half</th><th>New leases</th></tr>${[['studio', 'Studio'], ['1', '1 bed'], ['2', '2 bed'], ['3', '3 bed'], ['4', '4+ bed']].filter(([b]) => ur[b]?.median != null).map(([b, l]) =>
         `<tr class="${b === crit.beds ? 'hl' : ''}"><td>${l}</td><td><b>${money(ur[b].median, c.currency)}</b></td><td>${money(ur[b].q1, c.currency)}–${money(ur[b].q3, c.currency)}</td><td>${ur[b].new_bonds ?? '≤30'}</td></tr>`).join('')}</table></div>
-        <p class="src">Suburb figures (NSW Fair Trading bonds, ${esc(data.rent_meta.period)}). One building can sit above or below them.</p>`
+        <p class="src">Suburb figures (${esc(RM().publisher)}, ${esc(RM().period)}). One building can sit above or below them.</p>`
       : '<p class="empty">No unit rents published for this postcode.</p>'}` : ''}
     ${nepal ? `<h4>Rent</h4><p class="empty">No open rent data in Nepal. Ask the building, or check the listings below.</p>${verifiedRows((data.verified || []).filter((v) => v.home && h.name && v.home.toLowerCase() === h.name.toLowerCase()))}` : ''}
     <h4>Nearest</h4>
@@ -594,6 +632,7 @@ function homeCard(h) {
     <div class="links">
       <a href="https://www.google.com/maps/search/?api=1&query=${h.lat},${h.lng}" target="_blank" rel="noopener">Google Maps ↗</a>
       <a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener">Directions ↗</a>
+      <a href="${appleMaps(h.lat, h.lng, h.name || h.addr || h.kind)}" target="_blank" rel="noopener">Apple Maps ↗</a>
       <a href="https://www.openstreetmap.org/${esc(h.osm)}" target="_blank" rel="noopener">OpenStreetMap ↗</a>
       ${h.website ? `<a href="${esc(h.website)}" target="_blank" rel="noopener">Website ↗</a>` : ''}
       ${a ? listingLinks(a, c).slice(0, 2).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('') : ''}
@@ -616,6 +655,7 @@ function buildSearch() {
     if (h.kind !== 'world') { openPlace(h.id); return; }
     closeCard();
     map?.flyTo({ center: h.lnglat, zoom: h.zoom, pitch: is3d ? 60 : 0, duration: 5000, curve: 1.6, essential: true });
+    if (h.zoom >= 13) map.once('moveend', () => openExplore({ lng: h.lnglat[0], lat: h.lnglat[1] }));
     const near = Object.entries(cities).find(([, c]) => c.center && Math.abs(c.center[0] - h.lnglat[0]) < 0.5 && Math.abs(c.center[1] - h.lnglat[1]) < 0.5);
     toast(near && near[0] !== cityId ? `Flat Finder has data for ${cities[near[0]].name}. Pick it in the city menu.` : near ? `${h.label.replace('🌍 ', '')}` : 'Full map, roads and 3D buildings here. Flat Finder data covers Sydney, Kathmandu and Pokhara so far.');
   };
@@ -709,23 +749,52 @@ function switchCity(id) {
   location.reload();
 }
 
-/** Glowing pins on the globe for every city that has Flat Finder data. Shown when zoomed out. */
+/**
+ * Glowing pins for every city with Flat Finder data. Far out: one pin per country ("Nepal · 5 cities").
+ * Closer: one pin per city; a label that would overlap another is hidden (its dot stays; hover shows it).
+ */
 function addCityPins() {
-  const pins = [];
-  const placed = [];
+  const byCountry = {};
+  for (const [id, c] of Object.entries(cities)) if (c.center) (byCountry[c.country] ||= []).push(id);
+  const countryPins = [];
+  const cityPins = [];
+  for (const [country, ids] of Object.entries(byCountry)) {
+    const lng = ids.reduce((t, id) => t + cities[id].center[0], 0) / ids.length;
+    const lat = ids.reduce((t, id) => t + cities[id].center[1], 0) / ids.length;
+    const el = document.createElement('button');
+    el.className = `city-pin country${ids.includes(cityId) ? ' here' : ''}`;
+    el.innerHTML = `<i></i><span>${esc(country)}<small>${ids.length} ${ids.length > 1 ? 'cities' : 'city'} · ${esc(ids.map((id) => cities[id].name.replace(/ \(.*\)$/, '').replace(' Valley', '')).join(', '))}</small></span>`;
+    el.onclick = (e) => { e.stopPropagation(); map.flyTo({ center: [lng, lat], zoom: country === 'Nepal' ? 6.4 : 4.6, pitch: 0, duration: 3000, essential: true }); };
+    countryPins.push({ el, marker: new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([lng, lat]).addTo(map) });
+  }
   for (const [id, c] of Object.entries(cities)) {
     if (!c.center) continue;
     const el = document.createElement('button');
-    // a city close to one already pinned shows its label below the dot, so Kathmandu and Pokhara do not overlap
-    const below = placed.some((p) => Math.abs(p[0] - c.center[0]) < 4 && Math.abs(p[1] - c.center[1]) < 4);
-    placed.push(c.center);
-    el.className = `city-pin${id === cityId ? ' here' : ''}${below ? ' below' : ''}`;
+    el.className = `city-pin city${id === cityId ? ' here' : ''}`;
     el.innerHTML = `<i></i><span>${esc(c.name)}<small>${esc(c.country)} · Flat Finder data</small></span>`;
     el.onclick = (e) => { e.stopPropagation(); if (id === cityId) map.flyTo({ ...overview, duration: 3500, essential: true }); else switchCity(id); };
-    pins.push(new maplibregl.Marker({ element: el, anchor: below ? 'top' : 'bottom' }).setLngLat(c.center).addTo(map));
+    cityPins.push({ id, el, ll: c.center, marker: new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat(c.center).addTo(map) });
   }
-  const sync = () => document.body.classList.toggle('far', map.getZoom() < 8.5);
-  map.on('zoom', sync);
+  let queued = false;
+  const sync = () => {
+    queued = false;
+    const z = map.getZoom();
+    document.body.classList.toggle('far', z < 8.5);
+    document.body.classList.toggle('farthest', z < 4.4);
+    if (z >= 8.5 || z < 4.4) return;
+    // hide labels that would overlap one already shown (this city's own label wins)
+    const placed = [];
+    const order = cityPins.slice().sort((x, y) => (y.id === cityId) - (x.id === cityId));
+    for (const p of order) {
+      const pt = map.project(p.ll);
+      const w = (p.el.querySelector('span')?.offsetWidth || 120) / 2 + 6;
+      const box = [pt.x - w, pt.y - 62, pt.x + w, pt.y - 14];
+      const hit = placed.some((q) => box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1]);
+      p.el.classList.toggle('nolabel', hit);
+      if (!hit) placed.push(box);
+    }
+  };
+  map.on('move', () => { if (!queued) { queued = true; requestAnimationFrame(sync); } });
   sync();
 }
 
@@ -830,18 +899,20 @@ function showRays(item) {
 
 // ---------- time of day: the real sun ----------
 const TZ = { Australia: 'Australia/Sydney', Nepal: 'Asia/Kathmandu' };
+const cityTZ = () => data.city.tz || TZ[data.city.country];
 let sunMinutes = null;   // minutes after local midnight; null = live
 let sunPlay = null;
 
 function cityMinutesNow() {
-  const tz = TZ[data.city.country];
+  const tz = cityTZ();
   const now = new Date();
   const parts = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now);
   return +parts.find((p) => p.type === 'hour').value * 60 + +parts.find((p) => p.type === 'minute').value;
 }
-function sunAt(minutes) {
-  const tz = TZ[data.city.country];
-  const when = localTimeToday(tz, minutes);
+let sunDay = 0; // 0 = today, 1 = tomorrow (picked from the hourly forecast)
+function sunAt(minutes, day = 0) {
+  const tz = cityTZ();
+  const when = new Date(localTimeToday(tz, minutes).getTime() + day * 86400000);
   return sunPosition(when, data.city.center[1], data.city.center[0]);
 }
 const COMPASS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
@@ -849,12 +920,15 @@ function applySun() {
   if (!map?.getLayer('bld') || !data) return;
   const live = sunMinutes == null;
   const m = live ? cityMinutesNow() : sunMinutes;
-  const sun = sunAt(m);
-  const phase = setSun(map, sun, baseMode);
+  const day = live ? 0 : sunDay;
+  const sun = sunAt(m, day);
+  const w = live ? wx?.now : hourAt(wx, m, day);
+  const phase = setSun(map, sun, baseMode, w ? { cloud: w.cloud, fx: w.fx } : null);
+  showWeather(w, live, m, day);
   const hh = String(Math.floor(m / 60)).padStart(2, '0'), mm = String(m % 60).padStart(2, '0');
   $('sun-time').textContent = `${hh}:${mm}`;
   const word = { night: 'Night', dusk: sun.alt > -2 ? 'Sunset glow' : 'Dusk', golden: 'Golden hour', day: 'Daylight' }[phase];
-  $('sun-label').textContent = `${live ? 'Live · ' : ''}${word} in ${data.city.name.replace(' Valley', '')}` +
+  $('sun-label').textContent = `${live ? 'Live · ' : day ? 'Tomorrow · ' : ''}${word} in ${data.city.name.replace(' Valley', '')}` +
     (sun.alt > 0 ? ` · sun ${Math.round(sun.alt)}° high in the ${COMPASS[Math.round(sun.az / 45) % 8]}` : '');
   $('sun-range').value = m;
   $('sunbar').dataset.phase = phase;
@@ -865,11 +939,12 @@ function goldenMinute() {
   return 18 * 60;
 }
 function buildSun() {
-  $('sun-range').oninput = () => { stopSunPlay(); sunMinutes = +$('sun-range').value; applySun(); };
-  $('sun-now').onclick = () => { stopSunPlay(); sunMinutes = null; applySun(); toast('Live: the sun as it is right now'); };
+  $('sun-range').oninput = () => { stopSunPlay(); sunDay = 0; sunMinutes = +$('sun-range').value; applySun(); };
+  $('sun-now').onclick = () => { stopSunPlay(); sunMinutes = null; sunDay = 0; applySun(); toast('Live: the sun and weather as they are right now'); };
   for (const b of $('sunbar').querySelectorAll('[data-m]')) {
     b.onclick = () => {
       stopSunPlay();
+      sunDay = 0;
       sunMinutes = b.dataset.m === 'golden' ? goldenMinute() : +b.dataset.m;
       applySun();
       b.classList.add('on');
@@ -884,6 +959,9 @@ function buildSun() {
     sunPlay = setInterval(() => { sunMinutes = (sunMinutes + 6) % 1440; applySun(); }, 80);
   };
   setInterval(() => { if (sunMinutes == null) applySun(); }, 60000); // live mode follows the clock
+  $('wx-btn').onclick = () => { const p = $('wx-panel'); p.hidden = !p.hidden; $('wx-btn').classList.toggle('on', !p.hidden); if (!p.hidden) renderWeatherPanel(); };
+  loadWeather();
+  setInterval(loadWeather, 10 * 60 * 1000);
 }
 function stopSunPlay() {
   if (!sunPlay) return;
@@ -891,6 +969,292 @@ function stopSunPlay() {
   sunPlay = null;
   $('sun-play').classList.remove('live');
   $('sun-play').textContent = '▶';
+}
+
+// ---------- live weather (Open-Meteo), effects on the map, rain radar (RainViewer) ----------
+let wx = null;
+let radarOn = store.get('ff-radar', false);
+let radarFrameLabel = '';
+
+async function loadWeather() {
+  try {
+    wx = await fetchWeather(data.city.center[1], data.city.center[0]);
+    applySun();
+    if (!$('wx-panel').hidden) renderWeatherPanel();
+  } catch { /* offline: keep the last report */ }
+}
+
+function showWeather(w, live, m, day) {
+  if (!w) return;
+  $('wx-icon').textContent = w.icon;
+  $('wx-temp').textContent = `${Math.round(w.temp)}°`;
+  $('wx-btn').title = `${live ? 'Now' : `Forecast ${day ? 'tomorrow ' : ''}${String(Math.floor(m / 60)).padStart(2, '0')}:00`}: ${w.label}, ${Math.round(w.temp)}°C` +
+    (w.pop != null ? `, ${w.pop}% chance of rain` : '') + '. Tap for the next 24 hours and rain radar.';
+  setEffects(w);
+  if (!$('wx-panel').hidden) renderWeatherPanel();
+}
+
+function renderWeatherPanel() {
+  const p = $('wx-panel');
+  if (!wx) { p.innerHTML = '<p class="fine">Loading the weather…</p>'; return; }
+  const n = wx.now;
+  const live = sunMinutes == null;
+  const city = data.city.name.replace(' Valley', '').replace(/ \(.*\)$/, '');
+  const sel = live ? null : `${wx.now.time.slice(0, 10)}|${sunDay}|${Math.floor(sunMinutes / 60)}`;
+  const hours = wx.next24.map((h) => {
+    const day = h.date === wx.now.time.slice(0, 10) ? 0 : 1;
+    const on = sel === `${wx.now.time.slice(0, 10)}|${day}|${h.hour}`;
+    return `<button data-h="${h.hour}" data-d="${day}" class="${on ? 'on' : ''}"><span class="h">${day && h.hour === 0 ? 'Tmrw' : String(h.hour).padStart(2, '0')}</span><span class="i">${h.icon}</span><b>${Math.round(h.temp)}°</b><span class="p">${h.pop ? `${h.pop}%` : ''}</span></button>`;
+  }).join('');
+  p.innerHTML = `<div class="k row">Weather in ${esc(city)} <span class="val">${live ? 'live' : 'forecast'} · Open-Meteo</span></div>
+    <div class="wx-now"><span class="ic">${n.icon}</span><span class="t">${Math.round(n.temp)}°</span>
+      <span class="what"><b>${esc(n.label)}</b><span>Feels like ${Math.round(n.feels)}° · updated ${esc(n.time.slice(11, 16))} ${esc(wx.tzAbbr || '')}</span></span></div>
+    <div class="wx-grid">
+      <div><b>${windFrom(n.windDir)} ${Math.round(n.wind)} km/h</b><span>wind, gusts ${Math.round(n.gusts)}</span></div>
+      <div><b>${n.rain ?? 0} mm</b><span>rain now</span></div>
+      <div><b>${n.humidity}%</b><span>humidity</span></div>
+      <div><b>${n.cloud}%</b><span>cloud cover</span></div>
+      <div><b>${Math.round(wx.today.min)}° / ${Math.round(wx.today.max)}°</b><span>today low / high</span></div>
+      <div><b>${wx.today.uv != null ? Math.round(wx.today.uv) : '—'}</b><span>UV index max</span></div>
+      <div><b>${esc(wx.today.sunrise || '—')}</b><span>sunrise</span></div>
+      <div><b>${esc(wx.today.sunset || '—')}</b><span>sunset</span></div>
+      <div><b>${wx.today.rain ?? 0} mm</b><span>rain today</span></div>
+    </div>
+    <div class="k" style="margin-bottom:6px">Next 24 hours <span class="val" style="text-transform:none;letter-spacing:0">· tap an hour to see it on the map</span></div>
+    <div class="wx-hours">${hours}</div>
+    <div class="wx-foot"><label class="sw" style="margin:0"><input type="checkbox" id="wx-radar" ${radarOn ? 'checked' : ''}> Live rain radar, last 2 hours</label><span id="wx-radar-time">${esc(radarFrameLabel)}</span></div>`;
+  for (const b of p.querySelectorAll('.wx-hours button')) {
+    b.onclick = () => { stopSunPlay(); sunDay = +b.dataset.d; sunMinutes = +b.dataset.h * 60; applySun(); renderWeatherPanel(); };
+  }
+  $('wx-radar').onchange = () => { radarOn = $('wx-radar').checked; store.set('ff-radar', radarOn); applyRadar(); };
+}
+
+async function applyRadar() {
+  if (!map) return;
+  if (!radarOn) { setRadar(map, null, null); radarFrameLabel = ''; if ($('wx-radar-time')) $('wx-radar-time').textContent = ''; return; }
+  try {
+    const j = await (await fetch('https://api.rainviewer.com/public/weather-maps.json')).json();
+    const frames = (j.radar?.past || []).slice(-12);
+    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: cityTZ(), hour: '2-digit', minute: '2-digit' });
+    setRadar(map, j.host, frames, (f, latest) => {
+      radarFrameLabel = `Radar ${fmt.format(new Date(f.time * 1000))}${latest ? ' (latest)' : ''}`;
+      if ($('wx-radar-time')) $('wx-radar-time').textContent = radarFrameLabel;
+    });
+    if (map.getZoom() > 9) toast('Rain radar is coarse up close; zoom out to see the rain moving.');
+  } catch { toast('The rain radar did not answer. Try again in a minute.'); }
+}
+
+// rain, drizzle, snow and storms drawn over the map when the weather (now, or the hour picked) has them
+const fx = { kind: 'clear', level: 0, parts: [], raf: null, flashT: null, wind: 0 };
+function setEffects(w) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const kind = w?.fx || 'clear';
+  const near = !map || map.getZoom() >= 8.5;
+  $('wx-fog').classList.toggle('on', kind === 'fog' && near);
+  const wet = ['rain', 'drizzle', 'storm', 'snow'].includes(kind) && near && !reduce;
+  fx.kind = kind;
+  fx.level = kind === 'drizzle' ? 0.35 : kind === 'storm' ? 1 : kind === 'snow' ? 0.6 : Math.min(1, 0.45 + (w?.rain || 0) / 4);
+  fx.wind = Math.max(-1, Math.min(1, ((w?.wind || 0) / 40) * Math.sin(((w?.windDir || 0) * Math.PI) / 180)));
+  if (!wet) { stopEffects(); return; }
+  const cv = $('wx-fx');
+  cv.width = innerWidth; cv.height = innerHeight;
+  const n = Math.round((kind === 'snow' ? 260 : 520) * fx.level);
+  fx.parts = Array.from({ length: n }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, v: 0.6 + Math.random() * 0.8, r: Math.random() }));
+  if (!fx.raf) loopEffects();
+  clearInterval(fx.flashT);
+  if (kind === 'storm') fx.flashT = setInterval(() => { if (Math.random() < 0.35) { document.body.classList.add('flash'); setTimeout(() => document.body.classList.remove('flash'), 110); } }, 3500);
+}
+function stopEffects() {
+  cancelAnimationFrame(fx.raf);
+  fx.raf = null;
+  clearInterval(fx.flashT);
+  const cv = $('wx-fx');
+  cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
+}
+function loopEffects() {
+  const cv = $('wx-fx');
+  const ctx = cv.getContext('2d');
+  const snow = fx.kind === 'snow';
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.strokeStyle = 'rgba(200, 220, 255, .38)';
+  ctx.fillStyle = 'rgba(255, 255, 255, .8)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (const p of fx.parts) {
+    if (snow) {
+      p.y += p.v * 1.2; p.x += Math.sin((p.y + p.r * 100) / 40) * 0.6 + fx.wind;
+      ctx.moveTo(p.x, p.y); ctx.arc(p.x, p.y, 1 + p.r * 1.8, 0, Math.PI * 2);
+    } else {
+      const sp = 14 * p.v, len = 10 + 12 * p.v;
+      p.y += sp; p.x += fx.wind * sp * 0.4;
+      ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - fx.wind * len * 0.4, p.y - len);
+    }
+    if (p.y > cv.height + 20) { p.y = -20; p.x = Math.random() * cv.width; }
+    if (p.x > cv.width + 20) p.x = -20; else if (p.x < -20) p.x = cv.width + 20;
+  }
+  if (snow) ctx.fill(); else ctx.stroke();
+  fx.raf = requestAnimationFrame(loopEffects);
+}
+
+// Apple Maps: opens the Maps app on iPhone, iPad and Mac (with Look Around where Apple has it), or Apple Maps on the web
+const appleMaps = (lat, lng, name) => `https://maps.apple.com/?ll=${lat},${lng}&q=${encodeURIComponent(name || 'Here')}&t=h&z=17`;
+
+// Official NSW address (NSW Spatial Services address register), for points in New South Wales
+async function nswAddress(lat, lng) {
+  if (lng < 140.99 || lng > 153.65 || lat < -37.51 || lat > -28.15) return null;
+  try {
+    const u = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Geocoded_Addressing_Theme/MapServer/1/query' +
+      `?geometry=${lng},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&distance=60&units=esriSRUnit_Meter&outFields=address,housenumber&returnGeometry=true&outSR=4326&f=json`;
+    const j = await (await fetch(u)).json();
+    let best = null;
+    for (const f of j.features || []) {
+      const d = Math.hypot((f.geometry.x - lng) * Math.cos((lat * Math.PI) / 180), f.geometry.y - lat);
+      if (!best || d < best.d) best = { d, a: f.attributes.address };
+    }
+    if (!best?.a) return null;
+    return best.a.toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, p, c) => p + c.toUpperCase());
+  } catch {
+    return null;
+  }
+}
+
+// ---------- explore anywhere: a live neighbourhood report for any point on Earth ----------
+let exploreAt = null;
+let exploreMarker = null;
+let exploreReq = 0;
+const exploreCache = new Map();
+const AU_STATES = { 'New South Wales': 'NSW', Victoria: 'VIC', Queensland: 'QLD', 'Western Australia': 'WA', 'South Australia': 'SA', Tasmania: 'TAS', 'Australian Capital Territory': 'ACT', 'Northern Territory': 'NT' };
+
+function clearExplore() {
+  exploreAt = null;
+  exploreReq++;
+  exploreMarker?.remove();
+  if (map) { setWalkCircle(map, null); setRays(map, [], []); }
+}
+
+async function openExplore(ll) {
+  if (!map) return;
+  stopOrbit();
+  setSel(null);
+  exploreAt = { lng: +ll.lng, lat: +ll.lat };
+  if (!exploreMarker) {
+    const el = document.createElement('div');
+    el.className = 'explore-pin';
+    el.innerHTML = '<i></i>';
+    exploreMarker = new maplibregl.Marker({ element: el, anchor: 'bottom' });
+  }
+  exploreMarker.setLngLat([exploreAt.lng, exploreAt.lat]).addTo(map);
+  setWalkCircle(map, exploreAt.lng, exploreAt.lat, WALK_M);
+  setRays(map, [], []);
+  document.body.classList.add('carded');
+  $('mt-place').disabled = false;
+  if (mobile) showMobile('place');
+  const my = ++exploreReq;
+  renderExplore({ loading: true });
+  const key = `${exploreAt.lat.toFixed(4)},${exploreAt.lng.toFixed(4)}`;
+  const addrP = reverse(exploreAt.lat, exploreAt.lng);
+  const extraP = Promise.allSettled([fetchWeather(exploreAt.lat, exploreAt.lng), fetchElevation(exploreAt.lat, exploreAt.lng), nswAddress(exploreAt.lat, exploreAt.lng)]);
+  try {
+    const els = exploreCache.get(key) || await fetchAround(exploreAt.lat, exploreAt.lng);
+    exploreCache.set(key, els);
+    const addr = await addrP;
+    const [w, e, off] = (await extraP).map((r) => (r.status === 'fulfilled' ? r.value : null));
+    if (my !== exploreReq) return;
+    const rep = summarise(els, exploreAt.lng, exploreAt.lat);
+    renderExplore({ addr, rep, w, elev: e, official: off });
+    // walking lines to the nearest of each everyday need
+    const from = [exploreAt.lng, exploreAt.lat];
+    const lines = [], ends = [];
+    for (const n of rep.needs) {
+      const p = n.nearest;
+      if (!p || p.m > 3000) continue;
+      const c = POI_COLORS[{ food_shop: 'supermarket', transit: p.kind === 'train' ? 'train' : 'bus_station', school: 'school', health: 'hospital', pharmacy: 'hospital', park: 'park', food: 'mall', bank: 'uni' }[n.k]] || '#ffffff';
+      const name = p.name || p.label;
+      lines.push({ type: 'Feature', properties: { c }, geometry: { type: 'LineString', coordinates: [from, [p.lng, p.lat]] } });
+      ends.push({ type: 'Feature', properties: { c, label: `${name.length > 22 ? name.slice(0, 21) + '…' : name} · ${walkMins(p.m)} min` }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } });
+    }
+    setRays(map, lines, ends);
+  } catch {
+    if (my !== exploreReq) return;
+    const [w, elev, off] = (await extraP).map((r) => (r.status === 'fulfilled' ? r.value : null));
+    renderExplore({ error: true, addr: await addrP, w, elev, official: off });
+  }
+}
+
+function renderExplore({ loading, error, addr, rep, w, elev: elevIn, official }) {
+  const el = $('card');
+  el.hidden = false;
+  const at = exploreAt;
+  const inArea = areaAt(at.lng, at.lat);
+  const elev = elevIn ?? null;
+  const sun = sunPosition(new Date(), at.lat, at.lng);
+  const sunLine = sun.alt > 0 ? `Sun now ${Math.round(sun.alt)}° high in the ${COMPASS[Math.round(sun.az / 45) % 8]}` : `Sun is down now (${Math.round(-sun.alt)}° below the horizon)`;
+  const title = official || addr?.title || 'Dropped pin';
+  const subParts = [addr?.street && addr.street !== title ? addr.street : null, addr?.suburb, addr?.city, addr?.state, addr?.country].filter((x, i, a) => x && a.indexOf(x) === i);
+  let body;
+  if (loading) {
+    body = `<div class="explore-loading"><span class="spin"></span>Reading OpenStreetMap around this spot…</div>`;
+  } else if (error) {
+    body = `<p class="empty">OpenStreetMap's servers did not answer just now. <button class="linkbtn" id="ex-retry">Try again</button></p>`;
+  } else {
+    const needs = rep.needs.map((n) => {
+      const p = n.nearest;
+      const ok = p && p.m <= WALK_M;
+      const mark = ok ? '<svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '<svg viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>';
+      return `<div class="need ${ok ? 'ok' : 'no'}"><span class="mark">${mark}</span><span class="ic"><svg viewBox="0 0 24 24">${ICON[n.icon] || ICON.park}</svg></span>
+        <span class="lbl">${esc(n.label)}${p ? `<small>${esc(p.name || p.label)}</small>` : '<small>none mapped within a few km</small>'}</span>
+        <span class="d">${p ? `${metres(p.m)}<small>${walkMins(p.m)} min${n.within > 1 ? ` · ${n.within} in walk` : ''}</small>` : '—'}</span></div>`;
+    }).join('');
+    const K = rep.kinds;
+    const counts = [['food', 'cafes & restaurants'], ['supermarket', 'shops & groceries'], ['bus_stop', 'bus stops'], ['school', 'schools & childcare'], ['park', 'parks & playgrounds'],
+      ['clinic', 'clinics & doctors'], ['pharmacy', 'pharmacies'], ['bank', 'banks & ATMs'], ['worship', 'places of worship'], ['gym', 'gyms & sports']]
+      .filter(([k]) => K[k]).map(([k, l]) => `<span class="tag"><b>${K[k]}</b> ${l}</span>`).join('');
+    const nearAU = addr?.country === 'Australia' && (addr.suburb || addr.city);
+    const nearNP = addr?.country === 'Nepal' && (addr.suburb || addr.city);
+    const linkArea = { name: addr?.suburb || addr?.city || '', postcode: addr?.postcode, places: [addr?.suburb || addr?.city].filter(Boolean) };
+    const listing = nearAU ? listingLinks(linkArea, { country: 'Australia', state: AU_STATES[addr.state] || 'NSW' })
+      : nearNP ? listingLinks(linkArea, { country: 'Nepal' })
+        : addr?.city ? [{ label: `Rentals in ${addr.city}`, url: `https://www.google.com/search?q=${encodeURIComponent(`flats for rent ${addr.suburb || ''} ${addr.city}`)}` }] : [];
+    body = `<div class="big ex-big">
+        <div class="wide"><b class="acc">${rep.met}<span>/${rep.of}</span></b><span>everyday needs within a 10-minute walk (${WALK_M} m)</span></div>
+        <div><b>${rep.total}</b><span>places mapped within the walk</span></div>
+        <div><b>${elev != null ? `${elev.toLocaleString()} m` : '—'}</b><span>above sea level</span></div>
+      </div>
+      <h4>Everyday needs <small>nearest, as the crow flies</small></h4>
+      <div class="needs">${needs}</div>
+      ${counts ? `<h4>Within a 10-minute walk</h4><div class="tags">${counts}</div>` : ''}
+      ${listing.length ? `<h4>Homes here</h4><div class="links">${listing.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : ''}`;
+  }
+  el.innerHTML = `<button class="iconbtn x" id="card-x" aria-label="Close">×</button>
+    <div class="k">Explore · anywhere on Earth</div>
+    <h2>${esc(title)}</h2>
+    <div class="sub">${subParts.map(esc).join(' · ') || `${at.lat.toFixed(5)}, ${at.lng.toFixed(5)}`}</div>
+    ${official ? '<div class="tags" style="margin-top:6px"><span class="tag">✓ Official NSW address · NSW Spatial Services</span></div>' : ''}
+    <div class="tags" style="margin-top:8px"><span class="tag">${at.lat.toFixed(5)}, ${at.lng.toFixed(5)}</span><span class="tag">☀ ${esc(sunLine)}</span>
+      ${w ? `<span class="tag">${w.now.icon} ${esc(w.now.label)} · ${Math.round(w.now.temp)}° · wind ${windFrom(w.now.windDir)} ${Math.round(w.now.wind)} km/h</span>` : ''}</div>
+    ${inArea ? `<button class="state yes" id="ex-area" style="cursor:pointer">In ${esc(inArea.name)}: open the full Flat Finder card →</button>` : ''}
+    <div class="cam"><button id="ex-street"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M9 21l3-7 3 7M8 11h8"/></svg><span>Street level</span></button>
+      <button id="ex-orbit"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="4"/><circle cx="12" cy="12" r="2"/></svg><span>Orbit</span></button></div>
+    ${body}
+    <h4>Maps</h4>
+    <div class="links">
+      <a href="https://www.google.com/maps/search/?api=1&query=${at.lat},${at.lng}" target="_blank" rel="noopener">Google Maps ↗</a>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=${at.lat},${at.lng}" target="_blank" rel="noopener">Directions ↗</a>
+      <a href="${appleMaps(at.lat, at.lng, title)}" target="_blank" rel="noopener">Apple Maps ↗</a>
+      <a href="https://www.openstreetmap.org/?mlat=${at.lat}&mlon=${at.lng}#map=17/${at.lat}/${at.lng}" target="_blank" rel="noopener">OpenStreetMap ↗</a>
+    </div>
+    <p class="src">Live from OpenStreetMap (Overpass) and Photon${official ? ', address from NSW Spatial Services' : ''}; weather and height from Open-Meteo. Counts are what volunteers have mapped, so a few places may be missing. Distances are straight lines; walking minutes use 80 m a minute.</p>`;
+  $('card-x').onclick = closeCard;
+  if ($('ex-retry')) $('ex-retry').onclick = () => openExplore(at);
+  if ($('ex-area')) $('ex-area').onclick = () => openPlace(inArea.id);
+  $('ex-street').onclick = () => {
+    map.flyTo({ center: [at.lng, at.lat], zoom: 18.3, pitch: 80, bearing: map.getBearing(), duration: 3000, essential: true });
+    toast('Street level. Drag to look around; right-drag or two fingers to turn.');
+  };
+  $('ex-orbit').onclick = () => {
+    map.easeTo({ center: [at.lng, at.lat], zoom: Math.max(map.getZoom(), 15.5), pitch: 62, duration: 1400, essential: true });
+    map.once('moveend', () => startOrbit());
+  };
 }
 
 // ---------- my location ----------
@@ -1038,7 +1402,7 @@ function guideSteps() {
   const nepal = data.city.country === 'Nepal';
   return [
     `<div class="k">Flat Finder · ${esc(data.city.name)}</div><h3>Every ${nepal ? 'ward' : 'suburb'} on one night map.</h3>
-     <p>${data.counts.areas} ${nepal ? 'wards' : 'suburbs'}, ${data.counts.homes.toLocaleString()} apartment blocks and housing areas and ${data.counts.pois.toLocaleString()} places, from OpenStreetMap.${nepal ? '' : ` Official NSW Government rents for ${data.counts.areas_with_rent} suburbs.`}</p>
+     <p>${data.counts.areas} ${nepal ? 'wards' : 'suburbs'}, ${data.counts.homes.toLocaleString()} apartment blocks and housing areas and ${data.counts.pois.toLocaleString()} places, from OpenStreetMap.${nepal ? '' : hasRents() ? ` Official ${STATE_NAME[data.city.state] || ''} Government rents for ${data.counts.areas_with_rent} suburbs.` : ' Official rents are being added.'}</p>
      <p>Set what you need on the left. Places that fit <b>light up</b>.</p>`,
     `<h3>What the colours mean</h3><ul>
      <li><b style="color:var(--accent)">Glowing</b>: matches your search. Suburbs shade from pale (cheaper) to deep orange (dearer).</li>
@@ -1047,7 +1411,8 @@ function guideSteps() {
      <p>Buildings stand on their mapped footprints, in 3D by floor count. Tap one for its distances and the rents around it.</p>`,
     nepal
       ? '<h3>Honest about Nepal</h3><p>Nepal publishes no open rent or sale figures by area, so we show none and estimate none. Each ward links to live listings on Nepal Homes, Hamrobazaar and Ghar Gharana.</p><p>Hand-checked rents with a source link can be added to <b>data/verified/</b> and will appear on the cards.</p>'
-      : `<h3>Where rents come from</h3><p>Every rent is the median of <b>new leases lodged with NSW Fair Trading</b> (${esc(data.rent_meta.period)}), by postcode, home type and bedrooms, with the middle half and the 1-year change.</p><p>When the government suppresses a figure because too few leases were lodged, we show <b>suppressed</b>, never a guess.</p>`,
+      : rentsPending() ? `<h3>Where rents come from</h3><p>${esc(rentSourceLine())} Until they are in, suburbs are matched on location and amenities, and every card links to live listings.</p>`
+        : `<h3>Where rents come from</h3><p>Every rent is the <b>${esc(RM().measure)}</b> (${esc(RM().period)}) from the ${esc(rentSourceLine())}, by ${esc(RM().basis)}, home type and bedrooms, with the 1-year change.</p><p>When the government holds a figure back because too few homes were let, we show <b>not published</b>, never a guess.</p>`,
     `<h3>Get around</h3><ul><li>Press <b>/</b> to search ${nepal ? 'wards, toles' : 'suburbs, postcodes'} and buildings.</li>
      <li><b>Tour</b> flies through your best ten matches.</li><li>The <b>research log</b> shows where each number came from.</li>
      <li>Switch <b>Night / Dark map / Day map</b> with the layers button, bottom right.</li></ul>`,

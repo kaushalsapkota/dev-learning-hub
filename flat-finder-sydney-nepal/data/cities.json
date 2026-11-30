@@ -1,5 +1,140 @@
 {
-  "sydney":    { "name": "Sydney",          "country": "Australia", "currency": "AUD", "rent_period": "week",  "bbox": [-34.058, 150.827, -33.681, 151.328], "center": [151.08, -33.87], "zoom": 10.4, "area_word": "suburb" },
-  "kathmandu": { "name": "Kathmandu Valley", "country": "Nepal",     "currency": "NPR", "rent_period": "month", "bbox": [27.62, 85.22, 27.78, 85.48],     "center": [85.33, 27.70],   "zoom": 12.0, "area_word": "neighbourhood" },
-  "pokhara":   { "name": "Pokhara",          "country": "Nepal",     "currency": "NPR", "rent_period": "month", "bbox": [28.15, 83.92, 28.27, 84.05],     "center": [83.985, 28.215], "zoom": 12.6, "area_word": "neighbourhood" }
+ "sydney": {
+  "name": "Sydney",
+  "country": "Australia",
+  "currency": "AUD",
+  "rent_period": "week",
+  "bbox": [
+   -34.058,
+   150.827,
+   -33.681,
+   151.328
+  ],
+  "center": [
+   151.08,
+   -33.87
+  ],
+  "zoom": 10.4,
+  "area_word": "suburb",
+  "state": "NSW",
+  "tz": "Australia/Sydney"
+ },
+ "kathmandu": {
+  "name": "Kathmandu Valley",
+  "country": "Nepal",
+  "currency": "NPR",
+  "rent_period": "month",
+  "bbox": [
+   27.62,
+   85.22,
+   27.78,
+   85.48
+  ],
+  "center": [
+   85.33,
+   27.7
+  ],
+  "zoom": 12.0,
+  "area_word": "neighbourhood",
+  "tz": "Asia/Kathmandu"
+ },
+ "pokhara": {
+  "name": "Pokhara",
+  "country": "Nepal",
+  "currency": "NPR",
+  "rent_period": "month",
+  "bbox": [
+   28.15,
+   83.92,
+   28.27,
+   84.05
+  ],
+  "center": [
+   83.985,
+   28.215
+  ],
+  "zoom": 12.6,
+  "area_word": "neighbourhood",
+  "tz": "Asia/Kathmandu"
+ },
+ "chitwan": {
+  "name": "Chitwan (Bharatpur)",
+  "country": "Nepal",
+  "currency": "NPR",
+  "rent_period": "month",
+  "bbox": [
+   27.53,
+   84.28,
+   27.76,
+   84.58
+  ],
+  "center": [
+   84.43,
+   27.66
+  ],
+  "zoom": 12.2,
+  "area_word": "neighbourhood",
+  "tz": "Asia/Kathmandu",
+  "area_filter": "^(Bharatpur|Ratnanagar|Khairhani|Khairahani|Kalika)-"
+ },
+ "gaindakot": {
+  "name": "Gaindakot",
+  "country": "Nepal",
+  "currency": "NPR",
+  "rent_period": "month",
+  "bbox": [
+   27.66,
+   84.28,
+   27.84,
+   84.48
+  ],
+  "center": [
+   84.39,
+   27.73
+  ],
+  "zoom": 12.6,
+  "area_word": "neighbourhood",
+  "tz": "Asia/Kathmandu",
+  "area_filter": "^(Gaindakot|Gaidakot)-"
+ },
+ "biratnagar": {
+  "name": "Biratnagar",
+  "country": "Nepal",
+  "currency": "NPR",
+  "rent_period": "month",
+  "bbox": [
+   26.38,
+   87.18,
+   26.56,
+   87.36
+  ],
+  "center": [
+   87.27,
+   26.46
+  ],
+  "zoom": 12.6,
+  "area_word": "neighbourhood",
+  "tz": "Asia/Kathmandu",
+  "area_filter": "^Biratnagar-"
+ },
+ "melbourne": {
+  "name": "Melbourne",
+  "country": "Australia",
+  "state": "VIC",
+  "currency": "AUD",
+  "rent_period": "week",
+  "bbox": [
+   -38.02,
+   144.68,
+   -37.53,
+   145.3
+  ],
+  "center": [
+   144.963,
+   -37.814
+  ],
+  "zoom": 10.6,
+  "area_word": "suburb",
+  "tz": "Australia/Melbourne"
+ }
 }

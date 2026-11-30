@@ -233,6 +233,18 @@ def build(city):
     nepal = cfg["country"] == "Nepal"
     print("build", city, flush=True)
     areas, munis = build_areas(city, nepal)
+    flt = re.compile(cfg["area_filter"]) if cfg.get("area_filter") else None
+    city_center, city_zoom = cfg["center"], cfg["zoom"]
+    if flt:
+        # keep only this municipality's wards (neighbouring towns share the download box)
+        areas = [a for a in areas if flt.search(a["name"])]
+        if not areas:
+            raise SystemExit(f"{city}: no areas match {cfg['area_filter']}")
+        xs = [p[0] for a in areas for r in a["rings"] for p in r]
+        ys = [p[1] for a in areas for r in a["rings"] for p in r]
+        city_center = [round((min(xs) + max(xs)) / 2, 4), round((min(ys) + max(ys)) / 2, 4)]
+        span = max(max(xs) - min(xs), (max(ys) - min(ys)) * 1.3)
+        city_zoom = round(max(10.5, min(14.0, math.log2(360 / span) + 1.3)), 1)  # fits the wards in a ~1000 px wide map
     grid = AreaGrid(areas)
 
     # neighbourhood names inside each area (Nepal wards are numbered; tole names make them findable)
@@ -277,6 +289,8 @@ def build(city):
         if kind == "Residential building" and not nepal and (lv or 0) < 3:
             continue  # houses tagged 'residential'; Sydney only keeps multi-storey blocks
         a = find_area(pt, grid)
+        if flt and not a:
+            continue  # outside this city's wards
         homes.append({"id": f"h{el['type'][0]}{el['id']}", "osm": f"{el['type']}/{el['id']}", "name": name, "addr": address(t),
                       "kind": kind, "levels": lv, "lng": pt[0], "lat": pt[1], "area": a["id"] if a else None,
                       "year": t.get("start_date") or t.get("building:year") or t.get("construction_date"),
@@ -289,7 +303,23 @@ def build(city):
     print(f"  {len(areas)} areas, {len(homes)} homes, {len(pois)} pois", Counter(p['k'] for p in pois).most_common(), flush=True)
 
     # rents and sales
-    rent = json.loads((ROOT / "out" / "nsw_rent.json").read_text()) if not nepal else None
+    state = cfg.get("state")
+    rent, rent_meta = None, None
+    if state == "NSW":
+        rent = json.loads((ROOT / "out" / "nsw_rent.json").read_text())
+        rent_meta = {"name": "NSW Rent and Sales Report", "publisher": "NSW Government, DCJ", "url": rent["source"], "basis": "postcode",
+                     "period": rent["rent_period"], "sales_period": rent["sales_period"],
+                     "measure": "median weekly rent of new bonds lodged with NSW Fair Trading", "has_quartiles": True}
+    elif state == "VIC":
+        vf = ROOT / "out" / "vic_rent.json"
+        if vf.exists():
+            rent = json.loads(vf.read_text())
+            rent_meta = {"name": "Rental Report", "publisher": "Homes Victoria (DFFH)", "url": rent["source"], "basis": "suburb",
+                         "period": rent["rent_period"], "sales_period": rent.get("sales_period"),
+                         "measure": "moving annual median weekly rent of new lettings", "has_quartiles": False}
+        else:
+            rent_meta = {"pending": True, "name": "Rental Report", "publisher": "Homes Victoria (DFFH)",
+                         "url": "https://www.dffh.vic.gov.au/publications/rental-report", "basis": "suburb"}
     vrows = verified.load(city)
     out_areas = []
     poi_by_area = defaultdict(Counter)
@@ -311,25 +341,35 @@ def build(city):
                "homes": len(hs), "apartment_blocks": sum(1 for h in hs if h["kind"] == "Apartment building"),
                "tallest": max((h["levels"] or 0 for h in hs), default=0) or None,
                "counts": dict(poi_by_area.get(a["id"], {})), "near": nearest(a, pgrid)}
-        if rent and a.get("postcode"):
+        if rent and state == "NSW" and a.get("postcode"):
             rec["rent"] = rent["rent"].get(a["postcode"])
             rec["sales"] = rent["sales"].get(a["postcode"])
+        elif rent and state == "VIC":
+            key = suburb_key(a["name"])
+            if key in rent["rent"]:
+                rec["rent"], rec["rent_group"] = rent["rent"][key]["rent"], rent["rent"][key]["group"]
+            if key in rent.get("sales", {}):
+                rec["sales"] = rent["sales"][key]
         rec["verified"] = [v for v in vrows if v.get("area") in (a["name"], a["id"])]
         out_areas.append(rec)
 
-    city_meta = {"id": city, **{k: cfg[k] for k in ("name", "country", "currency", "rent_period", "center", "zoom", "area_word")}}
+    city_meta = {"id": city, **{k: cfg[k] for k in ("name", "country", "currency", "rent_period", "area_word")},
+                 "center": city_center, "zoom": city_zoom, "state": state, "tz": cfg.get("tz")}
+    kinds = dict(KINDS)
+    if state == "VIC":
+        kinds["light_rail"] = "Tram stop"
     sources = [{"name": "OpenStreetMap contributors (ODbL)", "url": "https://www.openstreetmap.org/copyright",
                 "what": "suburb/ward outlines, buildings, housing areas, stations, parks, schools, hospitals, shops"}]
-    if rent:
-        sources.append({"name": "NSW Government, DCJ Rent and Sales Report", "url": rent["source"],
-                        "what": f"median weekly rent of new bonds by postcode, dwelling type and bedrooms ({rent['rent_period']}); "
-                                f"median sale prices by postcode ({rent['sales_period']})"})
+    if rent_meta and not rent_meta.get("pending"):
+        sources.append({"name": f"{rent_meta['publisher']}, {rent_meta['name']}", "url": rent_meta["url"],
+                        "what": f"{rent_meta['measure']} by {rent_meta['basis']}, home type and bedrooms ({rent_meta['period']})"
+                                + (f"; median sale prices ({rent_meta['sales_period']})" if rent_meta.get("sales_period") else "")})
     if vrows:
         sources.append({"name": "Verified research rows", "url": f"data/verified/{city}.json", "what": f"{len(vrows)} rows checked by hand"})
     data = {
         "city": city_meta, "generated": datetime.date.today().isoformat(), "sources": sources,
-        "rent_meta": {"period": rent["rent_period"], "sales_period": rent["sales_period"], "url": rent["source"]} if rent else None,
-        "kinds": KINDS, "areas": out_areas,
+        "rent_meta": rent_meta,
+        "kinds": kinds, "areas": out_areas,
         "homes": [{k: v for k, v in h.items() if v not in (None, "", [], {}) and k not in ("outline", "height")} for h in homes],
         "pois": [p for p in pois if p["k"] in MARKERS and (p["name"] or p["k"] in ("train", "light_rail", "ferry", "beach"))],
         "verified": vrows,
@@ -343,7 +383,7 @@ def build(city):
              for i, a in enumerate(areas)]
     (WEB / f"{city}-areas.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, separators=(",", ":")))
     write_shapes(city, homes)
-    events = build_events(out_areas, homes, rent)
+    events = build_events(out_areas, homes, rent_meta)
     data["events"] = events
     (WEB / f"{city}.json").write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
     write_csvs(city, out_areas, homes, rent is not None)
@@ -391,7 +431,7 @@ def write_shapes(city, homes):
     print("  shapes", len(feats), round((WEB / f"{city}-shapes.geojson").stat().st_size / 1e6, 1), "MB", flush=True)
 
 
-def build_events(areas, homes, rent):
+def build_events(areas, homes, rent_meta):
     """Research-log lines. Every line is a fact already in the data, with its source link. Nothing invented."""
     ev = []
     osm = "https://www.openstreetmap.org/"
@@ -410,13 +450,18 @@ def build_events(areas, homes, rent):
             if (r.get(b) or {}).get("median"):
                 x = r[b]
                 ev.append({"sid": sid, "step": f"Rent read · {lbl} unit", "finding": f"${int(x['median'])}/wk median" + (f" · {int(x['new_bonds'])} new leases" if x.get("new_bonds") else ""),
-                           "url": rent["source"], "verified": True})
+                           "url": rent_meta["url"], "verified": True})
         s = (a.get("sales") or {}).get("unit")
         if s:
-            ev.append({"sid": sid, "step": "Sales read · units", "finding": f"${s['median'] / 1e3:,.0f}k median" + (f" · {int(s['count'])} sales" if s.get("count") else ""), "url": rent["source"], "verified": True})
+            ev.append({"sid": sid, "step": "Sales read · units", "finding": f"${s['median'] / 1e3:,.0f}k median" + (f" · {int(s['count'])} sales" if s.get("count") else ""), "url": rent_meta["url"], "verified": True})
         for v in a.get("verified") or []:
             ev.append({"sid": sid, "step": "Verified listing", "finding": f"{v.get('bedrooms', '')} bed · {v.get('rent')} {v.get('currency', '')}/{v.get('period', '')}", "url": v["source"], "verified": True})
     return ev
+
+
+def suburb_key(name):
+    """Normalised suburb name for joining official tables to OSM outlines ('St Kilda East' == 'ST KILDA EAST')."""
+    return re.sub(r"[^a-z0-9]+", " ", (name or "").lower().replace("saint ", "st ")).strip()
 
 
 def num(v):

@@ -77,6 +77,7 @@ describe('helpers', () => {
   });
   it('builds listing links', () => {
     expect(listingLinks(parra, { country: 'Australia' })[0].url).toBe('https://www.domain.com.au/rent/parramatta-nsw-2150/');
+    expect(listingLinks({ name: 'St Kilda', postcode: '3182' }, { country: 'Australia', state: 'VIC' })[0].url).toBe('https://www.domain.com.au/rent/st-kilda-vic-3182/');
     expect(listingLinks(ward, { country: 'Nepal' })[0].url).toContain('Baneshwor');
   });
   it('escapes CSV', () => { expect(toCSV([['a,b', 'c"d', null]])).toBe('"a,b","c""d",'); });
